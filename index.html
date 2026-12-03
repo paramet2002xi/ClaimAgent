@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v867</title>
+<title>ClaimAgent v902</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -11955,9 +11955,9 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <option value="สำนักงานใหญ่">สำนักงานใหญ่</option>
 </select><div class="claim-branch-controls"><button type="button" class="claim-clear-branch" aria-label="ล้างค่าสาขา" hidden><span class="material-icons" aria-hidden="true">close</span></button><button type="button" class="claim-branch-toggle" aria-label="เปิดรายการสาขา"><span class="material-icons" aria-hidden="true">expand_more</span></button></div></div>
 <div class="form-group"><label for="transferStatusFilterSelect">สถานะ</label><select class="form-control" id="transferStatusFilterSelect" onchange="filterTransferTable()"><option value="">ทั้งหมด</option><option value="pending">รอดำเนินการ</option><option value="fail">โอนไม่สำเร็จ</option><option value="success">โอนสำเร็จ</option></select></div>
-<div class="form-group claim-list-date"><label for="transferListDateFrom">ช่วงวันที่สร้างเคลม</label><input type="text" id="transferListDateFrom" class="form-control ca-date-field" name="from" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('transferListDateFrom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
+<div class="form-group claim-list-date"><label for="transferListDateFrom">ช่วงวันที่โอนเพิ่ม</label><input type="text" id="transferListDateFrom" class="form-control ca-date-field" name="from" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('transferListDateFrom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
 <div class="form-group claim-list-date"><label for="transferListDateTo">ถึงวันที่</label><input type="text" id="transferListDateTo" class="form-control ca-date-field" name="to" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('transferListDateTo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
-<div class="form-group claim-list-search-by"><label for="transferListSearchBy">ค้นหาจาก</label><select id="transferListSearchBy" class="form-control" name="searchBy"><option value="cl">เลขที่ CL</option><option value="cc">เลขที่ Case</option><option value="insured">ชื่อผู้เอาประกัน</option><option value="school">ชื่อสถานศึกษา</option></select></div>
+<div class="form-group claim-list-search-by"><label for="transferListSearchBy">ค้นหาจาก</label><select id="transferListSearchBy" class="form-control" name="searchBy"><option value="cl">เลขที่ CL</option><option value="cc">เลขที่ Case</option><option value="insured">ชื่อผู้เอาประกัน</option></select></div>
 <div class="claim-list-keyword claim-floating-keyword"><label for="transferListKeyword">คำค้นหา</label><input type="search" class="form-control" id="transferListKeyword" name="keyword" placeholder="ระบุคำค้นหา" aria-describedby="transferListKeywordError"><p class="claim-keyword-error" id="transferListKeywordError" role="alert"></p></div>
 <div class="claim-list-filter-actions ca-filter-actions"><button class="btn btn-primary-blue" type="submit"><span class="material-icons" aria-hidden="true">search</span> ค้นหา</button><button class="btn btn-default" type="reset"><span class="material-icons" aria-hidden="true">restart_alt</span> ล้างค่า</button></div>
 <p class="claim-list-filter-error" role="alert"></p>
@@ -11971,10 +11971,10 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <tr>
 <th>เลขที่ CL</th>
 <th>เลขที่ Case</th>
-<th>วันที่สร้างเคลม</th>
+<th>วันที่โอนเพิ่ม</th>
 <th>ชื่อผู้เอาประกัน</th>
 <th>สาขา</th>
-<th style="text-align:right;">ยอดเงินที่โอนแล้ว</th>
+<th style="text-align:right;">จำนวนเงินที่โอนแล้ว</th>
 <th style="text-align:right;">โอนเพิ่ม</th>
 <th style="text-align:center;">สถานะ</th>
 <th>สาเหตุ</th>
@@ -12121,7 +12121,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="transfer-add-fact"><span class="info-label" id="transferDetailPartyLabel">ชื่อสถานศึกษา</span><span class="info-value" id="transferDetailName">โรงเรียนบ้านท่ามะกา</span></div>
 <div class="transfer-add-fact"><span class="info-label">ประเภทความคุ้มครอง</span><span class="info-value" id="selectedClaimCoverage">อุบัติเหตุ/ค่ารักษา/OPD</span></div>
 <div class="transfer-add-fact"><span class="info-label">ผู้ทำรายการ</span><span class="info-value">00054 - ศุวัฒนา อินทะปัญญา</span></div>
-<div class="transfer-add-fact transfer-add-fact--wide"><span class="info-label">ยอดเงินที่โอนแล้ว</span><span class="info-value"><span id="claimTotalAmountText">2,300.00</span> บาท</span></div>
+<div class="transfer-add-fact transfer-add-fact--wide"><span class="info-label">จำนวนเงินที่โอนแล้ว</span><span class="info-value"><span id="claimTotalAmountText">2,300.00</span> บาท</span></div>
 <span hidden="" id="claimCountText">2</span>
 <span hidden="" id="selectedClaimTransferred">4,000.00</span>
 </div>
@@ -12132,9 +12132,9 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="card-header transfer-add-card-title" id="transferAddDetailTitle"><span aria-hidden="true" class="material-icons">swap_horiz</span>บันทึกโอนเพิ่ม</div>
 <div class="card-body transfer-add-form-body">
 <div class="form-group transfer-add-field" id="transferAddSingleAmountField">
-<label for="amount1">ยอดเงินที่ต้องการโอนเพิ่ม <span>*</span></label>
+<label for="amount1">จำนวนเงินที่ต้องการโอนเพิ่ม <span>*</span></label>
 <div class="transfer-add-money-control"><input class="form-control input-table-amount" data-base="4000" data-limit="10000" id="amount1" oninput="calculateTotal()" placeholder="ระบุจำนวนเงิน" type="number" value=""/><span>บาท</span></div>
-<div class="field-error-text" id="transferAmountErrorText">กรุณาระบุยอดเงินที่ต้องการโอนเพิ่ม</div>
+<div class="field-error-text" id="transferAmountErrorText">กรุณาระบุจำนวนเงินที่ต้องการโอนเพิ่ม</div>
 </div>
 <div class="form-group transfer-add-field" id="transferAddReasonField">
 <label for="reasonSelect">สาเหตุการโอนเพิ่ม <span>*</span></label>
@@ -12278,9 +12278,9 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <option value="สำนักงานใหญ่">สำนักงานใหญ่</option>
 </select><div class="claim-branch-controls"><button type="button" class="claim-clear-branch" aria-label="ล้างค่าสาขา" hidden><span class="material-icons" aria-hidden="true">close</span></button><button type="button" class="claim-branch-toggle" aria-label="เปิดรายการสาขา"><span class="material-icons" aria-hidden="true">expand_more</span></button></div></div>
 <div class="form-group"><label for="refundStatusFilterSelect">สถานะ</label><select class="form-control" id="refundStatusFilterSelect" onchange="filterRefundTable(true)"><option value="">ทั้งหมด</option><option value="pending">รอดำเนินการ</option><option value="qr-expired">QR หมดอายุ</option><option value="success">คืนเงินสำเร็จ</option></select></div>
-<div class="form-group claim-list-date"><label for="refundListDateFrom">ช่วงวันที่สร้างเคลม</label><input type="text" id="refundListDateFrom" class="form-control ca-date-field" name="from" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('refundListDateFrom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
+<div class="form-group claim-list-date"><label for="refundListDateFrom">ช่วงวันที่โอนคืน</label><input type="text" id="refundListDateFrom" class="form-control ca-date-field" name="from" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('refundListDateFrom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
 <div class="form-group claim-list-date"><label for="refundListDateTo">ถึงวันที่</label><input type="text" id="refundListDateTo" class="form-control ca-date-field" name="to" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('refundListDateTo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
-<div class="form-group claim-list-search-by"><label for="refundListSearchBy">ค้นหาจาก</label><select id="refundListSearchBy" class="form-control" name="searchBy"><option value="cl">เลขที่ CL</option><option value="cc">เลขที่ Case</option><option value="insured">ชื่อผู้เอาประกัน</option><option value="school">ชื่อสถานศึกษา</option></select></div>
+<div class="form-group claim-list-search-by"><label for="refundListSearchBy">ค้นหาจาก</label><select id="refundListSearchBy" class="form-control" name="searchBy"><option value="cl">เลขที่ CL</option><option value="cc">เลขที่ Case</option><option value="insured">ชื่อผู้เอาประกัน</option></select></div>
 <div class="claim-list-keyword claim-floating-keyword"><label for="refundListKeyword">คำค้นหา</label><input type="search" class="form-control" id="refundListKeyword" name="keyword" placeholder="ระบุคำค้นหา" aria-describedby="refundListKeywordError"><p class="claim-keyword-error" id="refundListKeywordError" role="alert"></p></div>
 <div class="claim-list-filter-actions ca-filter-actions"><button class="btn btn-primary-blue" type="submit"><span class="material-icons" aria-hidden="true">search</span> ค้นหา</button><button class="btn btn-default" type="reset"><span class="material-icons" aria-hidden="true">restart_alt</span> ล้างค่า</button></div>
 <p class="claim-list-filter-error" role="alert"></p>
@@ -12293,7 +12293,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <tr>
 <th>เลขที่ CL</th>
 <th>เลขที่ Case</th>
-<th>วันที่สร้างเคลม</th>
+<th>วันที่โอนคืน</th>
 <th>ชื่อผู้เอาประกัน</th>
 <th style="text-align:right;">จำนวนเงิน</th>
 <th style="text-align:right;">โอนคืน</th>
@@ -12441,7 +12441,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <span class="info-value">00054 - สุวัฒนา อินทะปัญญา</span>
 </div>
 <div class="refund-add-fact refund-add-fact--wide">
-<span class="info-label">ยอดเงินที่โอนแล้ว</span>
+<span class="info-label">จำนวนเงินที่โอนแล้ว</span>
 <span class="info-value"><span id="selectedRefundClaimTransferred">4,000.00</span> บาท</span>
 </div>
 <span hidden="" id="refundClaimCountText">2</span>
@@ -12454,9 +12454,9 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="card-header refund-add-card-title" id="refundAddFormTitle"><span aria-hidden="true" class="material-icons">currency_exchange</span>บันทึกคืนเงิน</div>
 <div class="card-body refund-add-form-body">
 <div class="form-group refund-add-field" data-refund-item="" id="selectedRefundClaimRow">
-<label for="refundAmount1">ยอดเงินที่ต้องการโอนคืน <span>*</span></label>
+<label for="refundAmount1">จำนวนเงินที่ต้องการโอนคืน <span>*</span></label>
 <div class="refund-add-money-control"><input class="form-control input-table-amount" data-base="4000" data-name-source="selectedRefundClaimName" id="refundAmount1" oninput="calculateRefundTotal()" placeholder="ระบุจำนวนเงิน" type="number" value=""><span>บาท</span></input></div>
-<div class="field-error-text" id="refundAmountErrorText">กรุณาระบุยอดเงินที่ต้องการโอนคืน</div>
+<div class="field-error-text" id="refundAmountErrorText">กรุณาระบุจำนวนเงินที่ต้องการโอนคืน</div>
 </div>
 <div data-refund-item="" id="refundClaimRow2" style="display:none;">
 <input class="input-table-amount" data-base="1900" data-name-value="นางสาวชลธิชา รัตนมณี" id="refundAmount2" oninput="calculateRefundTotal()" type="number" value=""/>
@@ -13539,7 +13539,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="content-page" id="financialConditionsPage">
   <div class="fc688-shell">
     <header class="fc688-head">
-      <div class="fc688-heading"><span class="material-icons" aria-hidden="true">menu_book</span><div><div class="fc688-eyebrow">เอกสารสำหรับพัฒนา · จัดการเงินเคลม</div><h2>เงื่อนไขการทำงานแต่ละหน้า</h2><p>เลือกเมนูด้านซ้าย แล้วอ่านเงื่อนไขต่อเนื่องได้ทันที</p></div></div>
+      <div class="fc688-heading"><h2>เงื่อนไขการทำงานแต่ละหน้า</h2></div>
       <div class="fc688-head-actions"><span class="fc688-version" id="fc688Version" data-release-version></span><button class="btn btn-default" type="button" onclick="downloadClaimAgentHandoff()"><span class="material-icons" aria-hidden="true">download</span>Handoff ฉบับละเอียด</button></div>
     </header>
     <div class="fc688-workspace">
@@ -13556,7 +13556,13 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
         <button type="button" class="fc688-nav-btn fc688-shared-btn" data-fc-select="shared" aria-pressed="false" onclick="ClaimAgentFinancialConditions.selectGroup('shared')"><span class="material-icons" aria-hidden="true">rule</span><span>เงื่อนไขร่วม</span></button>
       </nav>
       <main class="fc688-panel" aria-label="เนื้อหาเงื่อนไข">
-        <div class="fc688-panel-head"><div><strong id="fc688CurrentGroup">โอนเพิ่ม</strong><span id="fc688ResultCount" role="status" aria-live="polite">กำลังเตรียมเนื้อหา</span></div></div>
+        <div class="fc688-panel-head">
+          <div><strong id="fc688CurrentGroup">โอนเพิ่ม</strong><span id="fc688ResultCount" role="status" aria-live="polite"></span></div>
+          <div class="fc688-search">
+            <span class="material-icons" aria-hidden="true">search</span>
+            <input type="search" class="form-control" id="fc688Search" aria-label="ค้นหาหัวข้อในหมวดที่เลือก" placeholder="ค้นหาในหมวดนี้">
+          </div>
+        </div>
         <div class="fc688-reader" id="fc688Reader" tabindex="0" aria-label="อ่านรายละเอียดเงื่อนไข"></div>
         <div class="fc688-empty" id="fc688Empty" hidden><span class="material-icons" aria-hidden="true">search_off</span><strong>ไม่พบหัวข้อที่ตรงกัน</strong><p id="fc688EmptyText">ลองเปลี่ยนคำค้น</p><button class="btn btn-default" type="button" onclick="ClaimAgentFinancialConditions.filter('')">ล้างคำค้น</button></div>
       </main>
@@ -13632,7 +13638,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <thead><tr><th scope="col">สถานะที่แสดงหน้าบ้าน</th><th scope="col">หน้าที่แสดง</th><th scope="col">เงื่อนไขการแสดง</th><th scope="col">ผลที่ผู้ใช้งานเห็น / ดำเนินการ</th></tr></thead>
 <tbody>
 <tr><td><span class="ca-status-badge ca-s-pending">รอดำเนินการ</span></td><td>รายการคืนเงิน</td><td>QR ใช้งานได้และยังรอชำระ</td><td>เปิดหรือดาวน์โหลด QR</td></tr>
-<tr><td><span class="ca-status-badge ca-s-fail">QR หมดอายุ</span></td><td>รายการคืนเงิน</td><td>ถึงเวลาหมดอายุและยังรอชำระ</td><td>เลือกตัวกรอง QR หมดอายุ หรือเปิด QR เพื่อสร้างใหม่ในรายการเดิม</td></tr>
+<tr><td><span class="ca-status-badge ca-s-fail">QR หมดอายุ</span></td><td>รายการคืนเงิน</td><td>ถึงเวลาหมดอายุและยังรอชำระ</td><td>เลือกตัวกรอง QR หมดอายุ หรือตรวจผลชำระแล้วทำรายการใหม่ผ่านเมนูคืนเงิน</td></tr>
 <tr><td><span class="ca-status-badge ca-s-success">คืนเงินสำเร็จ</span></td><td>รายการคืนเงิน / อนุมัติคืนเงิน</td><td>ได้รับผลคืนเงินสำเร็จ</td><td>เปิดดูรายละเอียดและประวัติ</td></tr>
 <tr><td><span class="ca-status-badge ca-s-pending">รอพิจารณา</span></td><td>คำขอคืนเงินโรงพยาบาล</td><td>คำขอยังรอผู้มีสิทธิ์พิจารณา</td><td>กองทุนหรือผู้พัฒนาตัดสินรายการได้</td></tr>
 <tr><td><span class="ca-status-badge ca-s-fail">ปฏิเสธการคืนเงิน</span></td><td>อนุมัติคืนเงินโรงพยาบาล</td><td>ผู้มีสิทธิ์ปฏิเสธคำขอโรงพยาบาล</td><td>ดูสถานะและเหตุผลจากประวัติ</td></tr>
@@ -14316,7 +14322,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 </div>
 </div>
 </div>
-<!-- MODAL 11: แจ้งเตือนบันทึกคืนเงินไม่สำเร็จ (ยอดเงินโอนคืนเกินจำนวนเงินตามเคส) -->
+<!-- MODAL 11: แจ้งเตือนบันทึกคืนเงินไม่สำเร็จ (จำนวนเงินโอนคืนเกินจำนวนเงินตามเคส) -->
 <div class="modal-overlay" id="failRefundModal">
 <div class="modal-content-box">
 <div class="confirm-icon-wrapper" style="border-color:var(--red-border);">
@@ -14513,7 +14519,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 </div>
 </div>
 <div class="refund-history-summary-card">
-<div><span class="refund-history-summary-label">ยอดโอนคืนรวม</span><span class="refund-history-summary-help">ยอดเงินที่ดำเนินการคืนสำเร็จ</span></div>
+<div><span class="refund-history-summary-label">ยอดโอนคืนรวม</span><span class="refund-history-summary-help">จำนวนเงินที่ดำเนินการคืนสำเร็จ</span></div>
 <strong><span id="approveHistoryDetailRefundAmount">100.00</span><small> บาท</small></strong>
 </div>
 <table class="data-table" style="margin:20px 0 0;">
@@ -15134,10 +15140,12 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             var panel = document.getElementById('claimCoverageConditionalPanel');
             if (!panel) return;
             if (coverage === 'ค่ารักษา' || coverage === 'ค่าชดเชย') {
-                var calculator = coverage === 'ค่าชดเชย' && sub === 'IPD'
-                    ? '<button type="button" class="btn btn-default" style="width:100%;justify-content:center;margin-bottom:12px;" onclick="showDevToast(\'เปิดโปรแกรมคำนวณวงเงินเคลม\')"><span class="material-icons" style="font-size:18px;">calculate</span> เปิดโปรแกรมคำนวณวงเงินเคลม</button>' : '';
-                var discharge = sub === 'IPD' ? '<div class="form-group"><label>วันที่ออกจากโรงพยาบาล<span style="color:var(--red-text);">*</span></label><input type="date" class="form-control" id="claimDischargeDate"></div>' : '';
-                panel.innerHTML = '<div class="claim-conditional-box">' + calculator + '<div class="form-row-3">' + discharge + '<div class="form-group"><label>ลักษณะค่าใช้จ่าย</label><div class="claim-chip-group"><label class="claim-chip active"><input type="radio" name="expenseKind" checked> อุบัติเหตุ</label><label class="claim-chip"><input type="radio" name="expenseKind"> อื่นๆ</label></div></div><div class="form-group"><label>อาการ/รายการรักษา</label><select class="form-control"><option>--- เลือกรายการ ---</option><option>ค่ารักษาพยาบาล</option><option>ค่าห้องและค่าอาหาร</option></select></div></div></div>';
+                var discharge = sub === 'IPD' ?
+                    '<div class="form-group"><label for="nativeIpdAdmitTime">เวลาเข้าโรงพยาบาล</label><input type="time" step="1" class="form-control" id="nativeIpdAdmitTime" required></div>' +
+                    '<div class="form-group"><label for="claimDischargeDate">วันที่ออกจากโรงพยาบาล</label><input type="date" class="form-control" id="claimDischargeDate" required></div>' +
+                    '<div class="form-group"><label for="nativeIpdDischargeTime">เวลาออกจากโรงพยาบาล</label><input type="time" step="1" class="form-control" id="nativeIpdDischargeTime" required></div>' : '';
+                var summary = sub === 'IPD' ? '<p id="nativeIpdStaySummary" role="status"></p>' : '';
+                panel.innerHTML = '<div class="claim-conditional-box">' + summary + '<div class="form-row-3">' + discharge + '<div class="form-group"><label>ลักษณะค่าใช้จ่าย</label><div class="claim-chip-group"><label class="claim-chip active"><input type="radio" name="expenseKind" checked> อุบัติเหตุ</label><label class="claim-chip"><input type="radio" name="expenseKind"> อื่นๆ</label></div></div><div class="form-group"><label>อาการ/รายการรักษา</label><select class="form-control"><option>--- เลือกรายการ ---</option><option>ค่ารักษาพยาบาล</option><option>ค่าห้องและค่าอาหาร</option></select></div></div></div>';
                 return;
             }
             var common = '<div class="form-row-3"><div class="form-group"><label>วันที่ออกจากโรงพยาบาล<span style="color:var(--red-text);">*</span></label><input type="date" class="form-control" id="claimDischargeDate"></div>' + (coverage === 'เสียชีวิต' ? '<div class="form-group"><label>วันที่เสียชีวิต<span style="color:var(--red-text);">*</span></label><input type="date" class="form-control" id="claimDeathDate"></div>' : '') + '<div class="form-group"><label>การวินิจฉัย</label><select class="form-control" id="claimDiagnosis"><option value="">--- เลือก ---</option><option>บาดเจ็บจากอุบัติเหตุ</option><option>สูญเสียอวัยวะ</option></select></div></div><div class="form-group"><label>หมายเหตุ</label><input class="form-control" id="claimNote" placeholder="ระบุหมายเหตุเพิ่มเติม"></div>';
@@ -15149,6 +15157,30 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             panel.innerHTML = '<div class="claim-conditional-box">' + common + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><strong>เลือกอวัยวะที่สูญเสีย</strong><span class="badge-status badge-active" id="claimBodyPartCount">เลือกแล้ว 0 รายการ</span></div><div class="claim-body-part-grid">' + parts.map(function (part) { return '<button type="button" class="claim-body-part" onclick="toggleNativeBodyPart(this)"><span class="material-icons">' + part[0] + '</span>' + part[1] + '</button>'; }).join('') + '</div></div>';
         }
 
+        function nativeIpdStay() {
+            var getValue = function (id) { return document.getElementById(id)?.value || ''; };
+            var admitDate = getValue('claimTreatmentDate'), admitTime = getValue('nativeIpdAdmitTime');
+            var dischargeDate = getValue('claimDischargeDate'), dischargeTime = getValue('nativeIpdDischargeTime');
+            if (!admitDate || !admitTime || !dischargeDate || !dischargeTime) return null;
+            return window.ClaimAgentOrdinaryBenefits.getIpdStay({
+                admitDateTime: admitDate + 'T' + admitTime,
+                dischargeDateTime: dischargeDate + 'T' + dischargeTime
+            });
+        }
+
+        function updateNativeIpdStay() {
+            var summary = document.getElementById('nativeIpdStaySummary');
+            if (!summary) return;
+            var stay = nativeIpdStay();
+            summary.textContent = !stay ? 'ระบุวันและเวลาเข้า–ออกโรงพยาบาลเพื่อคำนวณวันนอน' :
+                stay.error ? 'กรุณาตรวจสอบวันและเวลาเข้า–ออกโรงพยาบาล' :
+                'พักรักษา ' + stay.days + ' วัน ' + stay.nights + ' คืน';
+        }
+
+        document.addEventListener('input', function (event) {
+            if (['claimTreatmentDate','nativeIpdAdmitTime','claimDischargeDate','nativeIpdDischargeTime'].includes(event.target.id)) updateNativeIpdStay();
+        });
+
         function updateNativeClaimBenefit() {
             var coverage = document.querySelector('input[name="coverageType"]:checked');
             var sub = document.querySelector('input[name="claimSub"]:checked');
@@ -15156,6 +15188,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             var coverageValue = coverage ? coverage.value : 'ค่ารักษา';
             var subValue = sub ? sub.value : 'OPD';
             renderNativeClaimConditionalFields(coverageValue, subValue);
+            updateNativeIpdStay();
             var selected = nativeClaimSourceData.find(function (row) { return row.appId === nativeSelectedClaimAppId; }) || {};
             var limits = {
                 'ค่ารักษา|OPD':'ค่ารักษาพยาบาลผู้ป่วยนอก · สูงสุด 5,000.00 บาท/ครั้ง',
@@ -15213,7 +15246,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             var coverage = (document.querySelector('input[name="coverageType"]:checked') || {}).value || '';
             if (coverage === 'ค่ารักษา' || coverage === 'ค่าชดเชย') return [
                 {key:'idcard',code:'DOC690600229',name:'บัตรประชาชน',required:true,checks:['ชื่อ-สกุล','เลขที่บัตรประชาชน']},
-                {key:'receipt',code:'DOC690600230',name:'ใบเสร็จ',required:true,checks:['ชื่อโรงพยาบาล','เลขที่ใบเสร็จ','วันที่ออกเอกสาร','ชื่อผู้ป่วย','ยอดเงินสุทธิ']},
+                {key:'receipt',code:'DOC690600230',name:'ใบเสร็จ',required:true,checks:['ชื่อโรงพยาบาล','เลขที่ใบเสร็จ','วันที่ออกเอกสาร','ชื่อผู้ป่วย','จำนวนเงินสุทธิ']},
                 {key:'medcert',code:'DOC690600231',name:'ใบรับรองแพทย์',required:true,checks:['ชื่อโรงพยาบาล','วันที่เข้ารักษา','ชื่อผู้ป่วย']}
             ];
             return [{key:'other',code:'DOC690600229',name:'เอกสารประกอบการพิจารณาเคลม',required:true}];
@@ -15265,6 +15298,18 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
                     return;
                 }
             }
+            var stay = null;
+            if (document.getElementById('nativeIpdStaySummary')) {
+                stay = nativeIpdStay();
+                if (!stay || stay.error) {
+                    showDevToast('กรุณาตรวจสอบวันและเวลาเข้า–ออกโรงพยาบาล');
+                    var fields = ['nativeIpdAdmitTime','claimDischargeDate','nativeIpdDischargeTime'].map(function (id) { return document.getElementById(id); });
+                    var invalid = fields.find(function (field) { return !field.value; }) || fields[2];
+                    invalid.classList.add('is-invalid');
+                    invalid.focus();
+                    return;
+                }
+            }
             if (!amount || amount <= 0) {
                 amountInput.classList.add('is-invalid');
                 showDevToast('กรุณากรอกจำนวนเงินโอนให้ถูกต้อง');
@@ -15294,6 +15339,9 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
                 '<div class="info-item"><span class="info-label">วันที่เกิดเหตุ :</span><span class="info-value">' + escapeNativeClaimText(document.getElementById('claimIncidentDate').value) + '</span></div>' +
                 '<div class="info-item"><span class="info-label">วันที่รักษา :</span><span class="info-value">' + escapeNativeClaimText(document.getElementById('claimTreatmentDate').value) + '</span></div>' +
                 '<div class="info-item"><span class="info-label">โรงพยาบาล :</span><span class="info-value">' + escapeNativeClaimText(document.getElementById('claimHospital').value) + '</span></div>';
+            if (stay) document.getElementById('claimConfirmDetails').insertAdjacentHTML('beforeend',
+                '<div class="info-item"><span class="info-label">ระยะเวลาพักรักษา :</span><span class="info-value">' +
+                stay.days + ' วัน ' + stay.nights + ' คืน</span></div>');
             document.getElementById('claimConfirmTotal').innerText = amount.toLocaleString('th-TH', {minimumFractionDigits:2, maximumFractionDigits:2}) + ' บาท';
             var uploadedDocs = getNativeClaimDocumentRules().filter(function (doc) { return nativeClaimDocuments[doc.key]; });
             document.getElementById('claimConfirmDocuments').innerHTML = '<div style="font-weight:700;margin-bottom:8px;">เอกสารประกอบเคลม</div><p class="claim-ocr-prototype-note">รายการนี้เป็น Prototype: แนบไฟล์ในเครื่องเท่านั้น ยังไม่ได้ส่งเข้า DocStorage หรือผ่าน OCR</p><div style="display:flex;flex-wrap:wrap;gap:8px;">' + uploadedDocs.map(function (doc) {
@@ -15775,7 +15823,11 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             }
             var coverage = document.querySelector('input[name="inlineCoverage"]:checked');
             var sub = document.querySelector('input[name="inlineClaimSub"]:checked');
-            var selected = nativeClaimSourceData.find(function (row) { return row.appId === nativeSelectedClaimAppId; }) || {};
+            var selected = nativeClaimSourceData.find(function (row) { return row.appId === nativeSelectedClaimAppId; });
+            if (!selected) {
+                showDevToast('กรุณาเลือกผู้เอาประกันจากผลการค้นหา');
+                return;
+            }
             pendingInlineClaimTransfer = {
                 selected:selected,
                 amount:numericAmount,
@@ -15865,42 +15917,20 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
         }
 
         function closeInlineClaimTransferSuccess() {
-            // ปิด Popup แล้ว Reset หน้าการแจ้งเคลมทั้งหมดกลับสู่จุดเริ่มต้น
-            // โดยคง Transaction ที่สร้างสำเร็จไว้ในข้อมูลระบบตามปกติ
             closeModal('inlineClaimTransferSuccessModal');
-            pendingInlineClaimTransfer = null;
-
-            // Reset ฟอร์มย่อย / Validation / เอกสาร / ผลค้นหา / หน้าบันทึกเคลม
-            resetInlineClaimTest();
-            resetNativeClaimFlow();
-            nativeSelectedClaimAppId = '';
-
-            // ป้องกัน Modal ของ Flow แจ้งเคลมค้าง หากมี state ซ้อนอยู่
-            ['inlineClaimTransferConfirmModal','inlineAddAccountModal','inlineAddContactModal'].forEach(function (id) {
-                var modal = document.getElementById(id);
-                if (modal) modal.classList.remove('active');
-            });
-
-            // กลับหน้าเริ่มต้น "แจ้งเคลม > ค้นหาผู้เอาประกัน" และ Reset UI/Menu
             openClaimFeature('new');
-
-            // ยืนยันว่าผลค้นหาและรายละเอียดผู้เอาประกันเดิมไม่ค้างบนหน้า
-            var resultCard = document.getElementById('nativeClaimResultCard');
-            var resultBody = document.getElementById('nativeClaimResultBody');
-            var resultCount = document.getElementById('nativeClaimResultCount');
-            var keyword = document.getElementById('nativeClaimKeyword');
-            if (resultCard) resultCard.style.display = 'none';
-            if (resultBody) resultBody.innerHTML = '';
-            if (resultCount) resultCount.innerText = '0-0 จาก 0';
-            if (keyword) keyword.value = '';
-            hideNativeInsuredDetail();
-
-            window.scrollTo({ top: 0, behavior: 'auto' });
+            window.scrollTo({top:0,behavior:'auto'});
         }
 
         function openNativeInsuredDetail(appId) {
-            nativeSelectedClaimAppId = appId;
-            var selected = nativeClaimSourceData.find(function (row) { return row.appId === appId; }) || nativeClaimSourceData[nativeClaimSourceData.length - 1];
+            var selected = nativeClaimSourceData.find(function (row) { return row.appId === appId; });
+            if (!selected) {
+                nativeSelectedClaimAppId = '';
+                hideNativeInsuredDetail();
+                showDevToast('กรุณาเลือกผู้เอาประกันจากผลการค้นหา');
+                return;
+            }
+            nativeSelectedClaimAppId = selected.appId;
             var detail = [
                 ['Application ID', selected.appId], ['ชื่อผู้เอาประกัน', selected.name], ['เลขบัตรประชาชน', selected.idCard],
                 ['ผลิตภัณฑ์', selected.product], ['แผนประกัน', selected.plan], ['วันที่เริ่มคุ้มครอง', selected.start],
@@ -16166,6 +16196,8 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 
             var currentClaimPage = document.querySelector('.content-page.active');
             var currentClaimPageId = currentClaimPage ? currentClaimPage.id : '';
+            if(currentClaimPageId==='transferAddPage'&&pageId!=='transferAddPage')currentTransferRecord=null;
+            if(currentClaimPageId==='refundAddPage'&&pageId!=='refundAddPage')currentRefundRecord=null;
             var claimFlowPages = ['claimMonitorNativePage','claimAddPage','claimConfirmPage'];
             var preserveClaimState = claimFlowPages.indexOf(currentClaimPageId) !== -1 && claimFlowPages.indexOf(pageId) !== -1;
             if (claimFlowPages.indexOf(currentClaimPageId) !== -1 && !preserveClaimState) resetNativeClaimFlow();
@@ -16247,7 +16279,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
                 document.getElementById('menuClaimNoticeSection').classList.add('section-active');
                 document.getElementById('menuClaimSearch').classList.add('active');
                 document.getElementById('pageHeaderTitle').innerText = 'รายละเอียดการแจ้งเคลม';
-                document.getElementById('breadcrumbArea').innerHTML = 'แจ้งเคลม &gt; ค้นหาการแจ้งเคลม &gt; รายละเอียด';
+                document.getElementById('breadcrumbArea').innerHTML = 'แจ้งเคลม &gt; ค้นหาการแจ้งเคลม &gt; รายละเอียดการแจ้งเคลม';
             } else if (pageId === 'mockDataPage') {
                 document.getElementById('mockDataPage').classList.add('active');
                 if (mockMenu) mockMenu.classList.add('section-active');
@@ -16526,9 +16558,11 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
         }
         function openTransferDetail(searchValue) {
             var rows=getClaimSearchResults(searchValue);
-            var record=rows.length?rows[0]:null;
+            var record=rows[0];
+            if(!record)return false;
             switchPage('transferAddPage');
-            applyTransferDetailData(searchValue, record);
+            applyTransferDetailData(record.cc, record);
+            switchDetailTab('detail');
         }
         function getFirstClaimAccount(record) {
             if (!record) return null;
@@ -16577,6 +16611,9 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
                     amountInput.dataset.limit=String(record.coverageLimit || 0);
                 }
             }
+            document.getElementById('reasonSelect').value='';
+            document.getElementById('noteInput').value='';
+            refreshAllFloatingLabels();
             calculateTotal();
         }
         function resetTransferSearchResult(){
@@ -16585,6 +16622,8 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             document.getElementById('transferSearchActionBtn').disabled=true;
         }
         function openSearchTransferModal() {
+            currentTransferRecord=null;
+            document.getElementById('transferSearchResultBody').replaceChildren();
             var input=document.getElementById('searchCpgInput'); input.value='';
             setFieldError(input,document.getElementById('searchErrorText'),false); updateFieldHasValue(input);
             resetTransferSearchResult(); document.getElementById('searchTransferModal').classList.add('active');
@@ -16791,7 +16830,7 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             });
         }
 
-        // อ้างอิงข้อมูลจำนวนเงินจากคอลัมน์ "ยอดเงินโอนเพิ่ม" ในตารางรายการ (แถวที่ถูกซ่อนไว้จะไม่ถูกนับ)
+        // อ้างอิงข้อมูลจำนวนเงินจากคอลัมน์ "จำนวนเงินโอนเพิ่ม" ในตารางรายการ (แถวที่ถูกซ่อนไว้จะไม่ถูกนับ)
         function getTransferAmountData() {
             var data = { items: [], total: 0 };
             var amountInputs = document.querySelectorAll('#detailTabContent .input-table-amount');
@@ -16827,7 +16866,7 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
         }
 
         function openConfirmModal() {
-            // อัปเดตยอดเงิน Recheck ใน Modal ยืนยันการทำรายการ ให้อ้างอิงตามคอลัมน์ "ยอดเงินโอนเพิ่ม" ล่าสุด
+            // อัปเดตจำนวนเงิน Recheck ใน Modal ยืนยันการทำรายการ ให้อ้างอิงตามคอลัมน์ "จำนวนเงินโอนเพิ่ม" ล่าสุด
             renderAmountRecheck('confirm');
             document.getElementById('confirmModal').classList.add('active');
         }
@@ -17008,7 +17047,7 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             pendingRetryRowId = rowId || null;
 
             if (relation === undefined) {
-                // เรียกจากปุ่มดินสอในหน้ารายละเอียด: อ้างอิงยอดรวมจากคอลัมน์ "ยอดเงินโอนเพิ่ม" ในตารางรายการปัจจุบัน
+                // เรียกจากปุ่มดินสอในหน้ารายละเอียด: อ้างอิงยอดรวมจากคอลัมน์ "จำนวนเงินโอนเพิ่ม" ในตารางรายการปัจจุบัน
                 oldRelation = document.getElementById('displayRelation').innerText;
                 oldBankCode = document.getElementById('displayBankLogo').innerText.trim();
                 oldAccountNo = document.getElementById('displayAccountNo').innerText;
@@ -17181,6 +17220,8 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
         /* ================= REFUND (คืนเงิน) LOGIC - Spec22 / Spec23 ================= */
 
         function openSearchRefundModal() {
+            currentRefundRecord=null;
+            document.getElementById('refundSearchResultBody').replaceChildren();
             var input=document.getElementById('searchRefundCpgInput'); input.value='';
             setFieldError(input,document.getElementById('searchRefundErrorText'),false); updateFieldHasValue(input);
             resetRefundSearchResult(); document.getElementById('searchRefundModal').classList.add('active');
@@ -17264,7 +17305,13 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             }
             closeModal('searchRefundModal'); openRefundDetail(selectedRefundSearchCC);
         }
-        function openRefundDetail(searchValue) { switchPage('refundAddPage'); applyRefundDetailData(searchValue); }
+        function openRefundDetail(searchValue) {
+            var record=getClaimSearchResults(searchValue)[0];
+            if(!record)return false;
+            switchPage('refundAddPage');
+            applyRefundDetailData(record.cc);
+            switchRefundDetailTab('detail');
+        }
         function applyRefundDetailData(searchValue) {
             var value=(searchValue||'').trim().toUpperCase();
             var rows=getClaimSearchResults(value), record=rows[0]||null;
@@ -19200,6 +19247,17 @@ var refundPartyLabel=document.getElementById('refundDetailPartyLabel');
         });
         window.openClaimFeature = function (view) {
             claimFeatureCurrentView = view || 'new';
+            if (claimFeatureCurrentView === 'new') {
+                nativeSelectedClaimAppId = '';
+                pendingInlineClaimTransfer = null;
+                resetNativeClaimFlow();
+                resetInlineClaimTest();
+                document.getElementById('nativeInsuredDetailGrid').replaceChildren();
+                ['inlineClaimTransferConfirmModal','inlineAddAccountModal','inlineAddContactModal'].forEach(function (id) {
+                    document.getElementById(id)?.classList.remove('active');
+                });
+            }
+
             var pageMap = { new:'claimMonitorNativePage', transfer:'claimTransferTrackingNativePage', search:'claimSearchNativePage' };
             var menuMap = { new:'menuClaimAdd', transfer:'menuClaimTransferTracking', search:'menuClaimSearch' };
             var titleMap = { new:'แจ้งเคลม', transfer:'ติดตามการโอนเงิน', search:'ค้นหาการแจ้งเคลม' };
@@ -21004,7 +21062,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return;
     }
     if(!hasAmount||total<=0){
-      showTransferSubmitError('บันทึกไม่สำเร็จ','กรุณาตรวจสอบยอดเงิน');
+      showTransferSubmitError('บันทึกไม่สำเร็จ','กรุณาตรวจสอบจำนวนเงิน');
       return;
     }
 
@@ -21136,7 +21194,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if(op.source==='refund-qr'){
       if(rr){
         var statusBadge=rr.querySelector('.refund-status-cell .badge-status');
-        var expired=state==='pending'&&Date.now()>=Date.parse(op.qrExpiresAt);
+        var expired=state==='qr_expired'||(state==='pending'&&Date.now()>=Date.parse(op.qrExpiresAt));
         rr.dataset.qrExpired=String(expired);
         statusBadge.lastChild.textContent=state==='success'?' คืนเงินสำเร็จ':expired?' QR หมดอายุ':' รอดำเนินการ';
         statusBadge.classList.toggle('refund-qr-expired-status',expired);
@@ -21147,8 +21205,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           var mark=document.createElement('span');mark.className='material-icons';mark.setAttribute('aria-hidden','true');mark.textContent=icon;
           button.appendChild(mark);button.onclick=handler;actions.appendChild(button);
         }
-        if(state==='pending')addAction('qr_code_2','ดู QR Code',function(){window.openRefundQrByOperation(operationId);});
-        addAction('visibility','ดูรายละเอียด',function(){window.openRefundQrDetails(record,op);});
+        addAction('visibility','ดูรายละเอียดการแจ้งเคลม '+record.cc,function(event){window.openUnifiedClaimDetailFromRow(event.currentTarget);});
+        if(state==='pending'&&!expired)addAction('qr_code_2','ดู QR Code',function(){window.openRefundQrByOperation(operationId);});
         cell.replaceChildren(actions);
       }
       try{filterRefundTable();}catch(e){}
@@ -21919,7 +21977,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var raw=getClaimSearchResults(val);if(!raw.length){err.innerText='ไม่พบข้อมูลของรายการเคลมนี้';setFieldError(input,err,true);resetTransferSearchResult();return;}
     var rows=filterAccessible(raw,ACTION_ADD);if(!rows.length){showDenied(ACTION_ADD,input,err);resetTransferSearchResult();return;}
     setFieldError(input,err,false);
-    if(/^CC/.test(val)){var rec=rows[0],e=getClaimFunctionEligibility(rec);if(!e.ok){err.innerText=e.message;setFieldError(input,err,true);resetTransferSearchResult();return;}resetTransferSearchResult();closeModal('searchTransferModal');openTransferDetail(rec.cc);return;}
+    if(/^CC/.test(val)){var rec=rows[0],e=getClaimFunctionEligibility(rec);if(!e.ok){err.innerText=e.message;setFieldError(input,err,true);resetTransferSearchResult();return;}resetTransferSearchResult();closeModal('searchTransferModal');resetTransferSearchResult();openTransferDetail(rec.cc);return;}
     renderTransferSearchResults(rows);
   };
   window.submitSearchRefund=function(){
@@ -21929,20 +21987,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var raw=getClaimSearchResults(val);if(!raw.length){err.innerText='ไม่พบข้อมูลของรายการเคลมนี้';setFieldError(input,err,true);resetRefundSearchResult();return;}
     var rows=filterAccessible(raw,ACTION_REFUND);if(!rows.length){showDenied(ACTION_REFUND,input,err);resetRefundSearchResult();return;}
     setFieldError(input,err,false);
-    if(/^CC/.test(val)){var rec=rows[0],e=getClaimFunctionEligibility(rec);if(!e.ok){err.innerText=e.message;setFieldError(input,err,true);resetRefundSearchResult();return;}resetRefundSearchResult();closeModal('searchRefundModal');openRefundDetail(rec.cc);return;}
+    if(/^CC/.test(val)){var rec=rows[0],e=getClaimFunctionEligibility(rec);if(!e.ok){err.innerText=e.message;setFieldError(input,err,true);resetRefundSearchResult();return;}resetRefundSearchResult();closeModal('searchRefundModal');resetRefundSearchResult();openRefundDetail(rec.cc);return;}
     renderRefundSearchResults(rows);
   };
 
   var previousTransferSelection=window.confirmTransferSearchSelection;
   window.confirmTransferSearchSelection=function(){
-    if(!selectedTransferSearchCC)return;var rec=getClaimRecordByCC(selectedTransferSearchCC);
+    if(!selectedTransferSearchCC||!document.getElementById('searchTransferModal').classList.contains('active'))return;var rec=getClaimRecordByCC(selectedTransferSearchCC);
     if(!canAccessRecord(rec,ACTION_ADD)){showDenied(ACTION_ADD,document.getElementById('searchCpgInput'),document.getElementById('searchErrorText'));return;}
     var e=getClaimFunctionEligibility(rec);if(!e.ok){var input=document.getElementById('searchCpgInput'),err=document.getElementById('searchErrorText');err.innerText=e.message;setFieldError(input,err,true);return;}
     closeModal('searchTransferModal');openTransferDetail(rec.cc);
   };
   var previousRefundSelection=window.confirmRefundSearchSelection;
   window.confirmRefundSearchSelection=function(){
-    if(!selectedRefundSearchCC)return;var rec=getClaimRecordByCC(selectedRefundSearchCC);
+    if(!selectedRefundSearchCC||!document.getElementById('searchRefundModal').classList.contains('active'))return;var rec=getClaimRecordByCC(selectedRefundSearchCC);
     if(!canAccessRecord(rec,ACTION_REFUND)){showDenied(ACTION_REFUND,document.getElementById('searchRefundCpgInput'),document.getElementById('searchRefundErrorText'));return;}
     var e=getClaimFunctionEligibility(rec);if(!e.ok){var input=document.getElementById('searchRefundCpgInput'),err=document.getElementById('searchRefundErrorText');err.innerText=e.message;setFieldError(input,err,true);return;}
     closeModal('searchRefundModal');openRefundDetail(rec.cc);
@@ -24615,6 +24673,8 @@ body .inline-account-error{position:static!important;width:100%;margin:4px 0 0!i
         var refundDate=op.paytransferPaidAt||op.completedAt||op.updatedAt||op.createdAt;
         if(status==='success')push('คืนเงินสำเร็จ',(op.source==='refund-qr'?'Paytransfer':decisionActor(record,op,'success')),-amount,refundDate,'refund_success',60);
         else if(status==='rejected')push('ปฏิเสธการคืนเงิน',decisionActor(record,op,'rejected'),null,refundDate,'refund_rejected',55);
+        if(op.source==='refund-qr'&&op.qrExpiresAt&&(status==='qr_expired'||status==='pending'&&Date.now()>=Date.parse(op.qrExpiresAt)))
+          push('QR หมดอายุ','System',null,op.qrExpiresAt,'refund_qr_expired',60);
       }
     });
     return rows;
@@ -24778,6 +24838,7 @@ body .inline-account-error{position:static!important;width:100%;margin:4px 0 0!i
     else if(type==='โอนเงินสำเร็จ'||type==='โอนเงินไม่สำเร็จ'){title='แจ้งผลการโอนเงิน';icon='notifications_active';highlight=true;status=type==='โอนเงินสำเร็จ'?'โอนสำเร็จ':'โอนไม่สำเร็จ';tone=type==='โอนเงินสำเร็จ'?'success':'fail';}
     else if(type==='อนุมัติขยายวงเงิน'){icon='trending_up';tone='success';}
     else if(type==='ขยายวงเงิน'){icon='trending_up';status='รอพิจารณา';tone='pending';}
+    else if(type==='QR หมดอายุ'){icon='schedule';tone='fail';desc=op?.qrReference?'เลขอ้างอิง '+op.qrReference:'';}
     else if(type==='โอนเพิ่ม'){icon='add_card';status='บันทึกคำขอ';tone='pending';}
     else if(type==='คืนเงิน'){icon='currency_exchange';status='รออนุมัติ';tone='pending';}
     else if(type==='สร้าง QR Code คืนเงิน'){icon='qr_code';status='รอดำเนินการ';tone='pending';desc=op?'จำนวนเงิน '+money(op.amount)+' บาท':'';}
@@ -27109,6 +27170,14 @@ html body :is(#transferListFilters,#refundListFilters) .claim-list-branch:is(:fo
     keyword.addEventListener('blur',validateKeyword);
     searchBy.addEventListener('change',validateKeyword);
     syncBranch();
+    function initializeDateRange(){
+      const {from,to}=window.ca631ClaimMonthRange();
+      form.elements.namedItem('from').value=from;
+      form.elements.namedItem('to').value=to;
+      applied[kind]={from:dateKey(from),to:dateKey(to),searchBy:searchBy.value,keyword:''};
+      run();
+    }
+    document.addEventListener('DOMContentLoaded',initializeDateRange,{once:true});
     form.addEventListener('submit',event=>{
       event.preventDefault();
       if(!validateKeyword()){keyword.focus();return;}
@@ -27142,6 +27211,10 @@ html body :is(#transferListFilters,#refundListFilters) .claim-list-branch:is(:fo
     var td=document.createElement('td');td.colSpan=9;td.style.cssText='padding:24px;text-align:center;color:var(--text-muted);';
     td.textContent=text;row.appendChild(td);body.appendChild(row);
   }
+  const refundDateFormatter=new Intl.DateTimeFormat('th-TH',{
+    timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+  });
   window.filterRefundTable=function(resetPage){
     if(updating)return 0;
     var body=byId('refundTableBody');if(!body)return 0;
@@ -27155,7 +27228,15 @@ html body :is(#transferListFilters,#refundListFilters) .claim-list-branch:is(:fo
         var branch=(byId('refundBranchFilterSelect')||{}).value||'',status=(byId('refundStatusFilterSelect')||{}).value||'';
         recordRows(body).forEach(function(r){r.style.display=(!branch||r.dataset.branch===branch)&&(!status||r.dataset.status===status)?'':'none';});
       }
-      var rows=recordRows(body),filtered=rows.filter(function(r){return r.style.display!=='none'&&window.ClaimListFilters.matches('refund',r);});
+      var rows=recordRows(body);
+      rows.forEach(function(row){
+        var cell=row.cells[2],record=getClaimRecordByCC(row.dataset.cc);
+        if(row.dataset.claimCreatedAt===undefined)row.dataset.claimCreatedAt=record?.createdAt||cell.textContent.trim();
+        var op=record?.transactionOperations?.find(function(op){return op.operationId===row.dataset.operationId;});
+        var savedAt=Date.parse(op?.createdAt||op?.qrIssuedAt);
+        cell.textContent=Number.isFinite(savedAt)?refundDateFormatter.format(savedAt).replace(', ',' '):'–';
+      });
+      var filtered=rows.filter(function(r){return r.style.display!=='none'&&window.ClaimListFilters.matches('refund',r);});
       rows.forEach(function(r){if(!filtered.includes(r))r.style.display='none';});
       var total=filtered.length,size=Math.max(1,Number((byId('refundRowsPerPage')||{}).value)||10),pages=Math.max(1,Math.ceil(total/size));
       page=Math.min(Math.max(page,1),pages);
@@ -27885,18 +27966,28 @@ html body table :is(th,td).ca-full-claim-date {
   var actions={transferListPage:'filterTransferTable',refundListPage:'filterRefundTable',monitorApprovePage:'filterMonitorTable',monitorLimitPage:'filterLimitTable',bankInquiryPage:'submitBankSearch',editTransferPage:'submitEditSearch'};
   try{var name=actions[pageId];if(name&&typeof window[name]==='function')window[name]();}catch(e){}
  }
+ const mockTransferDateFormatter=new Intl.DateTimeFormat('th-TH',{
+  timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+ });
+ function mockTransferDate(daysAgo){
+  return mockTransferDateFormatter.format(Date.now()-daysAgo*86400000).replace(', ',' ');
+ }
  function populate(){
   if(!window.CA535InsuredData)return;
   people.forEach(function(p,index){
    var suffix=p.product,cl=html(p.cl),cc=html(p.cc),name=html(p.name),school=html(p.school),branch=html(p.branch),amount=p.amount,refund=p.refund;
    var attrs=common(p),date='28/09/2569 10:00:00';
-   row('transferTableBody','ca590Transfer'+suffix,attrs,
-    '<td>'+cl+'</td><td>'+cc+'</td><td>'+date+'</td><td>'+(p.product==='PA'?school:name)+'</td><td>'+branch+'</td><td style="text-align:right">'+amount+'</td><td style="text-align:right">500.00</td><td style="text-align:center">'+badge('รอดำเนินการ','pending')+'</td><td>-</td><td style="text-align:center"><button class="icon-action-btn" title="ดูรายละเอียด" onclick="ca593OpenExampleDetail(\'transfer\',\''+suffix+'\')"><span class="material-icons">visibility</span></button></td>');
+   const transferDate=mockTransferDate(index+2);
+   row('transferTableBody','ca590Transfer'+suffix,Object.assign({},attrs,{'transfer-date':transferDate,'claim-created-at':date}),
+    '<td>'+cl+'</td><td>'+cc+'</td><td>'+transferDate+'</td><td>'+(p.product==='PA'?school:name)+'</td><td>'+branch+'</td><td style="text-align:right">'+amount+'</td><td style="text-align:right">500.00</td><td style="text-align:center">'+badge('รอดำเนินการ','pending')+'</td><td>-</td><td style="text-align:center"><button class="icon-action-btn" title="ดูรายละเอียด" onclick="ca593OpenExampleDetail(\'transfer\',\''+suffix+'\')"><span class="material-icons">visibility</span></button></td>');
    if(p.product==='PH'){
-    row('transferTableBody','ca599TransferFailed',Object.assign(common(p),{cl:'CL6909305991',cc:'CC6909305991',status:'fail','retry-amount':'500','ca599-transfer-demo':'true'}),
-     '<td>CL6909305991</td><td>CC6909305991</td><td>30/09/2569 10:00:00</td><td>'+name+'</td><td>'+branch+'</td><td style="text-align:right">'+amount+'</td><td style="text-align:right">500.00</td><td style="text-align:center">'+badge('โอนเงินไม่สำเร็จ','fail')+'</td><td>บัญชีปลายทางปิด</td><td style="text-align:center"><button type="button" class="icon-action-btn" title="ดูรายละเอียด" onclick="ca600OpenFailedDetail()"><span class="material-icons">visibility</span></button><button class="icon-action-btn orange" title="แก้ไขบัญชีรับสินไหม" onclick="openEditAccountModal(\'ผู้เอาประกัน\',\'KTB\',\'1321000599\',\''+name+'\',500,\'ca599TransferFailed\',\'PH\')"><span class="material-icons">edit</span></button></td>');
+    const failedDate=mockTransferDate(1);
+    row('transferTableBody','ca599TransferFailed',Object.assign(common(p),{cl:'CL6909305991',cc:'CC6909305991',status:'fail','retry-amount':'500','ca599-transfer-demo':'true','transfer-date':failedDate,'claim-created-at':'30/09/2569 10:00:00'}),
+     '<td>CL6909305991</td><td>CC6909305991</td><td>'+failedDate+'</td><td>'+name+'</td><td>'+branch+'</td><td style="text-align:right">'+amount+'</td><td style="text-align:right">500.00</td><td style="text-align:center">'+badge('โอนเงินไม่สำเร็จ','fail')+'</td><td>บัญชีปลายทางปิด</td><td style="text-align:center"><button type="button" class="icon-action-btn" title="ดูรายละเอียด" onclick="ca600OpenFailedDetail()"><span class="material-icons">visibility</span></button><button class="icon-action-btn orange" title="แก้ไขบัญชีรับสินไหม" onclick="openEditAccountModal(\'ผู้เอาประกัน\',\'KTB\',\'1321000599\',\''+name+'\',500,\'ca599TransferFailed\',\'PH\')"><span class="material-icons">edit</span></button></td>');
    }
    var op='REFUND-690928590'+(index+1);
+   if(p.product==='PH')window.seedCompletedRefundMonitorMock?.(p,date);
    window.seedRefundQrMonitorMock?.(p,date);
    var mid='ca590Approve'+suffix;
    row('monitorTableBody',mid,Object.assign(common(p),{'owner-type':'branch','operation-id':op,cpg:p.cl}),
@@ -28120,6 +28211,19 @@ html body table :is(th,td).ca-full-claim-date {
 (function(){
  'use strict';
  var page=1,busy=false,previousFilter=window.filterTransferTable;
+ const transferDateFormatter=new Intl.DateTimeFormat('th-TH',{
+  timeZone:'Asia/Bangkok',day:'2-digit',month:'2-digit',year:'numeric',
+  hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+ });
+ function renderTransferDate(row){
+  const cell=row.cells[2],record=getClaimRecordByCC(row.dataset.cc);
+  if(row.dataset.claimCreatedAt===undefined)row.dataset.claimCreatedAt=record?.createdAt||cell.textContent.trim();
+  const op=record?.transactionOperations?.find(op=>op.operationId===row.dataset.operationId);
+  const timestamp=Date.parse(op?.createdAt);
+  const date=Number.isFinite(timestamp)?transferDateFormatter.format(timestamp).replace(', ',' '):row.dataset.transferDate||'–';
+  if(cell.textContent!==date)cell.textContent=date;
+ }
+
  function timestamp(row){
   var text=row.cells[2]&&row.cells[2].textContent||'',m=text.match(/(\d{2})\/(\d{2})\/(\d{4})(?:\s+(\d{2}):(\d{2})(?::(\d{2}))?)?/);
   return m?Date.UTC(Number(m[3])-543,Number(m[2])-1,Number(m[1]),Number(m[4]||0),Number(m[5]||0),Number(m[6]||0)):0;
@@ -28132,6 +28236,7 @@ html body table :is(th,td).ca-full-claim-date {
    if(reset)page=1;
    previousFilter();
    var rows=Array.from(body.rows).filter(function(r){return r.cells.length===10&&!r.querySelector('[colspan]');});
+   rows.forEach(renderTransferDate);
    var sorted=rows.slice().sort(function(a,b){return timestamp(b)-timestamp(a);});
    if(rows.some(function(r,i){return r!==sorted[i];}))sorted.forEach(function(r){body.appendChild(r);});
    var visible=sorted.filter(function(r){return r.style.display!=='none'&&window.ClaimListFilters.matches('transfer',r);});
@@ -28149,7 +28254,7 @@ html body table :is(th,td).ca-full-claim-date {
   var row=document.getElementById('ca599TransferFailed');if(!row)return;
   ca593OpenExampleDetail('transfer','PH');
   document.getElementById('ca593ExampleTitle').textContent='รายละเอียดโอนเพิ่มไม่สำเร็จ';
-  var cells=row.cells,fields=[['เลขที่ CL',cells[0].textContent],['เลขที่ Case',cells[1].textContent],['ผลิตภัณฑ์','PH'],['ชื่อผู้เอาประกัน',cells[3].textContent],['สาขา',cells[4].textContent],['วันที่สร้างเคลม',cells[2].textContent],['ยอดเงินที่โอนแล้ว',cells[5].textContent+' บาท'],['ยอดโอนเพิ่ม',cells[6].textContent+' บาท'],['สถานะ','โอนเงินไม่สำเร็จ'],['สาเหตุ',cells[8].textContent],['ธนาคาร','กรุงไทย'],['เลขบัญชีเดิม','1321000599'],['ชื่อบัญชี',cells[3].textContent]];
+  var cells=row.cells,fields=[['เลขที่ CL',cells[0].textContent],['เลขที่ Case',cells[1].textContent],['ผลิตภัณฑ์','PH'],['ชื่อผู้เอาประกัน',cells[3].textContent],['สาขา',cells[4].textContent],['วันที่โอนเพิ่ม',cells[2].textContent],['จำนวนเงินที่โอนแล้ว',cells[5].textContent+' บาท'],['ยอดโอนเพิ่ม',cells[6].textContent+' บาท'],['สถานะ','โอนเงินไม่สำเร็จ'],['สาเหตุ',cells[8].textContent],['ธนาคาร','กรุงไทย'],['เลขบัญชีเดิม','1321000599'],['ชื่อบัญชี',cells[3].textContent]];
   var area=document.getElementById('ca593ExampleContent');area.replaceChildren();
   fields.forEach(function(f){var label=document.createElement('span'),value=document.createElement('strong');label.textContent=f[0];value.textContent=f[1];area.append(label,value);});
  };
@@ -28532,7 +28637,7 @@ html body #claimSearchNativePage .ca523-search-grid > .ca523-actions {grid-colum
   var statusCell=isTransfer?cells[7]:cells[7];
   var date=cells[2].textContent.trim(),status=statusCell.textContent.trim();
   return {ca626DetailSnapshot:true,cl:cl,cc:cc,product:person.product,name:person.name,school:person.school,
-   branch:row.dataset.branch||person.branch,createdAt:date,coverage:'-',
+   branch:row.dataset.branch||person.branch,createdAt:row.dataset.claimCreatedAt||date,coverage:'-',
    transferred:isTransfer?money(cells[5].textContent):0,staticStatus:status,
    account:{relation:person.product==='PA'?'ครูผู้ประสานงาน':'ผู้เอาประกัน',bankName:'ธนาคารกรุงไทย',accountNo:failed?'1321000599':person.account,accountName:person.product==='PA'?'ครูสมชาย ใจดี':person.name},
    transactions:[{date:date,type:isTransfer?'รายการโอนเพิ่ม':'รายการขยายวงเงิน',status:status,actor:'-',amount:money(cells[isTransfer?6:4].textContent),moneyMoved:false}],transferHistory:[]};
@@ -28690,7 +28795,7 @@ function amountError(input){
 var raw=String(input&&input.value||'').trim(),amount=Number(raw);
 if(!raw||amount===0)return 'โปรดระบุ';
 if(!Number.isFinite(amount)||amount<0)return 'ยอดโอนเพิ่มต้องมากกว่า 0';
-if(!/^\d+(\.\d{1,2})?$/.test(raw))return 'กรุณาระบุยอดเงินให้ถูกต้อง (ทศนิยมไม่เกิน 2 ตำแหน่ง)';
+if(!/^\d+(\.\d{1,2})?$/.test(raw))return 'กรุณาระบุจำนวนเงินให้ถูกต้อง (ทศนิยมไม่เกิน 2 ตำแหน่ง)';
 return '';
 }
 function validateAmount(input){
@@ -28935,7 +29040,7 @@ wrap('submitSearchTransfer','กำลังค้นหาข้อมูลเ
 </script><script>
 /* Download the release handoff without requiring a server. */
 (function(){
-var content="# ClaimAgent Handoff · ฉบับรวม\n\n## โอนเพิ่ม\n\n### รายการโอนเพิ่ม\n\nค้นหาเคลมและเริ่มรายการโอนเพิ่ม\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่สร้างเคลม ช่องค้นหาจากเลือกเลข CL เลข Case ชื่อผู้เอาประกัน หรือชื่อสถานศึกษาได้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- ต้องมีสิทธิ์ทำรายการของเคลมนั้น\n- กดล้างค่าเพื่อคืนค่าเริ่มต้น โดยตั้งสถานะเป็นทั้งหมด\n- ลำดับตัวกรองสถานะคือ ทั้งหมด รอดำเนินการ โอนไม่สำเร็จ และโอนสำเร็จ\n\nเปิดฟอร์มตามประเภทของเคลมที่เลือก: Claim ทั่วไป หรือ DeathClaim\n\n### บันทึกโอนเพิ่ม · Claim ทั่วไป\n\nโอนเพิ่มเข้าบัญชีรับสินไหมของเคลม\n\n- กรอกยอดตามความคุ้มครองได้หนึ่งหรือหลายรายการ ช่องว่าง/0 ข้ามไป ยอดบวกต้องตั้งแต่ 1 บาทและทศนิยมไม่เกิน 2 ตำแหน่ง\n- ยอดแต่ละรายการต้องไม่เกินสิทธิ์คงเหลือหลังหักยอดสำเร็จและยอดกันไว้ รวมจำนวนวันตามสิทธิ์รายวัน\n- ไม่กรอกยอด: รายการเดียวแจ้ง “โปรดระบุยอดโอนเพิ่ม”; หลายรายการแจ้ง “โปรดระบุยอดโอนเพิ่ม อย่างน้อย 1 รายการ” หัวข้อ “ไม่สามารถทำรายการได้!”\n- ต้องเลือกสาเหตุ หมายเหตุไม่บังคับและไม่เกิน 500 ตัวอักษร ตรวจบัญชีรับเงินเดิมก่อนยืนยัน\n- รวมยอดเป็นคำสั่งเข้าบัญชีเดียวและเก็บรายละเอียดรายความคุ้มครอง\n- บัญชี สาเหตุ และหมายเหตุอยู่ในบล็อกรายละเอียดโอนเพิ่มและบัญชีที่ใช้รับเงิน เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยัน → บันทึกโอนเพิ่มสำเร็จ → ตกลงกลับรายการ; รอผลโอนจำลอง วงเงินรายวันไม่พอใช้ขั้นตอนขยายวงเงิน\n\n### บันทึกโอนเพิ่ม · DeathClaim\n\nโอนเพิ่มให้ผู้รับผลประโยชน์แต่ละบัญชี\n\n- ยอดทุกบัญชีต้องมากกว่า 0 อย่างน้อย 0.01 บาท; เว้นว่างหรือกรอก 0 จะแจ้ง “โปรดระบุ”\n- บัญชีผู้รับต้องครบและไม่ซ้ำ ต้องเลือกสาเหตุการโอนเพิ่มและกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- ยอดรวมกับยอดเดิมต้องไม่เกินวงเงินคุ้มครอง โดยยกเว้น CreditLimit รายวันต่อผู้ใช้\n- บัญชีและยอดอยู่คู่กับผู้รับผลประโยชน์ สาเหตุและหมายเหตุแยกไว้ในบล็อกรายละเอียดโอนเพิ่ม เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยันแล้วบันทึกคำสั่งแยกบัญชีผู้รับ แสดง Popup สำเร็จและรอผลโอนจำลอง ไม่ขอขยายวงเงินจาก CreditLimit รายวัน\n\n### ยืนยันยอดและแก้ไขบัญชี\n\nทบทวนก่อนโอน หรือแก้บัญชีที่โอนไม่สำเร็จ\n\n- DeathClaim ต้องตรวจชื่อ บัญชี ยอดรายคน และยอดรวมให้ตรงกัน\n- เมื่อแก้บัญชี ต้องระบุความสัมพันธ์ ธนาคาร เลขบัญชี และชื่อบัญชีให้ครบ\n- ธนาคารและเลขบัญชีใหม่ต้องไม่เป็นคู่เดิมที่โอนไม่สำเร็จ\n\nกดยืนยันจึงดำเนินการ; กดยกเลิกกลับไปตรวจข้อมูลได้ หากแก้บัญชีแล้วยังไม่สำเร็จ บางกรณีต้องแจ้ง Incident\n\n## คืนเงิน\n\n### รายการคืนเงิน\n\nค้นหา ติดตาม และเริ่มคำขอคืนเงิน\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่สร้างเคลม ช่องค้นหาจากเลือกเลข CL เลข Case ชื่อผู้เอาประกัน หรือชื่อสถานศึกษาได้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- สถานะเรียง ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ\n- ไอคอน QR เปิดดูรหัสหรือสร้างใหม่เมื่อหมดอายุ ไอคอนรูปตาเปิดรายละเอียด\n- รายการคืนเงินผ่าน QR ไม่เข้าคิวอนุมัติ\n\nเริ่มคืนเงินผ่าน QR หรือติดตามรายการเดิมตามสถานะ\n\n### บันทึกคืนเงิน · เคลมทั่วไป\n\nระบุยอดคืนและสร้าง QR Code คืนเงิน\n\n- กรอกยอดในตารางความคุ้มครอง ช่องว่าง/0 ข้ามไป กรอกเฉพาะรายการที่ต้องคืน\n- ยอดคืนแต่ละรายการต้องไม่เกินยอดที่คืนได้ หลังหักคืนสำเร็จและรายการรอดำเนินการ\n- ต้องกรอกประเภทการโอน สาเหตุ และหมายเหตุในบล็อกรายละเอียดคืนเงิน\n- ตรวจสิทธิ์ซ้ำตอนยืนยัน และแสดง QR เมื่อบันทึกสำเร็จ หากบันทึกไม่ได้ให้คืนยอดที่กันไว้แล้วลองใหม่\n- เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n- QR ใช้ได้ 24 ชั่วโมง ดาวน์โหลดได้ระหว่างรอชำระ เมื่อหมดอายุแสดง QR เดิมแบบจางและให้สร้างใหม่จากรายการเดิม\n\nสร้าง QR แล้วแสดงรอดำเนินการ เมื่อได้รับผลชำระที่ผ่านการตรวจสอบจึงขึ้นคืนเงินสำเร็จและลดยอดสุทธิ\n\n### บันทึกคืนเงิน · DeathClaim\n\nคืนเงินความคุ้มครองเสียชีวิตด้วยตารางและ Popup มาตรฐานเดียวกับทั่วไป\n\n- แสดงชื่อผลประโยชน์เสียชีวิตในตารางและสรุปยอดท้ายตาราง ไม่ใช้ช่องยอดแยกแบบเดิม\n- ยอดคืนได้ = ยอดโอนทั้งหมด − คืนสำเร็จ − ยอดรอคืน ต้องไม่คืนเกินยอดนี้\n- PH: เจ็บป่วย/ค่าปลงศพ 30,000; อุบัติเหตุทั่วไป 30,000; จักรยานยนต์ 100,000; ฆาตกรรม/ทำร้าย 100,000 บาท\n- PA แผนชดเชย: ค่าปลงศพ 10,000; อุบัติเหตุทั่วไป/จักรยานยนต์/ฆาตกรรม 80,000 บาท ไม่ใช้กฎนี้แทนวงเงินแผนอื่น\n- PA อุบัติเหตุเมื่อเลือกภัยสาธารณะและความรับผิดสถานศึกษาทั้งคู่ แสดงชื่อรวมตามกฎ วงเงินรวมยัง 80,000 บาท\n- ข้อมูลเคลมแสดงประเภท เช่น อุบัติเหตุ/เสียชีวิต/ฆาตกรรม ส่วนชื่อผลประโยชน์กับวงเงินอยู่ในตาราง\n- กรอกประเภทการโอน สาเหตุ และหมายเหตุ แล้วสร้าง QR ผ่านขั้นตอนเดียวกับเคลมทั่วไป\n\nสร้าง QR คืนเงินพร้อมรายละเอียดความคุ้มครองเสียชีวิต\n\n## อนุมัติคืนเงิน\n\n### รายการรออนุมัติคืนเงิน\n\nเลือกคำขอคืนเงินจากโรงพยาบาล\n\n- แสดงเฉพาะคำขอโรงพยาบาล\n- ตรวจเลขเคลม ยอดเงิน บัญชี และหลักฐานของรายการที่เลือก\n\nเปิดหน้ารายละเอียดคำขอของโรงพยาบาล\n\n### พิจารณาคำขอ · โรงพยาบาล\n\nตรวจและพิจารณาคำขอคืนเงินของโรงพยาบาล\n\n- Branch / MO ดูรายละเอียดได้; Fund / Developer อนุมัติหรือปฏิเสธได้\n- ตรวจยอด บัญชี และเอกสารของคำขอที่เลือก\n- ปฏิเสธต้องเลือกสาเหตุ และยืนยันก่อนดำเนินการ\n\nอนุมัติแล้วรอผลคืนเงิน; หากยกเลิกการยืนยัน จะกลับมารายละเอียดคำขอเดิม\n\n## ขยายวงเงิน\n\n### รายการขอขยายวงเงิน\n\nตรวจคำขอโอนเพิ่มที่วงเงินรายวันไม่พอ\n\n- แยกยอดที่จะโอนออกจากยอดวงเงินที่ต้องขอเพิ่ม\n- ยอดขอเพิ่ม = ยอดที่จะโอน − วงเงินคงเหลือ เฉพาะส่วนที่ขาด\n- ตัวอย่าง: จะโอน 7,000 บาท เหลือ 1,000 บาท → ขอเพิ่ม 6,000 บาท\n\nเปิดคำขอเพื่อตรวจยอด แล้วเลือกอนุมัติหรือรอตรวจสอบ\n\n### อนุมัติหรือรอตรวจสอบ\n\nตัดสินคำขอขยายวงเงิน\n\n- เลือกรอตรวจสอบ ต้องกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- รอตรวจสอบยังไม่โอนเงิน และกลับมาอนุมัติภายหลังได้\n- ขั้นตอนนี้ใช้อนุมัติ / รอตรวจสอบ\n\nสำเร็จ → เพิ่มวงเงินและบันทึกผลโอน; ระบบขัดข้อง → รอตรวจสอบ; บัญชีมีปัญหา → กลับรายการโอนเพิ่มเพื่อแก้บัญชี\n\n## แก้ไขการโอนเงิน\n\n### แก้ไขและส่งโอนอีกครั้ง\n\nค้นหารายการที่มีปัญหาและส่งโอนอีกครั้ง\n\n- ค้นด้วย CL/CC แล้วตรวจประวัติและรายการให้ตรงกัน\n- รายการที่กำลังโอนอยู่ ส่งซ้ำไม่ได้\n- ตรวจข้อมูลและยืนยันก่อนส่งโอนอีกครั้ง\n\nแสดงสถานะระหว่างดำเนินการ แล้วอัปเดตตามผลโอนที่ได้รับ\n\n## สอบถามธนาคาร\n\n### สอบถามผลการโอน\n\nตรวจผลของรายการโอนที่ต้องติดตาม\n\n- ค้น CL/CC เลือกรายการ และยืนยันสอบถาม\n- ดูวันเวลา สถานะ รหัส และข้อความตอบกลับในประวัติธนาคาร\n- Prototype จำลองผลตอบกลับ ยังไม่ได้เชื่อมธนาคารจริง\n\nผลสำเร็จนำรายการออกจากคิว; ไม่สำเร็จยังอยู่ให้ติดตามต่อ\n\n## ตั้งค่าการโอนเงิน\n\n### เปิด / ปิดการโอนอัตโนมัติ\n\nเปลี่ยนสถานะ Auto Transfer Payment\n\n- เปลี่ยนสวิตช์แล้วต้องยืนยัน; กดยกเลิกจะคงค่าเดิม\n- ประวัติแสดงข้อมูลล่าสุดของการเปิดและปิด รวม 2 แถว\n- ข้อความ Sleep ใน Prototype เป็นการแสดงผล ยังไม่รับรองว่าหยุดคำสั่งโอนที่รออยู่\n\nอัปเดตสถานะบนหน้าจอ พร้อมชื่อผู้เปลี่ยนและวันเวลา\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n";
+var content="# ClaimAgent Handoff · ฉบับรวม\n\n## โอนเพิ่ม\n\n### รายการโอนเพิ่ม\n\nค้นหาเคลมและเริ่มรายการโอนเพิ่ม\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่ทำรายการ ช่องค้นหาจากเลือกเลขที่ CL เลขที่ Case หรือชื่อผู้เอาประกัน ค่าเริ่มต้นย้อนหลัง 1 เดือนถึงวันนี้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- ต้องมีสิทธิ์ทำรายการของเคลมนั้น\n- กดล้างค่าเพื่อล้างช่วงวันที่และคำค้น พร้อมตั้งสถานะเป็นทั้งหมด\n- ลำดับตัวกรองสถานะคือ ทั้งหมด รอดำเนินการ โอนไม่สำเร็จ และโอนสำเร็จ\n\nเปิดฟอร์มตามประเภทของเคลมที่เลือก: Claim ทั่วไป หรือ DeathClaim\n\n### บันทึกโอนเพิ่ม · Claim ทั่วไป\n\nโอนเพิ่มเข้าบัญชีรับสินไหมของเคลม\n\n- กรอกยอดตามความคุ้มครองได้หนึ่งหรือหลายรายการ ช่องว่าง/0 ข้ามไป ยอดบวกต้องตั้งแต่ 1 บาทและทศนิยมไม่เกิน 2 ตำแหน่ง\n- ยอดแต่ละรายการต้องไม่เกินสิทธิ์คงเหลือหลังหักยอดสำเร็จและยอดกันไว้ รวมจำนวนวันตามสิทธิ์รายวัน\n- ไม่กรอกยอด: รายการเดียวแจ้ง “โปรดระบุยอดโอนเพิ่ม”; หลายรายการแจ้ง “โปรดระบุยอดโอนเพิ่ม อย่างน้อย 1 รายการ” หัวข้อ “ไม่สามารถทำรายการได้!”\n- ต้องเลือกสาเหตุ หมายเหตุไม่บังคับและไม่เกิน 500 ตัวอักษร ตรวจบัญชีรับเงินเดิมก่อนยืนยัน\n- รวมยอดเป็นคำสั่งเข้าบัญชีเดียวและเก็บรายละเอียดรายความคุ้มครอง\n- บัญชี สาเหตุ และหมายเหตุอยู่ในบล็อกรายละเอียดโอนเพิ่มและบัญชีที่ใช้รับเงิน เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยัน → บันทึกโอนเพิ่มสำเร็จ → ตกลงกลับรายการ; รอผลโอนจำลอง วงเงินรายวันไม่พอใช้ขั้นตอนขยายวงเงิน\n\n### บันทึกโอนเพิ่ม · DeathClaim\n\nโอนเพิ่มให้ผู้รับผลประโยชน์แต่ละบัญชี\n\n- ยอดทุกบัญชีต้องมากกว่า 0 อย่างน้อย 0.01 บาท; เว้นว่างหรือกรอก 0 จะแจ้ง “โปรดระบุ”\n- บัญชีผู้รับต้องครบและไม่ซ้ำ ต้องเลือกสาเหตุการโอนเพิ่มและกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- ยอดรวมกับยอดเดิมต้องไม่เกินวงเงินคุ้มครอง โดยยกเว้น CreditLimit รายวันต่อผู้ใช้\n- บัญชีและยอดอยู่คู่กับผู้รับผลประโยชน์ สาเหตุและหมายเหตุแยกไว้ในบล็อกรายละเอียดโอนเพิ่ม เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยันแล้วบันทึกคำสั่งแยกบัญชีผู้รับ แสดง Popup สำเร็จและรอผลโอนจำลอง ไม่ขอขยายวงเงินจาก CreditLimit รายวัน\n\n### ยืนยันยอดและแก้ไขบัญชี\n\nทบทวนก่อนโอน หรือแก้บัญชีที่โอนไม่สำเร็จ\n\n- DeathClaim ต้องตรวจชื่อ บัญชี ยอดรายคน และยอดรวมให้ตรงกัน\n- เมื่อแก้บัญชี ต้องระบุความสัมพันธ์ ธนาคาร เลขบัญชี และชื่อบัญชีให้ครบ\n- ธนาคารและเลขบัญชีใหม่ต้องไม่เป็นคู่เดิมที่โอนไม่สำเร็จ\n\nกดยืนยันจึงดำเนินการ; กดยกเลิกกลับไปตรวจข้อมูลได้ หากแก้บัญชีแล้วยังไม่สำเร็จ บางกรณีต้องแจ้ง Incident\n\n## คืนเงิน\n\n### รายการคืนเงิน\n\nค้นหา ติดตาม และเริ่มคำขอคืนเงิน\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่ทำรายการ ช่องค้นหาจากเลือกเลขที่ CL เลขที่ Case หรือชื่อผู้เอาประกัน ค่าเริ่มต้นย้อนหลัง 1 เดือนถึงวันนี้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- สถานะเรียง ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ\n- ไอคอนรูปตาอยู่ช่องแรกและเปิดรายละเอียดการแจ้งเคลม ไอคอน QR อยู่ช่องถัดไปและแสดงเมื่อ QR ยังใช้งานได้\n- รายการคืนเงินผ่าน QR ไม่เข้าคิวอนุมัติ\n\nเริ่มคืนเงินผ่าน QR หรือติดตามรายการเดิมตามสถานะ\n\n### บันทึกคืนเงิน · เคลมทั่วไป\n\nระบุยอดคืนและสร้าง QR Code คืนเงิน\n\n- กรอกยอดในตารางความคุ้มครอง ช่องว่าง/0 ข้ามไป กรอกเฉพาะรายการที่ต้องคืน\n- ยอดคืนแต่ละรายการต้องไม่เกินยอดที่คืนได้ หลังหักคืนสำเร็จและรายการรอดำเนินการ\n- ต้องกรอกประเภทการโอน สาเหตุ และหมายเหตุในบล็อกรายละเอียดคืนเงิน\n- ตรวจสิทธิ์ซ้ำตอนยืนยัน และแสดง QR เมื่อบันทึกสำเร็จ หากบันทึกไม่ได้ให้คืนยอดที่กันไว้แล้วลองใหม่\n- เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n- QR ใช้ได้ 24 ชั่วโมง เมื่อหมดอายุซ่อนปุ่ม QR และบันทึกวันเวลากับเลขอ้างอิงลงประวัติ หลังตรวจผลชำระจึงทำรายการใหม่ผ่านฟอร์มคืนเงินปัจจุบัน\n\nเมื่อยืนยันสำเร็จ QR เปิดบนฟอร์มเดิม ปิดป๊อปอัปแล้วจึงเข้าหน้ารายการและเห็นสถานะรอดำเนินการ เมื่อผลชำระผ่านการตรวจสอบจึงขึ้นคืนเงินสำเร็จและลดยอดสุทธิ\n\n### บันทึกคืนเงิน · DeathClaim\n\nคืนเงินความคุ้มครองเสียชีวิตด้วยตารางและ Popup มาตรฐานเดียวกับทั่วไป\n\n- แสดงชื่อผลประโยชน์เสียชีวิตในตารางและสรุปยอดท้ายตาราง ไม่ใช้ช่องยอดแยกแบบเดิม\n- ยอดคืนได้ = ยอดโอนทั้งหมด − คืนสำเร็จ − ยอดรอคืน ต้องไม่คืนเกินยอดนี้\n- PH: เจ็บป่วย/ค่าปลงศพ 30,000; อุบัติเหตุทั่วไป 30,000; จักรยานยนต์ 100,000; ฆาตกรรม/ทำร้าย 100,000 บาท\n- PA แผนชดเชย: ค่าปลงศพ 10,000; อุบัติเหตุทั่วไป/จักรยานยนต์/ฆาตกรรม 80,000 บาท ไม่ใช้กฎนี้แทนวงเงินแผนอื่น\n- PA อุบัติเหตุเมื่อเลือกภัยสาธารณะและความรับผิดสถานศึกษาทั้งคู่ แสดงชื่อรวมตามกฎ วงเงินรวมยัง 80,000 บาท\n- ข้อมูลเคลมแสดงประเภท เช่น อุบัติเหตุ/เสียชีวิต/ฆาตกรรม ส่วนชื่อผลประโยชน์กับวงเงินอยู่ในตาราง\n- กรอกประเภทการโอน สาเหตุ และหมายเหตุ แล้วสร้าง QR ผ่านขั้นตอนเดียวกับเคลมทั่วไป\n\nสร้าง QR คืนเงินพร้อมรายละเอียดความคุ้มครองเสียชีวิต\n\n## อนุมัติคืนเงิน\n\n### รายการรออนุมัติคืนเงิน\n\nเลือกคำขอคืนเงินจากโรงพยาบาล\n\n- แสดงเฉพาะคำขอโรงพยาบาล\n- ตรวจเลขเคลม จำนวนเงิน บัญชี และหลักฐานของรายการที่เลือก\n\nเปิดหน้ารายละเอียดคำขอของโรงพยาบาล\n\n### พิจารณาคำขอ · โรงพยาบาล\n\nตรวจและพิจารณาคำขอคืนเงินของโรงพยาบาล\n\n- Branch / MO ดูรายละเอียดได้; Fund / Developer อนุมัติหรือปฏิเสธได้\n- ตรวจยอด บัญชี และเอกสารของคำขอที่เลือก\n- ปฏิเสธต้องเลือกสาเหตุ และยืนยันก่อนดำเนินการ\n\nอนุมัติแล้วรอผลคืนเงิน; หากยกเลิกการยืนยัน จะกลับมารายละเอียดคำขอเดิม\n\n## ขยายวงเงิน\n\n### รายการขอขยายวงเงิน\n\nตรวจคำขอโอนเพิ่มที่วงเงินรายวันไม่พอ\n\n- แยกยอดที่จะโอนออกจากยอดวงเงินที่ต้องขอเพิ่ม\n- ยอดขอเพิ่ม = ยอดที่จะโอน − วงเงินคงเหลือ เฉพาะส่วนที่ขาด\n- ตัวอย่าง: จะโอน 7,000 บาท เหลือ 1,000 บาท → ขอเพิ่ม 6,000 บาท\n\nเปิดคำขอเพื่อตรวจยอด แล้วเลือกอนุมัติหรือรอตรวจสอบ\n\n### อนุมัติหรือรอตรวจสอบ\n\nตัดสินคำขอขยายวงเงิน\n\n- เลือกรอตรวจสอบ ต้องกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- รอตรวจสอบยังไม่โอนเงิน และกลับมาอนุมัติภายหลังได้\n- ขั้นตอนนี้ใช้อนุมัติ / รอตรวจสอบ\n\nสำเร็จ → เพิ่มวงเงินและบันทึกผลโอน; ระบบขัดข้อง → รอตรวจสอบ; บัญชีมีปัญหา → กลับรายการโอนเพิ่มเพื่อแก้บัญชี\n\n## แก้ไขการโอนเงิน\n\n### แก้ไขและส่งโอนอีกครั้ง\n\nค้นหารายการที่มีปัญหาและส่งโอนอีกครั้ง\n\n- ค้นด้วย CL/CC แล้วตรวจประวัติและรายการให้ตรงกัน\n- รายการที่กำลังโอนอยู่ ส่งซ้ำไม่ได้\n- ตรวจข้อมูลและยืนยันก่อนส่งโอนอีกครั้ง\n\nแสดงสถานะระหว่างดำเนินการ แล้วอัปเดตตามผลโอนที่ได้รับ\n\n## สอบถามธนาคาร\n\n### สอบถามผลการโอน\n\nตรวจผลของรายการโอนที่ต้องติดตาม\n\n- ค้น CL/CC เลือกรายการ และยืนยันสอบถาม\n- ดูวันเวลา สถานะ รหัส และข้อความตอบกลับในประวัติธนาคาร\n- Prototype จำลองผลตอบกลับ ยังไม่ได้เชื่อมธนาคารจริง\n\nผลสำเร็จนำรายการออกจากคิว; ไม่สำเร็จยังอยู่ให้ติดตามต่อ\n\n## ตั้งค่าการโอนเงิน\n\n### เปิด / ปิดการโอนอัตโนมัติ\n\nเปลี่ยนสถานะ Auto Transfer Payment\n\n- เปลี่ยนสวิตช์แล้วต้องยืนยัน; กดยกเลิกจะคงค่าเดิม\n- ประวัติแสดงข้อมูลล่าสุดของการเปิดและปิด รวม 2 แถว\n- ข้อความ Sleep ใน Prototype เป็นการแสดงผล ยังไม่รับรองว่าหยุดคำสั่งโอนที่รออยู่\n\nอัปเดตสถานะบนหน้าจอ พร้อมชื่อผู้เปลี่ยนและวันเวลา\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n";
 window.getClaimAgentHandoffContent=function(){return window.ClaimAgentDeveloperDocs.handoff(content,true);};
 window.downloadClaimAgentHandoff=function(){
 var url=URL.createObjectURL(new Blob(['\ufeff',window.getClaimAgentHandoffContent()],{type:'text/markdown;charset=utf-8'}));
@@ -28970,7 +29075,7 @@ window.addEventListener('resize',schedule);
 var body=document.getElementById('refundTableBody');if(!body)return;
 var previousSnapshot=window.ca626DetailFromRow;
 window.ca626DetailFromRow=function(row){
-if(row&&row.parentElement===body){var cells=row.cells;return {cl:row.dataset.cl||'',cc:row.dataset.cc||'',name:cells[3]?cells[3].textContent.trim():'-',createdAt:cells[2]?cells[2].textContent.trim():'-',product:/^CLPA/i.test(row.dataset.cl||'')?'PA':'PH',coverage:'-',branch:row.dataset.branch||'-',amount:cells[4]?Number(cells[4].textContent.replace(/,/g,''))||0:0,staticStatus:'ไม่พบสถานะเคลม',account:{},transactions:[],transferHistory:[]};}
+if(row&&row.parentElement===body){var cells=row.cells;return {cl:row.dataset.cl||'',cc:row.dataset.cc||'',name:cells[3]?cells[3].textContent.trim():'-',createdAt:row.dataset.claimCreatedAt||'-',product:/^CLPA/i.test(row.dataset.cl||'')?'PA':'PH',coverage:'-',branch:row.dataset.branch||'-',amount:cells[4]?Number(cells[4].textContent.replace(/,/g,''))||0:0,staticStatus:'ไม่พบสถานะเคลม',account:{},transactions:[],transferHistory:[]};}
 return typeof previousSnapshot==='function'?previousSnapshot.apply(this,arguments):null;
 };
 function backTo(refund){var button=document.querySelector('#claimUnifiedDetailPage .ca521-back');if(!button)return;button.setAttribute('onclick',refund?"switchPage('refundListPage')":"switchPage('claimSearchNativePage')");button.innerHTML='<span class="material-icons">arrow_back</span>'+(refund?'กลับหน้าคืนเงิน':'กลับหน้าค้นหารายการ');}
@@ -29293,11 +29398,11 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "pages": "transferListPage",
         "purpose": "ค้นหาเคลมและเริ่มรายการโอนเพิ่ม",
         "rules": [
-          "กรองด้วยสาขา สถานะ และช่วงวันที่สร้างเคลม ช่องค้นหาจากเลือกเลข CL เลข Case ชื่อผู้เอาประกัน หรือชื่อสถานศึกษาได้",
-          "ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ",
+          "กรองตามสาขา สถานะ หรือวันที่ทำรายการ ค่าเริ่มต้นย้อนหลัง 1 เดือนถึงวันนี้ ค้นได้ด้วยเลขที่ CL, Case หรือชื่อผู้เอาประกัน",
+          "ใช้ CC เพื่อเปิดฟอร์มโดยตรง หรือใช้ CL แล้วเลือก Case จากผลค้นหา",
           "เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ",
           "ต้องมีสิทธิ์ทำรายการของเคลมนั้น",
-          "กดล้างค่าเพื่อคืนค่าเริ่มต้น โดยตั้งสถานะเป็นทั้งหมด",
+          "กดล้างค่าเพื่อล้างช่วงวันที่และคำค้น พร้อมตั้งสถานะเป็นทั้งหมด",
           "ลำดับตัวกรองสถานะคือ ทั้งหมด รอดำเนินการ โอนไม่สำเร็จ และโอนสำเร็จ"
         ],
         "result": "เปิดฟอร์มตามประเภทของเคลมที่เลือก: Claim ทั่วไป หรือ DeathClaim"
@@ -29354,11 +29459,11 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "pages": "refundListPage",
         "purpose": "ค้นหา ติดตาม และเริ่มคำขอคืนเงิน",
         "rules": [
-          "กรองด้วยสาขา สถานะ และช่วงวันที่สร้างเคลม ช่องค้นหาจากเลือกเลข CL เลข Case ชื่อผู้เอาประกัน หรือชื่อสถานศึกษาได้",
-          "ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ",
+          "กรองตามสาขา สถานะ หรือวันที่ทำรายการ ค่าเริ่มต้นย้อนหลัง 1 เดือนถึงวันนี้ ค้นได้ด้วยเลขที่ CL, Case หรือชื่อผู้เอาประกัน",
+          "ใช้ CC เพื่อเปิดฟอร์มโดยตรง หรือใช้ CL แล้วเลือก Case จากผลค้นหา",
           "เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ",
           "สถานะเรียง ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ",
-          "ไอคอน QR เปิดดูรหัสหรือสร้างใหม่เมื่อหมดอายุ ไอคอนรูปตาเปิดรายละเอียด",
+          "ไอคอนรูปตาอยู่ช่องแรกและเปิดรายละเอียดการแจ้งเคลม ไอคอน QR อยู่ช่องถัดไปและแสดงเมื่อ QR ยังใช้งานได้",
           "รายการคืนเงินผ่าน QR ไม่เข้าคิวอนุมัติ"
         ],
         "result": "เริ่มคืนเงินผ่าน QR หรือติดตามรายการเดิมตามสถานะ"
@@ -29374,9 +29479,9 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
           "ต้องกรอกประเภทการโอน สาเหตุ และหมายเหตุในบล็อกรายละเอียดคืนเงิน",
           "ตรวจสิทธิ์ซ้ำตอนยืนยัน และแสดง QR เมื่อบันทึกสำเร็จ หากบันทึกไม่ได้ให้คืนยอดที่กันไว้แล้วลองใหม่",
           "เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า",
-          "QR ใช้ได้ 24 ชั่วโมง ดาวน์โหลดได้ระหว่างรอชำระ เมื่อหมดอายุแสดง QR เดิมแบบจางและให้สร้างใหม่จากรายการเดิม"
+          "QR ใช้ได้ 24 ชั่วโมง เมื่อหมดอายุ ระบบซ่อนปุ่ม QR และเก็บวันเวลากับเลขอ้างอิงไว้ในประวัติ ตรวจผลชำระก่อนเริ่มคืนเงินใหม่"
         ],
-        "result": "สร้าง QR แล้วแสดงรอดำเนินการ เมื่อได้รับผลชำระที่ผ่านการตรวจสอบจึงขึ้นคืนเงินสำเร็จและลดยอดสุทธิ"
+        "result": "เมื่อยืนยันสำเร็จ QR เปิดบนฟอร์มเดิม ปิดป๊อปอัปแล้วจึงเข้าหน้ารายการและเห็นสถานะรอดำเนินการ เมื่อผลชำระผ่านการตรวจสอบจึงขึ้นคืนเงินสำเร็จและลดยอดสุทธิ"
       },
       {
         "key": "refund-death",
@@ -29407,7 +29512,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "purpose": "เลือกคำขอคืนเงินจากโรงพยาบาล",
         "rules": [
           "แสดงเฉพาะคำขอโรงพยาบาล",
-          "ตรวจเลขเคลม ยอดเงิน บัญชี และหลักฐานของรายการที่เลือก"
+          "ตรวจเลขเคลม จำนวนเงิน บัญชี และหลักฐานของรายการที่เลือก"
         ],
         "result": "เปิดหน้ารายละเอียดคำขอของโรงพยาบาล"
       },
@@ -29527,9 +29632,9 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
       },
       {
         "key": "shared-state",
-        "title": "เมื่อใดยอดเงินจึงเปลี่ยน",
+        "title": "เมื่อใดจำนวนเงินจึงเปลี่ยน",
         "pages": "shared",
-        "purpose": "เข้าใจผลของสถานะต่อยอดเงิน",
+        "purpose": "เข้าใจผลของสถานะต่อจำนวนเงิน",
         "rules": [
           "รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ",
           "โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน",
@@ -29545,11 +29650,11 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "rules": [
           "PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน",
           "ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน",
-          "ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ",
+          "จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ",
           "สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ",
           "Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย"
         ],
-        "result": "คงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล"
+        "result": "คงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล"
       },
       {
         "key": "shared-development",
@@ -29579,11 +29684,14 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
       root.querySelectorAll('[data-fc-select]').forEach(function(button){var key=button.dataset.fcSelect;var count=groups.filter(function(g){return key==='all'||g.key===key;}).reduce(function(n,g){return n+g.topics.length;},0);button.dataset.topicCount=String(count);});
       reader.replaceChildren();
       groups.forEach(function(group){group.topics.forEach(function(topic){
-        var card=element('article','fc688-topic');card.id='fc688-'+topic.key;card.dataset.fcGroup=group.key;card.dataset.fcPages=topic.pages;
-        var heading=element('div','fc688-topic-heading'),copy=element('span','fc688-topic-copy');
-        copy.appendChild(element('strong','',topic.title));heading.appendChild(copy);
+        var card=element('details','fc688-topic');card.id='fc688-'+topic.key;card.dataset.fcGroup=group.key;card.dataset.fcPages=topic.pages;
+        var heading=element('summary','fc688-topic-heading'),copy=element('span','fc688-topic-copy');
+        copy.appendChild(element('strong','',topic.title));
+        copy.appendChild(element('span','fc-condition-preview',topic.purpose));
+        heading.appendChild(copy);
+        var chevron=element('span','material-icons fc688-topic-chevron','expand_more');chevron.setAttribute('aria-hidden','true');heading.appendChild(chevron);
         card.appendChild(heading);
-        var body=element('div','fc688-topic-body');body.appendChild(section('ใช้ทำอะไร',topic.purpose));body.appendChild(section('เงื่อนไขสำคัญ',topic.rules));body.appendChild(section('ผลลัพธ์',topic.result));card.appendChild(body);reader.appendChild(card);
+        var body=element('div','fc688-topic-body');body.appendChild(section('เงื่อนไขสำคัญ',topic.rules));body.appendChild(section('ผลลัพธ์',topic.result));card.appendChild(body);reader.appendChild(card);
         entries.push({group:group.key,card:card,index:normalize([group.label,topic.title,topic.purpose].concat(topic.rules,topic.result).join(' '))});
       });});built=true;
     }
@@ -29591,7 +29699,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
   }
   function applyFilter(){
     var terms=normalize(query).split(' ').filter(Boolean),available=0,visible=0;
-    entries.forEach(function(entry){var inGroup=selected==='all'||selected===entry.group,hit=terms.every(function(term){return entry.index.includes(term);});if(inGroup)available++;entry.card.hidden=!(inGroup&&hit);if(!entry.card.hidden){visible++;if(terms.length)entry.card.open=true;}});
+    entries.forEach(function(entry){var inGroup=selected==='all'||selected===entry.group,hit=terms.every(function(term){return entry.index.includes(term);});if(inGroup)available++;entry.card.hidden=!(inGroup&&hit);if(!entry.card.hidden)visible++;});
     root.querySelectorAll('[data-fc-select]').forEach(function(button){var active=button.dataset.fcSelect===selected;button.classList.toggle('is-active',active);button.setAttribute('aria-pressed',String(active));});
     var group=groups.find(function(g){return g.key===selected;});document.getElementById('fc688CurrentGroup').textContent=selected==='all'?'ทุกเมนู':group?group.label:'เงื่อนไข';
     document.getElementById('fc688ResultCount').textContent=visible===available?visible+' หัวข้อ':'พบ '+visible+' จาก '+available+' หัวข้อ';
@@ -29603,7 +29711,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
   function filter(value){query=String(value||'');if(search&&search.value!==query)search.value=query;applyFilter();reader.scrollTop=0;}
   function setExpanded(open){entries.forEach(function(entry){if(!entry.card.hidden)entry.card.open=!!open;});}
   window.ClaimAgentFinancialConditions={refresh:refresh,selectGroup:selectGroup,filter:filter,setExpanded:setExpanded};
-  function boot(){refresh();selectGroup(selected);}
+  function boot(){refresh();selectGroup(selected);search?.addEventListener('input',function(){filter(search.value);});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 
@@ -30062,15 +30170,35 @@ function usage(r,id){
 }
 function pendingTotal(r){return (r.transactionOperations||[]).reduce(function(sum,op){return sum+((op.kind==='add_transfer'||op.kind==='limit_transfer')&&pendingStatuses.indexOf(op.status)!==-1?Math.max(0,cents(op.amount)||0):0);},0);}
 var coverageFailure='เกินวงเงินความคุ้มครอง';
+function ipdStay(r){
+ var from=r.admitDateTime||r.admitDate,to=r.dischargeDateTime||r.dischargeDate,day=86400000;
+ if(![from,to].some(value=>/\d:\d/.test(value||'')))return null;
+ function timestamp(value){
+  var iso=String(value||'').trim().replace(/^(\d{2})\/(\d{2})\/(\d{4})(?= )/,function(_,d,m,y){return (Number(y)>=2400?Number(y)-543:y)+'-'+m+'-'+d;}).replace(' ','T');
+  var ms=Date.parse(iso+'Z');
+  return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(iso)&&Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,iso.length)===iso?ms:NaN;
+ }
+ var start=timestamp(from),end=timestamp(to),elapsed=end-start;
+ if(!Number.isFinite(elapsed)||elapsed<0)return {error:true};
+ return {days:Math.floor(elapsed/day)+(elapsed%day>=21600000?1:0),nights:Math.floor(end/day)-Math.floor(start/day)};
+}
 function benefitCeiling(r,b){
  var comp=/ค่าชดเชย/.test(String(r.coverage||''));
  var defaults={room:{rate:1700,maxDays:45},icu:{rate:5000,maxDays:30},doctor:{rate:700,maxDays:45},'ipd-compensation':{rate:400,maxDays:100}};
  var config=r.benefitPlanRules&&r.benefitPlanRules[b.id]||{},rule=defaults[b.id];
- if(comp&&(b.id==='room'||b.id==='icu'))return {cap:b.limitCents};
+ var stay=rule?ipdStay(r):null;
+ if(comp&&!stay&&(b.id==='room'||b.id==='icu'))return {cap:b.limitCents};
  if(!rule)return {cap:config.limitAmount==null?b.limitCents:cents(config.limitAmount)};
- var rate=config.dailyRate==null?rule.rate:Number(config.dailyRate),max=config.maxDays==null?rule.maxDays:Number(config.maxDays);
+ var rate=config.dailyRate==null?(comp&&b.id==='room'?1800:rule.rate):Number(config.dailyRate),max=config.maxDays==null?rule.maxDays:Number(config.maxDays);
  var days;
- if(b.id==='ipd-compensation'){
+ if(stay){
+  if(stay.error)return {cap:0,error:'กรุณาตรวจสอบวันและเวลาเข้า–ออกโรงพยาบาล'};
+  var recorded=r.benefitClaimDays||{},icu=Math.min(stay.days,Number(recorded.icu||0));
+  if(b.id==='ipd-compensation')days=stay.nights;
+  else if(b.id==='doctor')days=stay.days;
+  else if(b.id==='icu')days=icu;
+  else days=recorded.room==null?stay.days-icu:Math.min(Number(recorded.room),stay.days-icu);
+ }else if(b.id==='ipd-compensation'){
   function date(value){var m=String(value||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return NaN;var y=+m[1],mo=+m[2],d=+m[3],v=new Date(Date.UTC(y,mo-1,d));return v.getUTCFullYear()===y&&v.getUTCMonth()===mo-1&&v.getUTCDate()===d?v.getTime():NaN;}
   var from=date(r.admitDate),to=date(r.dischargeDate);days=(!r.admitDate&&!r.dischargeDate)?Number(r.benefitClaimDays&&r.benefitClaimDays['ipd-compensation']):(to-from)/86400000;
  }else days=Number(r.benefitClaimDays&&r.benefitClaimDays[b.id]);
@@ -30087,7 +30215,7 @@ function parseDraft(values,benefits,r){
  var items=[],errors=[],sum=0;
  benefits.forEach(function(b,i){
   var raw=String(values[i]==null?'':values[i]).trim(),n=raw===''?0:cents(raw),message='';
-  if(raw!==''&&(!/^\d+(?:\.\d{1,2})?$/.test(raw)||!Number.isSafeInteger(n)))message='กรอกยอดเงินตั้งแต่ 0 และทศนิยมไม่เกิน 2 ตำแหน่ง';
+  if(raw!==''&&(!/^\d+(?:\.\d{1,2})?$/.test(raw)||!Number.isSafeInteger(n)))message='กรอกจำนวนเงินตั้งแต่ 0 และทศนิยมไม่เกิน 2 ตำแหน่ง';
   if(!message&&n>0&&n<100)message='ยอดโอนเพิ่มต้องเป็น 1 บาทขึ้นไป';
   var balance=benefitBalance(r,b),ceiling=balance.ceiling,remaining=balance.remaining;
   if(!message&&n>0&&ceiling.error)message=coverageFailure+' ('+ceiling.error+')';
@@ -30099,7 +30227,7 @@ function parseDraft(values,benefits,r){
  if(!errors.some(Boolean)&&!items.length)globalError='กรุณาระบุยอดโอนเพิ่มอย่างน้อย 1 รายการ';
  var cap=cents(r.coverageLimit),used=cents(r.transferred||0)+pendingTotal(r);
  if(!globalError&&!errors.some(Boolean)&&Number.isFinite(cap)&&cap>0&&used+sum>cap)globalError=coverageFailure;
- if(!Number.isSafeInteger(sum))globalError='ยอดเงินรวมเกินขอบเขตที่ระบบรองรับ';
+ if(!Number.isSafeInteger(sum))globalError='จำนวนเงินรวมเกินขอบเขตที่ระบบรองรับ';
  return {items:items,total:sum/100,errors:errors,error:globalError,valid:!globalError&&!errors.some(Boolean)};
 }
 function active(){return !!(document.getElementById('ordinaryBenefitEditor')&&state.record&&state.record===currentTransferRecord&&state.benefits.length&&!isDeath(state.record));}
@@ -30154,13 +30282,18 @@ function mount(reset){
  var plan=record.plan||record.claimSnapshot&&record.claimSnapshot.insured&&record.claimSnapshot.insured.plan;
  if(plan)head.appendChild(el('span','ob-badge','แผน '+plan));panel.appendChild(head);
  var tableHeading=el('h3','ob-table-heading','รายละเอียดความคุ้มครอง');panel.appendChild(tableHeading);
- var labels=el('div','ob-column-labels');labels.appendChild(el('span','','รายการความคุ้มครอง'));labels.appendChild(el('span','','ยอดเงิน'));labels.appendChild(el('span','','ยอดโอนเพิ่ม'));panel.appendChild(labels);
+ var labels=el('div','ob-column-labels');labels.appendChild(el('span','','รายการความคุ้มครอง'));labels.appendChild(el('span','','จำนวนเงินที่โอนแล้ว'));labels.appendChild(el('span','','ยอดโอนเพิ่ม'));panel.appendChild(labels);
  var rows=el('div','ob-rows');
  benefits.forEach(function(b,i){
   var row=el('div','ob-row'),identity=el('div','ob-identity'),symbol=el('div','ob-icon');symbol.appendChild(icon(b.icon));identity.appendChild(symbol);
   var details=el('div','ob-copy'),label=el('label','',b.name);label.htmlFor='ordinaryBenefitAmount'+i;details.appendChild(label);
   var metadata=el('div','ob-benefit-meta');
   var rate=b.description.replace(/\s*[\/·|]\s*สูงสุด.*$/,'').trim();
+  var appliedCeiling=benefitCeiling(record,b);
+  if(appliedCeiling.days!=null){
+   var unit=b.id==='ipd-compensation'?'คืน':'วัน';
+   rate=appliedCeiling.rate.toLocaleString('th-TH')+' บาท/'+unit+' × '+appliedCeiling.days+' '+unit;
+  }
   if(rate)metadata.appendChild(el('span','ob-description',rate));
   var used=usage(record,b.id),ceiling=benefitCeiling(record,b),remaining=ceiling.error?null:ceiling.cap==null?null:Math.max(0,ceiling.cap-b.baselineCents-used.paid-used.pending);
   var remainingLabel=el('small','ob-remaining',balanceLabel(benefitBalance(record,b)));remainingLabel.id='ordinaryBenefitRemaining'+i;metadata.appendChild(remainingLabel);
@@ -30218,7 +30351,7 @@ function attach(record,before){
 var proceed=window.proceedToSuccessModal;window.proceedToSuccessModal=function(){
  if(!active())return proceed.apply(this,arguments);if(state.submitted)return;
  if(!check()){closeModal('confirmModal');return;}
- var now=draft();if(!state.reviewed||JSON.stringify(now.items)!==JSON.stringify(state.reviewed.items)){closeModal('confirmModal');showToast('ยอดเงินมีการเปลี่ยนแปลง กรุณาตรวจสอบและยืนยันอีกครั้ง','error');return;}
+ var now=draft();if(!state.reviewed||JSON.stringify(now.items)!==JSON.stringify(state.reviewed.items)){closeModal('confirmModal');showToast('จำนวนเงินมีการเปลี่ยนแปลง กรุณาตรวจสอบและยืนยันอีกครั้ง','error');return;}
  return proceed.apply(this,arguments);
 };
 function demoRecord(){
@@ -30227,7 +30360,7 @@ function demoRecord(){
  var account={relation:'ผู้เอาประกัน',bankCode:'KTB',bankName:'กรุงไทย',accountNo:'1821000901',accountName:'นายตัวอย่าง ทดสอบ IPD'};
  return {cl:'CL6911000701',cc:'CC6911000701',cpg:'CPG6911000701',name:'นายตัวอย่าง ทดสอบ IPD',coverage:'เจ็บป่วย/ค่ารักษา/IPD',claimType:'Claim',product:'PH',plan:'662',createdAt:new Date().toLocaleDateString('th-TH'),createdBy:'Mock Data',branch:'สำนักงานใหญ่',isMockExample:true,claimStatus:'normal',firstTransferSuccess:true,isFirstClaim:true,daysSinceFirstClaim:0,initialTransfer:1000,amount:'1,000.00',transferred:1000,totalTransferredGross:1000,benefitClaimDays:{room:3,icu:3,doctor:3},admitDate:'2026-11-01',dischargeDate:'2026-11-04',coverageLimit:363000,CreditLimit:30000,CreditOver:0,dailyUsed:1000,firstClaimAccount:account,additionalTransferBenefits:catalog.map(function(b,i){return {id:b.id,name:b.name,description:rates[i],limitAmount:limits[i],paidAmount:i===2?1000:0};}),transactionOperations:[{operationId:'MOCK-IPD-FIRST-701',kind:'first_transfer',status:'success',moneyMoved:true,amount:1000,createdAt:stamp,completedAt:stamp,accountSnapshot:copy(account)}],transactions:[],transferHistory:[],refundHistory:[]};
 }
-window.ClaimAgentOrdinaryBenefits={render:mount,getBenefits:benefitsFor,getCoverageRules:coverageRules,getBenefitCeiling:benefitCeiling,getBenefitBalance:benefitBalance,refreshBalances:function(){return update(false);},parseDraft:parseDraft,getUsage:usage,getPendingTotal:pendingTotal,demoRecord:demoRecord,openDemo:function(){
+window.ClaimAgentOrdinaryBenefits={render:mount,getBenefits:benefitsFor,getCoverageRules:coverageRules,getBenefitCeiling:benefitCeiling,getIpdStay:ipdStay,getBenefitBalance:benefitBalance,refreshBalances:function(){return update(false);},parseDraft:parseDraft,getUsage:usage,getPendingTotal:pendingTotal,demoRecord:demoRecord,openDemo:function(){
  var r=(claimSearchData||[]).find(function(row){return row.cc==='CC6911000701';});if(!r){r=demoRecord();claimSearchData.push(r);persist();}
  window.applyTransferDetailData(r.cc,r);window.switchPage('transferAddPage');if(typeof renderMockData==='function')renderMockData();
 }};
@@ -30403,7 +30536,7 @@ layout();
 @media(max-width:520px){
  #transferAddPage.ordinary-multi-benefit .ob-column-labels{display:none;}
  #transferAddPage.ordinary-multi-benefit .ob-row{grid-template-columns:minmax(0,1fr);gap:12px;}
- .ob-paid{text-align:left;padding-left:50px;}.ob-paid::before{content:'ยอดเงิน: ';font-size:12px;color:var(--ca-text-secondary);}
+ .ob-paid{text-align:left;padding-left:50px;}.ob-paid::before{content:'จำนวนเงิน: ';font-size:12px;color:var(--ca-text-secondary);}
  #transferAddPage.ordinary-multi-benefit .ob-field{padding-left:50px;}
 }
 </style>
@@ -30430,6 +30563,7 @@ function build(index){
  r.additionalTransferBenefits=rules.map(function(b,i){return Object.assign({},b,{paidAmount:i===0?100:0});});
  r.coverageLimit=rules.reduce(function(sum,b){return sum+b.limitAmount;},0);
  r.benefitClaimDays={room:3,icu:3,doctor:3};r.admitDate='2026-11-01';r.dischargeDate='2026-11-04';
+ r.admitDateTime=r.admitDate+'T13:00:00';r.dischargeDateTime=r.dischargeDate+'T11:00:00';
  r.initialTransfer=100;r.transferred=100;r.totalTransferredGross=100;r.dailyUsed=100;r.amount='100.00';r.plan='662';
  var now=new Date(),stamp=now.toISOString(),date=now.toLocaleDateString('th-TH');
  r.createdAt=date;r.firstTransferSuccessAt=stamp;
@@ -30519,7 +30653,7 @@ function boot(){if(migrate()){save();if(typeof renderMockData==='function')rende
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
 </script>
-<style id="refund-coverage-editor-style">#refundAddPage.refund-coverage-active #selectedRefundClaimRow{display:none!important;}#refundCoverageEditor{grid-column:1 / -1;min-width:0;}#refundAddPage .refund-coverage-heading{font-size:14px!important;line-height:22px!important;font-weight:700;margin:0 0 10px;}.refund-coverage-row{display:grid;grid-template-columns:minmax(0,1fr) 160px 180px;gap:24px;align-items:center;padding:16px 12px;border:1px solid var(--ca-border);border-top:0;background:var(--ca-surface);}.refund-coverage-head{min-height:44px;box-sizing:border-box;padding:10px 12px;background:var(--ca-primary);color:#fff;border:0;border-radius:8px 8px 0 0;font-size:13px;font-weight:500;}.refund-coverage-head span:not(:first-child),.refund-coverage-paid{text-align:right;}.refund-coverage-identity{display:grid;gap:5px;}.refund-coverage-identity strong{font-size:14px;font-weight:600;}.refund-coverage-identity small{font-size:12px;color:var(--ca-primary);}.refund-coverage-row input{width:100%;height:44px!important;min-height:44px!important;padding:10px 12px!important;text-align:right;box-sizing:border-box;font-family:inherit;font-size:14px;border:1px solid var(--ca-border);border-radius:var(--ca-radius-control,6px)!important;background:var(--ca-input,var(--ca-surface));appearance:textfield;-moz-appearance:textfield;}.refund-coverage-row input::-webkit-inner-spin-button,.refund-coverage-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}.refund-coverage-row input::placeholder{color:var(--ca-placeholder);}.refund-coverage-row input.is-invalid{border-color:var(--ca-danger)!important;}@media(max-width:600px){.refund-coverage-row{grid-template-columns:1fr;gap:12px;}.refund-coverage-head{display:none;}.refund-coverage-paid{text-align:left;}.refund-coverage-paid::before{content:'ยอดเงิน: ';}}</style>
+<style id="refund-coverage-editor-style">#refundAddPage.refund-coverage-active #selectedRefundClaimRow{display:none!important;}#refundCoverageEditor{grid-column:1 / -1;min-width:0;}#refundAddPage .refund-coverage-heading{font-size:14px!important;line-height:22px!important;font-weight:700;margin:0 0 10px;}.refund-coverage-row{display:grid;grid-template-columns:minmax(0,1fr) 160px 180px;gap:24px;align-items:center;padding:16px 12px;border:1px solid var(--ca-border);border-top:0;background:var(--ca-surface);}.refund-coverage-head{min-height:44px;box-sizing:border-box;padding:10px 12px;background:var(--ca-primary);color:#fff;border:0;border-radius:8px 8px 0 0;font-size:13px;font-weight:500;}.refund-coverage-head span:not(:first-child),.refund-coverage-paid{text-align:right;}.refund-coverage-identity{display:grid;gap:5px;}.refund-coverage-identity strong{font-size:14px;font-weight:600;}.refund-coverage-identity small{font-size:12px;color:var(--ca-primary);}.refund-coverage-row input{width:100%;height:44px!important;min-height:44px!important;padding:10px 12px!important;text-align:right;box-sizing:border-box;font-family:inherit;font-size:14px;border:1px solid var(--ca-border);border-radius:var(--ca-radius-control,6px)!important;background:var(--ca-input,var(--ca-surface));appearance:textfield;-moz-appearance:textfield;}.refund-coverage-row input::-webkit-inner-spin-button,.refund-coverage-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}.refund-coverage-row input::placeholder{color:var(--ca-placeholder);}.refund-coverage-row input.is-invalid{border-color:var(--ca-danger)!important;}@media(max-width:600px){.refund-coverage-row{grid-template-columns:1fr;gap:12px;}.refund-coverage-head{display:none;}.refund-coverage-paid{text-align:left;}.refund-coverage-paid::before{content:'จำนวนเงิน: ';}}</style>
 <script id="refund-coverage-editor-script">/* Refund coverage presentation; original eligibility, slip and total-refund rules remain authoritative. */
 (function(){
 'use strict';var record=null,benefits=[];
@@ -30563,7 +30697,7 @@ function mount(force){
  legacy.style.display='';
  if(!benefits.length){panel=node('section','','กรุณาเลือกเคลมที่มีข้อมูลความคุ้มครองเพื่อบันทึกคืนเงิน');panel.id='refundCoverageEditor';legacy.parentNode.insertBefore(panel,legacy);return;}
  panel=node('section','');panel.id='refundCoverageEditor';panel.appendChild(node('h3','refund-coverage-heading','รายละเอียดความคุ้มครอง'));
- var header=node('div','refund-coverage-row refund-coverage-head');['รายการความคุ้มครอง','ยอดเงิน','ยอดโอนคืน'].forEach(function(t){header.appendChild(node('span','',t));});panel.appendChild(header);
+ var header=node('div','refund-coverage-row refund-coverage-head');['รายการความคุ้มครอง','จำนวนเงิน','ยอดโอนคืน'].forEach(function(t){header.appendChild(node('span','',t));});panel.appendChild(header);
  benefits.forEach(function(b,i){
   var row=node('div','refund-coverage-row'),identity=node('div','refund-coverage-identity'),symbol=node('div','refund-coverage-icon'),icon=node('span','material-icons',b.icon||(b.id==='death'?'volunteer_activism':'local_hospital'));icon.setAttribute('aria-hidden','true');symbol.appendChild(icon);identity.appendChild(symbol);var copy=node('div','refund-coverage-copy');copy.appendChild(node('strong','',b.name));copy.appendChild(node('small','',b.description.replace(/\s*[\/·|]\s*สูงสุด.*$/,'')));identity.appendChild(copy);row.appendChild(identity);
   var used=window.ClaimAgentOrdinaryBenefits.getUsage(record,b.id);row.appendChild(node('span','refund-coverage-paid',money((b.baselineCents+used.paid)/100)));
@@ -30620,6 +30754,7 @@ function randomize(r,index){
  var roomDays=randomBetween(2,5),icuDays=randomBetween(0,2),stay=roomDays+icuDays;
  var start=new Date(end.getTime()-stay*86400000);
  r.admitDate=start.toISOString().slice(0,10);r.dischargeDate=end.toISOString().slice(0,10);
+ r.admitDateTime=r.admitDate+'T13:00:52';r.dischargeDateTime=r.dischargeDate+'T11:10:34';
  r.benefitClaimDays={room:roomDays,icu:icuDays,doctor:stay};
  var total=0;
  if(r.claimType==='DeathClaim'){
@@ -31231,14 +31366,18 @@ function amountInput(){return document.getElementById('inlineClaimAmount');}
 function read(){
  var r=source(),context=window.ClaimAgentInitialClaimContext||{};
  r.benefitClaimDays=Object.assign({},context.benefitClaimDays||{});
- var stay=document.getElementById('entryStayDays');if(stay&&stay.value.trim()!==''){var days=Number(stay.value);r.benefitClaimDays.room=days;r.benefitClaimDays.icu=days;r.benefitClaimDays.doctor=days;r.benefitClaimDays['ipd-compensation']=days;r.stayDays=days;}
- r.admitDate=context.admitDate||((document.getElementById('claimTreatmentDate')||{}).value)||'';
- r.dischargeDate=context.dischargeDate||((document.getElementById('claimDischargeDate')||{}).value)||'';
+ var admit=document.getElementById('entryIpdAdmit'),discharge=document.getElementById('entryIpdDischarge');
+ r.admitDateTime=admit?admit.value:(context.admitDateTime||'');
+ r.dischargeDateTime=discharge?discharge.value:(context.dischargeDateTime||'');
+ r.admitDate=r.admitDateTime.slice(0,10)||context.admitDate||((document.getElementById('claimTreatmentDate')||{}).value)||'';
+ r.dischargeDate=r.dischargeDateTime.slice(0,10)||context.dischargeDate||((document.getElementById('claimDischargeDate')||{}).value)||'';
+ var icu=document.getElementById('entryIpdIcuDays');
+ if(icu){delete r.benefitClaimDays.room;r.benefitClaimDays.icu=Number(icu.value||0);}
  var rules=window.ClaimAgentOrdinaryBenefits.getCoverageRules(r)||[];r.additionalTransferBenefits=rules.map(function(b){return Object.assign({},b,{paidAmount:0});});r.coverageLimit=rules.reduce(function(t,b){return t+b.limitAmount;},0);
  var bs=window.ClaimAgentOrdinaryBenefits.getBenefits(r),values=bs.map(function(b,i){var n=document.getElementById('entryBenefit'+i);return n?n.value:'';});
  var result=window.ClaimAgentOrdinaryBenefits.parseDraft(values,bs,r);
  // Initial entry needs amounts only. Validate plan ceilings when day data has not yet been supplied by the claim context.
- var sum=0,items=[],errors=[];bs.forEach(function(b,i){var raw=String(values[i]||'').trim(),n=Math.round(Number(raw)*100),message='';if(raw&&(!/^\d+(?:\.\d{1,2})?$/.test(raw)||!Number.isSafeInteger(n)))message='กรุณาระบุยอดเงินให้ถูกต้อง';var ceiling=window.ClaimAgentOrdinaryBenefits.getBenefitCeiling(r,b),cap=ceiling.error?b.limitCents:ceiling.cap;if(!message&&cap!=null&&n>cap)message='เกินวงเงินความคุ้มครอง';errors.push(message);if(!message&&n>0){sum+=n;items.push({id:b.id,name:b.name,amount:n/100});}});result={items:items,total:sum/100,errors:errors,valid:!errors.some(Boolean)&&items.length>0};
+ var sum=0,items=[],errors=[];bs.forEach(function(b,i){var raw=String(values[i]||'').trim(),n=Math.round(Number(raw)*100),message='';if(raw&&(!/^\d+(?:\.\d{1,2})?$/.test(raw)||!Number.isSafeInteger(n)))message='กรุณาระบุจำนวนเงินให้ถูกต้อง';var ceiling=window.ClaimAgentOrdinaryBenefits.getBenefitCeiling(r,b),cap=ceiling.error?b.limitCents:ceiling.cap;if(!message&&cap!=null&&n>cap)message='เกินวงเงินความคุ้มครอง';errors.push(message);if(!message&&n>0){sum+=n;items.push({id:b.id,name:b.name,amount:n/100});}});result={items:items,total:sum/100,errors:errors,valid:!errors.some(Boolean)&&items.length>0};
  return {record:r,benefits:bs,result:result};
 }
 function refresh(errors){if(!document.getElementById('claimEntryBenefits'))return null;var d=read(),input=amountInput();input.value=d.result.total?String(d.result.total):'';
@@ -31250,7 +31389,22 @@ function render(){
  var r=source(),rules=window.ClaimAgentOrdinaryBenefits.getCoverageRules(r);input.closest('.form-group').style.display='none';input.readOnly=true;if(!rules||!rules.length){draftRecord=null;return;}
  rows=rules;var panel=node('section','claim-entry-benefits');panel.id='claimEntryBenefits';
  var q=selection();
- if(q.coverageSubType==='IPD'){var stayField=node('div','entry-stay-field'),label=node('label','','จำนวนวันนอน'),stayInput=node('input','form-control');stayInput.id='entryStayDays';label.htmlFor=stayInput.id;stayInput.type='number';stayInput.min='1';stayInput.step='1';stayInput.placeholder='ระบุจำนวนวันนอน';stayInput.setAttribute('aria-describedby','entryStayDaysError');stayInput.addEventListener('input',function(){this.classList.remove('is-invalid');document.getElementById('entryStayDaysError').hidden=true;refresh(true);});stayField.appendChild(label);stayField.appendChild(stayInput);var stayError=node('p','ob-error','โปรดระบุจำนวนวันนอนเป็นจำนวนเต็มตั้งแต่ 1 วัน');stayError.id='entryStayDaysError';stayError.hidden=true;stayField.appendChild(stayError);panel.appendChild(stayField);}
+ if(q.coverageSubType==='IPD'){
+  var fields=node('div','entry-ipd-fields'),context=window.ClaimAgentInitialClaimContext||{};
+  [['entryIpdAdmit','วันและเวลาเข้าโรงพยาบาล','datetime-local',context.admitDateTime],
+   ['entryIpdDischarge','วันและเวลาออกจากโรงพยาบาล','datetime-local',context.dischargeDateTime],
+   ['entryIpdIcuDays','จำนวนวัน ICU','number',context.benefitClaimDays?.icu||0]
+  ].forEach(function(item){
+   var field=node('div','entry-stay-field'),label=node('label','',item[1]),input=node('input','form-control');
+   input.id=item[0];label.htmlFor=input.id;input.type=item[2];input.step='1';
+   if(item[2]==='number')input.min='0';
+   input.value=item[3]??'';
+   input.addEventListener('input',function(){document.getElementById('entryIpdError').hidden=true;refresh(true);});
+   field.append(label,input);fields.appendChild(field);
+  });
+  var error=node('p','ob-error');error.id='entryIpdError';error.hidden=true;error.setAttribute('role','alert');
+  fields.appendChild(error);panel.appendChild(fields);
+ }
  var header=node('div','entry-benefit-row entry-benefit-header'),left=node('div','entry-header-left');var shield=node('span','material-icons','verified_user');shield.setAttribute('aria-hidden','true');left.appendChild(shield);left.appendChild(node('span','','รายละเอียดความคุ้มครอง'));var selected=typeof nativeClaimSourceData!=='undefined'?nativeClaimSourceData.find(function(r){return r.appId===nativeSelectedClaimAppId;}):null;if(selected&&selected.plan)left.appendChild(node('small','entry-plan-badge','แผน: '+selected.plan));header.appendChild(left);var right=node('div','entry-header-right'),paymentIcon=node('span','material-icons','payments');paymentIcon.setAttribute('aria-hidden','true');right.appendChild(paymentIcon);right.appendChild(node('span','','รายละเอียดจำนวนเงินโอน'));header.appendChild(right);panel.appendChild(header);
  rules.forEach(function(b,i){var row=node('div','entry-benefit-row'),info=node('div','entry-benefit-info'),symbol=node('div','entry-benefit-icon'),mapped=window.ClaimAgentOrdinaryBenefits.getBenefits(r).find(function(item){return item.id===b.id;}),icon=node('span','material-icons',mapped&&mapped.icon||'local_hospital');icon.setAttribute('aria-hidden','true');symbol.appendChild(icon);info.appendChild(symbol);var copy=node('div','entry-benefit-copy');copy.appendChild(node('strong','',b.name));var detail=node('div','entry-benefit-policy');detail.appendChild(node('small','',b.description));detail.appendChild(node('small','entry-benefit-limit','วงเงินสูงสุด '+Number(b.limitAmount).toLocaleString('th-TH')+' บาท'));copy.appendChild(detail);info.appendChild(copy);row.appendChild(info);var field=node('div',''),n=node('input','form-control');n.id='entryBenefit'+i;n.type='number';n.min='0';n.step='0.01';n.placeholder=b.name;n.setAttribute('aria-label','ยอดแจ้งเคลม '+b.name);n.setAttribute('aria-describedby',n.id+'Error');n.addEventListener('input',function(){refresh(true);});field.appendChild(n);var error=node('p','ob-error');error.id=n.id+'Error';error.hidden=true;error.setAttribute('aria-live','polite');field.appendChild(error);row.appendChild(field);panel.appendChild(row);});
  var total=node('div','entry-benefit-total');total.appendChild(node('span','','ยอดแจ้งเคลมรวม'));var value=node('strong','','0.00 บาท');value.id='entryBenefitTotal';total.appendChild(value);panel.appendChild(total);
@@ -31261,13 +31415,23 @@ var sub=window.selectInlineClaimSub;window.selectInlineClaimSub=function(){var o
 document.addEventListener('change',function(event){if(event.target.name==='inlineIncidentCause'){window.renderInlineClaimSubOptions(chosen('inlineCoverage'));}else if(event.target.name==='inlineCoverage')render();});
 var submit=window.submitInlineClaimTest;window.submitInlineClaimTest=function(){
  var editor=document.getElementById('claimEntryBenefits'),snapshot=null;
- if(editor){var stay=document.getElementById('entryStayDays');if(stay&&(!/^\d+$/.test(stay.value)||!Number.isSafeInteger(Number(stay.value))||Number(stay.value)<1)){stay.classList.add('is-invalid');document.getElementById('entryStayDaysError').hidden=false;stay.focus();return;}var d=refresh(true);if(!d.result.valid){var first=d.result.errors.findIndex(Boolean);if(first>=0){var field=document.getElementById('entryBenefit'+first);field.scrollIntoView({behavior:'smooth',block:'center'});field.focus();}else showDevToast('โปรดระบุยอดแจ้งเคลม อย่างน้อย 1 รายการ');return;}
- snapshot={selections:selection(),benefits:d.record.additionalTransferBenefits.map(function(b){var line=d.result.items.find(function(x){return x.id===b.id;});return Object.assign({},b,{paidAmount:line?line.amount:0});}),benefitClaimDays:d.record.benefitClaimDays,admitDate:d.record.admitDate,dischargeDate:d.record.dischargeDate,coverageLimit:d.record.coverageLimit,total:d.result.total};}
+ if(editor){
+  var d=refresh(true),admit=document.getElementById('entryIpdAdmit');
+  if(admit){
+   var stay=window.ClaimAgentOrdinaryBenefits.getIpdStay(d.record),icu=d.record.benefitClaimDays.icu;
+   if(!stay||stay.error||!Number.isInteger(icu)||icu<0||icu>stay.days){
+    var error=document.getElementById('entryIpdError');
+    error.textContent=!stay||stay.error?'ระบุวันและเวลาเข้า–ออกโรงพยาบาลให้ถูกต้อง':'จำนวนวัน ICU ต้องเป็นจำนวนเต็มและไม่เกินจำนวนวันนอน';
+    error.hidden=false;return;
+   }
+  }
+  if(!d.result.valid){var first=d.result.errors.findIndex(Boolean);if(first>=0){var field=document.getElementById('entryBenefit'+first);field.scrollIntoView({behavior:'smooth',block:'center'});field.focus();}else showDevToast('โปรดระบุยอดแจ้งเคลม อย่างน้อย 1 รายการ');return;}
+ snapshot={selections:selection(),benefits:d.record.additionalTransferBenefits.map(function(b){var line=d.result.items.find(function(x){return x.id===b.id;});return Object.assign({},b,{paidAmount:line?line.amount:0});}),benefitClaimDays:d.record.benefitClaimDays,admitDate:d.record.admitDate,dischargeDate:d.record.dischargeDate,admitDateTime:d.record.admitDateTime,dischargeDateTime:d.record.dischargeDateTime,coverageLimit:d.record.coverageLimit,total:d.result.total};}
  var previous=typeof pendingInlineClaimTransfer==='undefined'?null:pendingInlineClaimTransfer,result=submit.apply(this,arguments);
  if(snapshot&&pendingInlineClaimTransfer&&pendingInlineClaimTransfer!==previous){pendingInlineClaimTransfer.benefitEntrySnapshot=JSON.parse(JSON.stringify(snapshot));if(pendingInlineClaimTransfer.claimSnapshot)pendingInlineClaimTransfer.claimSnapshot.benefitEntry=JSON.parse(JSON.stringify(snapshot));}return result;
 };
 var confirm=window.confirmInlineClaimTransfer;window.confirmInlineClaimTransfer=function(){var context=typeof pendingInlineClaimTransfer==='undefined'?null:pendingInlineClaimTransfer,snapshot=context&&context.benefitEntrySnapshot,result=confirm.apply(this,arguments),r=context&&context.createdRecord;
- if(r&&snapshot){r.additionalTransferBenefits=JSON.parse(JSON.stringify(snapshot.benefits));r.benefitClaimDays=Object.assign({},snapshot.benefitClaimDays);r.admitDate=snapshot.admitDate;r.dischargeDate=snapshot.dischargeDate;r.coverageLimit=snapshot.coverageLimit;r.coverage=snapshot.selections.incidentCause+'/'+snapshot.selections.coverageType+'/'+snapshot.selections.coverageSubType;r.incidentCause=snapshot.selections.incidentCause;r.coverageType=snapshot.selections.coverageType;r.treatmentType=snapshot.selections.coverageSubType;r.claimSnapshot=r.claimSnapshot||{};r.claimSnapshot.selections=Object.assign({},r.claimSnapshot.selections,snapshot.selections);r.claimSnapshot.benefitEntry=JSON.parse(JSON.stringify(snapshot));if(window.ClaimTransactionCore)window.ClaimTransactionCore.persist();}return result;
+ if(r&&snapshot){r.additionalTransferBenefits=JSON.parse(JSON.stringify(snapshot.benefits));r.benefitClaimDays=Object.assign({},snapshot.benefitClaimDays);r.admitDate=snapshot.admitDate;r.dischargeDate=snapshot.dischargeDate;r.admitDateTime=snapshot.admitDateTime;r.dischargeDateTime=snapshot.dischargeDateTime;r.coverageLimit=snapshot.coverageLimit;r.coverage=snapshot.selections.incidentCause+'/'+snapshot.selections.coverageType+'/'+snapshot.selections.coverageSubType;r.incidentCause=snapshot.selections.incidentCause;r.coverageType=snapshot.selections.coverageType;r.treatmentType=snapshot.selections.coverageSubType;r.claimSnapshot=r.claimSnapshot||{};r.claimSnapshot.selections=Object.assign({},r.claimSnapshot.selections,snapshot.selections);r.claimSnapshot.benefitEntry=JSON.parse(JSON.stringify(snapshot));if(window.ClaimTransactionCore)window.ClaimTransactionCore.persist();}return result;
 };
 window.ClaimAgentInitialBenefits={render:render,read:read};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});else render();
@@ -31297,7 +31461,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </style>
 <style id="initial-claim-amounts-only">#inlineClaimTestCard .form-group:has(>#inlineClaimAmount){display:none!important;}</style>
 <style id="initial-ipd-stay-equal-fields">
-.claim-entry-benefits .entry-stay-field{width:calc((100% - 16px)/2);max-width:100%;}
+.claim-entry-benefits .entry-ipd-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px}
+.claim-entry-benefits #entryIpdError{grid-column:1 / -1}
 .entry-stay-field label{display:block;font-size:13px;line-height:22px;margin-bottom:6px;}
 .entry-stay-field input{width:100%;height:44px;box-sizing:border-box;}
 .claim-entry-benefits .entry-benefit-info{min-height:56px;}
@@ -31532,7 +31697,7 @@ document.querySelector('#successModal .btn-modal-confirm').setAttribute('onclick
 #mockDataTableBody .mock-coverage-type{min-width:180px;max-width:280px;white-space:normal;line-height:20px;overflow-wrap:anywhere;}
 #mockDataTableBody .mock-coverage-extra{font-size:11px;line-height:18px;color:var(--ca-text-secondary);margin-top:3px;}
 </style>
-<style id="page-handoff-style">.handoff-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.handoff-nav button{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--ca-border);border-radius:8px;background:var(--ca-surface);color:var(--ca-primary);cursor:pointer}.handoff-nav button.active{background:var(--ca-primary);color:white;border-color:var(--ca-primary)}.handoff-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ca-border);color:var(--ca-text-secondary);font-size:12px}.handoff-tools>div{display:flex;gap:8px;flex-wrap:wrap}.handoff-article{max-width:1000px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}.handoff-article h3{font-size:17px!important;margin:24px 0 12px}.handoff-article h4{font-size:15px!important;margin:20px 0 8px}.handoff-line{white-space:pre-wrap;margin:4px 0}.handoff-nav button:focus-visible{outline:2px solid var(--ca-primary);outline-offset:2px}</style><script id="page-handoff-script">window.ClaimAgentPageHandoffs=[{"key": "Transfer", "title": "โอนเพิ่ม", "content": "# Handoff — โอนเพิ่ม\n\n## โอนเพิ่ม\n\n### รายการโอนเพิ่ม\n\nค้นหาเคลมและเริ่มรายการโอนเพิ่ม\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่สร้างเคลม ช่องค้นหาจากเลือกเลข CL เลข Case ชื่อผู้เอาประกัน หรือชื่อสถานศึกษาได้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- ต้องมีสิทธิ์ทำรายการของเคลมนั้น\n- กดล้างค่าเพื่อคืนค่าเริ่มต้น โดยตั้งสถานะเป็นทั้งหมด\n- ลำดับตัวกรองสถานะคือ ทั้งหมด รอดำเนินการ โอนไม่สำเร็จ และโอนสำเร็จ\n\nเปิดฟอร์มตามประเภทของเคลมที่เลือก: Claim ทั่วไป หรือ DeathClaim\n\n### บันทึกโอนเพิ่ม · Claim ทั่วไป\n\nโอนเพิ่มเข้าบัญชีรับสินไหมของเคลม\n\n- กรอกยอดตามความคุ้มครองได้หนึ่งหรือหลายรายการ ช่องว่าง/0 ข้ามไป ยอดบวกต้องตั้งแต่ 1 บาทและทศนิยมไม่เกิน 2 ตำแหน่ง\n- ยอดแต่ละรายการต้องไม่เกินสิทธิ์คงเหลือหลังหักยอดสำเร็จและยอดกันไว้ รวมจำนวนวันตามสิทธิ์รายวัน\n- ไม่กรอกยอด: รายการเดียวแจ้ง “โปรดระบุยอดโอนเพิ่ม”; หลายรายการแจ้ง “โปรดระบุยอดโอนเพิ่ม อย่างน้อย 1 รายการ” หัวข้อ “ไม่สามารถทำรายการได้!”\n- ต้องเลือกสาเหตุ หมายเหตุไม่บังคับและไม่เกิน 500 ตัวอักษร ตรวจบัญชีรับเงินเดิมก่อนยืนยัน\n- รวมยอดเป็นคำสั่งเข้าบัญชีเดียวและเก็บรายละเอียดรายความคุ้มครอง\n- บัญชี สาเหตุ และหมายเหตุอยู่ในบล็อกรายละเอียดโอนเพิ่มและบัญชีที่ใช้รับเงิน เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยัน → บันทึกโอนเพิ่มสำเร็จ → ตกลงกลับรายการ; รอผลโอนจำลอง วงเงินรายวันไม่พอใช้ขั้นตอนขยายวงเงิน\n\n### บันทึกโอนเพิ่ม · DeathClaim\n\nโอนเพิ่มให้ผู้รับผลประโยชน์แต่ละบัญชี\n\n- ยอดทุกบัญชีต้องมากกว่า 0 อย่างน้อย 0.01 บาท; เว้นว่างหรือกรอก 0 จะแจ้ง “โปรดระบุ”\n- บัญชีผู้รับต้องครบและไม่ซ้ำ ต้องเลือกสาเหตุการโอนเพิ่มและกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- ยอดรวมกับยอดเดิมต้องไม่เกินวงเงินคุ้มครอง โดยยกเว้น CreditLimit รายวันต่อผู้ใช้\n- บัญชีและยอดอยู่คู่กับผู้รับผลประโยชน์ สาเหตุและหมายเหตุแยกไว้ในบล็อกรายละเอียดโอนเพิ่ม เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยันแล้วบันทึกคำสั่งแยกบัญชีผู้รับ แสดง Popup สำเร็จและรอผลโอนจำลอง ไม่ขอขยายวงเงินจาก CreditLimit รายวัน\n\n### ยืนยันยอดและแก้ไขบัญชี\n\nทบทวนก่อนโอน หรือแก้บัญชีที่โอนไม่สำเร็จ\n\n- DeathClaim ต้องตรวจชื่อ บัญชี ยอดรายคน และยอดรวมให้ตรงกัน\n- เมื่อแก้บัญชี ต้องระบุความสัมพันธ์ ธนาคาร เลขบัญชี และชื่อบัญชีให้ครบ\n- ธนาคารและเลขบัญชีใหม่ต้องไม่เป็นคู่เดิมที่โอนไม่สำเร็จ\n\nกดยืนยันจึงดำเนินการ; กดยกเลิกกลับไปตรวจข้อมูลได้ หากแก้บัญชีแล้วยังไม่สำเร็จ บางกรณีต้องแจ้ง Incident\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "Refund", "title": "คืนเงิน", "content": "# Handoff — คืนเงิน\n\n## คืนเงิน\n\n### รายการคืนเงิน\n\nค้นหา ติดตาม และเริ่มคำขอคืนเงิน\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่สร้างเคลม ช่องค้นหาจากเลือกเลข CL เลข Case ชื่อผู้เอาประกัน หรือชื่อสถานศึกษาได้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- สถานะเรียง ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ\n- ไอคอน QR เปิดดูรหัสหรือสร้างใหม่เมื่อหมดอายุ ไอคอนรูปตาเปิดรายละเอียด\n- รายการคืนเงินผ่าน QR ไม่เข้าคิวอนุมัติ\n\nเริ่มคืนเงินผ่าน QR หรือติดตามรายการเดิมตามสถานะ\n\n### บันทึกคืนเงิน · เคลมทั่วไป\n\nระบุยอดคืนและสร้าง QR Code คืนเงิน\n\n- กรอกยอดในตารางความคุ้มครอง ช่องว่าง/0 ข้ามไป กรอกเฉพาะรายการที่ต้องคืน\n- ยอดคืนแต่ละรายการต้องไม่เกินยอดที่คืนได้ หลังหักคืนสำเร็จและรายการรอดำเนินการ\n- ต้องกรอกประเภทการโอน สาเหตุ และหมายเหตุในบล็อกรายละเอียดคืนเงิน\n- ตรวจสิทธิ์ซ้ำตอนยืนยัน และแสดง QR เมื่อบันทึกสำเร็จ หากบันทึกไม่ได้ให้คืนยอดที่กันไว้แล้วลองใหม่\n- เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n- QR ใช้ได้ 24 ชั่วโมง ดาวน์โหลดได้ระหว่างรอชำระ เมื่อหมดอายุแสดง QR เดิมแบบจางและให้สร้างใหม่จากรายการเดิม\n\nสร้าง QR แล้วแสดงรอดำเนินการ เมื่อได้รับผลชำระที่ผ่านการตรวจสอบจึงขึ้นคืนเงินสำเร็จและลดยอดสุทธิ\n\n### บันทึกคืนเงิน · DeathClaim\n\nคืนเงินความคุ้มครองเสียชีวิตด้วยตารางและ Popup มาตรฐานเดียวกับทั่วไป\n\n- แสดงชื่อผลประโยชน์เสียชีวิตในตารางและสรุปยอดท้ายตาราง ไม่ใช้ช่องยอดแยกแบบเดิม\n- ยอดคืนได้ = ยอดโอนทั้งหมด − คืนสำเร็จ − ยอดรอคืน ต้องไม่คืนเกินยอดนี้\n- PH: เจ็บป่วย/ค่าปลงศพ 30,000; อุบัติเหตุทั่วไป 30,000; จักรยานยนต์ 100,000; ฆาตกรรม/ทำร้าย 100,000 บาท\n- PA แผนชดเชย: ค่าปลงศพ 10,000; อุบัติเหตุทั่วไป/จักรยานยนต์/ฆาตกรรม 80,000 บาท ไม่ใช้กฎนี้แทนวงเงินแผนอื่น\n- PA อุบัติเหตุเมื่อเลือกภัยสาธารณะและความรับผิดสถานศึกษาทั้งคู่ แสดงชื่อรวมตามกฎ วงเงินรวมยัง 80,000 บาท\n- ข้อมูลเคลมแสดงประเภท เช่น อุบัติเหตุ/เสียชีวิต/ฆาตกรรม ส่วนชื่อผลประโยชน์กับวงเงินอยู่ในตาราง\n- กรอกประเภทการโอน สาเหตุ และหมายเหตุ แล้วสร้าง QR ผ่านขั้นตอนเดียวกับเคลมทั่วไป\n\nสร้าง QR คืนเงินพร้อมรายละเอียดความคุ้มครองเสียชีวิต\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "RefundApproval", "title": "อนุมัติคืนเงิน", "content": "# Handoff — อนุมัติคืนเงิน\n\n## อนุมัติคืนเงิน\n\n### รายการรออนุมัติคืนเงิน\n\nเลือกคำขอคืนเงินจากโรงพยาบาล\n\n- แสดงเฉพาะคำขอโรงพยาบาล\n- ตรวจเลขเคลม ยอดเงิน บัญชี และหลักฐานของรายการที่เลือก\n\nเปิดหน้ารายละเอียดคำขอของโรงพยาบาล\n\n### พิจารณาคำขอ · โรงพยาบาล\n\nตรวจและพิจารณาคำขอคืนเงินของโรงพยาบาล\n\n- Branch / MO ดูรายละเอียดได้; Fund / Developer อนุมัติหรือปฏิเสธได้\n- ตรวจยอด บัญชี และเอกสารของคำขอที่เลือก\n- ปฏิเสธต้องเลือกสาเหตุ และยืนยันก่อนดำเนินการ\n\nอนุมัติแล้วรอผลคืนเงิน; หากยกเลิกการยืนยัน จะกลับมารายละเอียดคำขอเดิม\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "TransferEdit", "title": "แก้ไขการโอนเงิน", "content": "# Handoff — แก้ไขการโอนเงิน\n\n## แก้ไขการโอนเงิน\n\n### แก้ไขและส่งโอนอีกครั้ง\n\nค้นหารายการที่มีปัญหาและส่งโอนอีกครั้ง\n\n- ค้นด้วย CL/CC แล้วตรวจประวัติและรายการให้ตรงกัน\n- รายการที่กำลังโอนอยู่ ส่งซ้ำไม่ได้\n- ตรวจข้อมูลและยืนยันก่อนส่งโอนอีกครั้ง\n\nแสดงสถานะระหว่างดำเนินการ แล้วอัปเดตตามผลโอนที่ได้รับ\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "BankInquiry", "title": "สอบถามธนาคาร", "content": "# Handoff — สอบถามธนาคาร\n\n## สอบถามธนาคาร\n\n### สอบถามผลการโอน\n\nตรวจผลของรายการโอนที่ต้องติดตาม\n\n- ค้น CL/CC เลือกรายการ และยืนยันสอบถาม\n- ดูวันเวลา สถานะ รหัส และข้อความตอบกลับในประวัติธนาคาร\n- Prototype จำลองผลตอบกลับ ยังไม่ได้เชื่อมธนาคารจริง\n\nผลสำเร็จนำรายการออกจากคิว; ไม่สำเร็จยังอยู่ให้ติดตามต่อ\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "TransferSettings", "title": "ตั้งค่าการโอนเงิน", "content": "# Handoff — ตั้งค่าการโอนเงิน\n\n## ตั้งค่าการโอนเงิน\n\n### เปิด / ปิดการโอนอัตโนมัติ\n\nเปลี่ยนสถานะ Auto Transfer Payment\n\n- เปลี่ยนสวิตช์แล้วต้องยืนยัน; กดยกเลิกจะคงค่าเดิม\n- ประวัติแสดงข้อมูลล่าสุดของการเปิดและปิด รวม 2 แถว\n- ข้อความ Sleep ใน Prototype เป็นการแสดงผล ยังไม่รับรองว่าหยุดคำสั่งโอนที่รออยู่\n\nอัปเดตสถานะบนหน้าจอ พร้อมชื่อผู้เปลี่ยนและวันเวลา\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "Limit", "title": "ขยายวงเงิน", "content": "# Handoff — ขยายวงเงิน\n\n## ขยายวงเงิน\n\n### รายการขอขยายวงเงิน\n\nตรวจคำขอโอนเพิ่มที่วงเงินรายวันไม่พอ\n\n- แยกยอดที่จะโอนออกจากยอดวงเงินที่ต้องขอเพิ่ม\n- ยอดขอเพิ่ม = ยอดที่จะโอน − วงเงินคงเหลือ เฉพาะส่วนที่ขาด\n- ตัวอย่าง: จะโอน 7,000 บาท เหลือ 1,000 บาท → ขอเพิ่ม 6,000 บาท\n\nเปิดคำขอเพื่อตรวจยอด แล้วเลือกอนุมัติหรือรอตรวจสอบ\n\n### อนุมัติหรือรอตรวจสอบ\n\nตัดสินคำขอขยายวงเงิน\n\n- เลือกรอตรวจสอบ ต้องกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- รอตรวจสอบยังไม่โอนเงิน และกลับมาอนุมัติภายหลังได้\n- ขั้นตอนนี้ใช้อนุมัติ / รอตรวจสอบ\n\nสำเร็จ → เพิ่มวงเงินและบันทึกผลโอน; ระบบขัดข้อง → รอตรวจสอบ; บัญชีมีปัญหา → กลับรายการโอนเพิ่มเพื่อแก้บัญชี\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดยอดเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อยอดเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- ยอดเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือยอดเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}];
+<style id="page-handoff-style">.handoff-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}.handoff-nav button{font:inherit;font-size:13px;padding:8px 12px;border:1px solid var(--ca-border);border-radius:8px;background:var(--ca-surface);color:var(--ca-primary);cursor:pointer}.handoff-nav button.active{background:var(--ca-primary);color:white;border-color:var(--ca-primary)}.handoff-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--ca-border);color:var(--ca-text-secondary);font-size:12px}.handoff-tools>div{display:flex;gap:8px;flex-wrap:wrap}.handoff-article{max-width:1000px;font-size:14px;line-height:1.8;overflow-wrap:anywhere}.handoff-article h3{font-size:17px!important;margin:24px 0 12px}.handoff-article h4{font-size:15px!important;margin:20px 0 8px}.handoff-line{white-space:pre-wrap;margin:4px 0}.handoff-nav button:focus-visible{outline:2px solid var(--ca-primary);outline-offset:2px}</style><script id="page-handoff-script">window.ClaimAgentPageHandoffs=[{"key": "Transfer", "title": "โอนเพิ่ม", "content": "# Handoff — โอนเพิ่ม\n\n## โอนเพิ่ม\n\n### รายการโอนเพิ่ม\n\nค้นหาเคลมและเริ่มรายการโอนเพิ่ม\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่ทำรายการ ช่องค้นหาจากเลือกเลขที่ CL เลขที่ Case หรือชื่อผู้เอาประกัน ค่าเริ่มต้นย้อนหลัง 1 เดือนถึงวันนี้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- ต้องมีสิทธิ์ทำรายการของเคลมนั้น\n- กดล้างค่าเพื่อล้างช่วงวันที่และคำค้น พร้อมตั้งสถานะเป็นทั้งหมด\n- ลำดับตัวกรองสถานะคือ ทั้งหมด รอดำเนินการ โอนไม่สำเร็จ และโอนสำเร็จ\n\nเปิดฟอร์มตามประเภทของเคลมที่เลือก: Claim ทั่วไป หรือ DeathClaim\n\n### บันทึกโอนเพิ่ม · Claim ทั่วไป\n\nโอนเพิ่มเข้าบัญชีรับสินไหมของเคลม\n\n- กรอกยอดตามความคุ้มครองได้หนึ่งหรือหลายรายการ ช่องว่าง/0 ข้ามไป ยอดบวกต้องตั้งแต่ 1 บาทและทศนิยมไม่เกิน 2 ตำแหน่ง\n- ยอดแต่ละรายการต้องไม่เกินสิทธิ์คงเหลือหลังหักยอดสำเร็จและยอดกันไว้ รวมจำนวนวันตามสิทธิ์รายวัน\n- ไม่กรอกยอด: รายการเดียวแจ้ง “โปรดระบุยอดโอนเพิ่ม”; หลายรายการแจ้ง “โปรดระบุยอดโอนเพิ่ม อย่างน้อย 1 รายการ” หัวข้อ “ไม่สามารถทำรายการได้!”\n- ต้องเลือกสาเหตุ หมายเหตุไม่บังคับและไม่เกิน 500 ตัวอักษร ตรวจบัญชีรับเงินเดิมก่อนยืนยัน\n- รวมยอดเป็นคำสั่งเข้าบัญชีเดียวและเก็บรายละเอียดรายความคุ้มครอง\n- บัญชี สาเหตุ และหมายเหตุอยู่ในบล็อกรายละเอียดโอนเพิ่มและบัญชีที่ใช้รับเงิน เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยัน → บันทึกโอนเพิ่มสำเร็จ → ตกลงกลับรายการ; รอผลโอนจำลอง วงเงินรายวันไม่พอใช้ขั้นตอนขยายวงเงิน\n\n### บันทึกโอนเพิ่ม · DeathClaim\n\nโอนเพิ่มให้ผู้รับผลประโยชน์แต่ละบัญชี\n\n- ยอดทุกบัญชีต้องมากกว่า 0 อย่างน้อย 0.01 บาท; เว้นว่างหรือกรอก 0 จะแจ้ง “โปรดระบุ”\n- บัญชีผู้รับต้องครบและไม่ซ้ำ ต้องเลือกสาเหตุการโอนเพิ่มและกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- ยอดรวมกับยอดเดิมต้องไม่เกินวงเงินคุ้มครอง โดยยกเว้น CreditLimit รายวันต่อผู้ใช้\n- บัญชีและยอดอยู่คู่กับผู้รับผลประโยชน์ สาเหตุและหมายเหตุแยกไว้ในบล็อกรายละเอียดโอนเพิ่ม เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n\nยืนยันแล้วบันทึกคำสั่งแยกบัญชีผู้รับ แสดง Popup สำเร็จและรอผลโอนจำลอง ไม่ขอขยายวงเงินจาก CreditLimit รายวัน\n\n### ยืนยันยอดและแก้ไขบัญชี\n\nทบทวนก่อนโอน หรือแก้บัญชีที่โอนไม่สำเร็จ\n\n- DeathClaim ต้องตรวจชื่อ บัญชี ยอดรายคน และยอดรวมให้ตรงกัน\n- เมื่อแก้บัญชี ต้องระบุความสัมพันธ์ ธนาคาร เลขบัญชี และชื่อบัญชีให้ครบ\n- ธนาคารและเลขบัญชีใหม่ต้องไม่เป็นคู่เดิมที่โอนไม่สำเร็จ\n\nกดยืนยันจึงดำเนินการ; กดยกเลิกกลับไปตรวจข้อมูลได้ หากแก้บัญชีแล้วยังไม่สำเร็จ บางกรณีต้องแจ้ง Incident\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "Refund", "title": "คืนเงิน", "content": "# Handoff — คืนเงิน\n\n## คืนเงิน\n\n### รายการคืนเงิน\n\nค้นหา ติดตาม และเริ่มคำขอคืนเงิน\n\n- กรองด้วยสาขา สถานะ และช่วงวันที่ทำรายการ ช่องค้นหาจากเลือกเลขที่ CL เลขที่ Case หรือชื่อผู้เอาประกัน ค่าเริ่มต้นย้อนหลัง 1 เดือนถึงวันนี้\n- ค้นด้วย CC ที่ทำรายการได้เพื่อเข้าฟอร์มทันที ค้นด้วย CL เพื่อเลือกหรือยกเลิก CC แล้วกดปุ่มดำเนินการ\n- เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ\n- สถานะเรียง ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ\n- ไอคอนรูปตาอยู่ช่องแรกและเปิดรายละเอียดการแจ้งเคลม ไอคอน QR อยู่ช่องถัดไปและแสดงเมื่อ QR ยังใช้งานได้\n- รายการคืนเงินผ่าน QR ไม่เข้าคิวอนุมัติ\n\nเริ่มคืนเงินผ่าน QR หรือติดตามรายการเดิมตามสถานะ\n\n### บันทึกคืนเงิน · เคลมทั่วไป\n\nระบุยอดคืนและสร้าง QR Code คืนเงิน\n\n- กรอกยอดในตารางความคุ้มครอง ช่องว่าง/0 ข้ามไป กรอกเฉพาะรายการที่ต้องคืน\n- ยอดคืนแต่ละรายการต้องไม่เกินยอดที่คืนได้ หลังหักคืนสำเร็จและรายการรอดำเนินการ\n- ต้องกรอกประเภทการโอน สาเหตุ และหมายเหตุในบล็อกรายละเอียดคืนเงิน\n- ตรวจสิทธิ์ซ้ำตอนยืนยัน และแสดง QR เมื่อบันทึกสำเร็จ หากบันทึกไม่ได้ให้คืนยอดที่กันไว้แล้วลองใหม่\n- เริ่มรายการใหม่ล้างยอด สาเหตุ และหมายเหตุจากรายการก่อนหน้า\n- QR ใช้ได้ 24 ชั่วโมง เมื่อหมดอายุซ่อนปุ่ม QR และบันทึกวันเวลากับเลขอ้างอิงลงประวัติ หลังตรวจผลชำระจึงทำรายการใหม่ผ่านฟอร์มคืนเงินปัจจุบัน\n\nเมื่อยืนยันสำเร็จ QR เปิดบนฟอร์มเดิม ปิดป๊อปอัปแล้วจึงเข้าหน้ารายการและเห็นสถานะรอดำเนินการ เมื่อผลชำระผ่านการตรวจสอบจึงขึ้นคืนเงินสำเร็จและลดยอดสุทธิ\n\n### บันทึกคืนเงิน · DeathClaim\n\nคืนเงินความคุ้มครองเสียชีวิตด้วยตารางและ Popup มาตรฐานเดียวกับทั่วไป\n\n- แสดงชื่อผลประโยชน์เสียชีวิตในตารางและสรุปยอดท้ายตาราง ไม่ใช้ช่องยอดแยกแบบเดิม\n- ยอดคืนได้ = ยอดโอนทั้งหมด − คืนสำเร็จ − ยอดรอคืน ต้องไม่คืนเกินยอดนี้\n- PH: เจ็บป่วย/ค่าปลงศพ 30,000; อุบัติเหตุทั่วไป 30,000; จักรยานยนต์ 100,000; ฆาตกรรม/ทำร้าย 100,000 บาท\n- PA แผนชดเชย: ค่าปลงศพ 10,000; อุบัติเหตุทั่วไป/จักรยานยนต์/ฆาตกรรม 80,000 บาท ไม่ใช้กฎนี้แทนวงเงินแผนอื่น\n- PA อุบัติเหตุเมื่อเลือกภัยสาธารณะและความรับผิดสถานศึกษาทั้งคู่ แสดงชื่อรวมตามกฎ วงเงินรวมยัง 80,000 บาท\n- ข้อมูลเคลมแสดงประเภท เช่น อุบัติเหตุ/เสียชีวิต/ฆาตกรรม ส่วนชื่อผลประโยชน์กับวงเงินอยู่ในตาราง\n- กรอกประเภทการโอน สาเหตุ และหมายเหตุ แล้วสร้าง QR ผ่านขั้นตอนเดียวกับเคลมทั่วไป\n\nสร้าง QR คืนเงินพร้อมรายละเอียดความคุ้มครองเสียชีวิต\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "RefundApproval", "title": "อนุมัติคืนเงิน", "content": "# Handoff — อนุมัติคืนเงิน\n\n## อนุมัติคืนเงิน\n\n### รายการรออนุมัติคืนเงิน\n\nเลือกคำขอคืนเงินจากโรงพยาบาล\n\n- แสดงเฉพาะคำขอโรงพยาบาล\n- ตรวจเลขเคลม จำนวนเงิน บัญชี และหลักฐานของรายการที่เลือก\n\nเปิดหน้ารายละเอียดคำขอของโรงพยาบาล\n\n### พิจารณาคำขอ · โรงพยาบาล\n\nตรวจและพิจารณาคำขอคืนเงินของโรงพยาบาล\n\n- Branch / MO ดูรายละเอียดได้; Fund / Developer อนุมัติหรือปฏิเสธได้\n- ตรวจยอด บัญชี และเอกสารของคำขอที่เลือก\n- ปฏิเสธต้องเลือกสาเหตุ และยืนยันก่อนดำเนินการ\n\nอนุมัติแล้วรอผลคืนเงิน; หากยกเลิกการยืนยัน จะกลับมารายละเอียดคำขอเดิม\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "TransferEdit", "title": "แก้ไขการโอนเงิน", "content": "# Handoff — แก้ไขการโอนเงิน\n\n## แก้ไขการโอนเงิน\n\n### แก้ไขและส่งโอนอีกครั้ง\n\nค้นหารายการที่มีปัญหาและส่งโอนอีกครั้ง\n\n- ค้นด้วย CL/CC แล้วตรวจประวัติและรายการให้ตรงกัน\n- รายการที่กำลังโอนอยู่ ส่งซ้ำไม่ได้\n- ตรวจข้อมูลและยืนยันก่อนส่งโอนอีกครั้ง\n\nแสดงสถานะระหว่างดำเนินการ แล้วอัปเดตตามผลโอนที่ได้รับ\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "BankInquiry", "title": "สอบถามธนาคาร", "content": "# Handoff — สอบถามธนาคาร\n\n## สอบถามธนาคาร\n\n### สอบถามผลการโอน\n\nตรวจผลของรายการโอนที่ต้องติดตาม\n\n- ค้น CL/CC เลือกรายการ และยืนยันสอบถาม\n- ดูวันเวลา สถานะ รหัส และข้อความตอบกลับในประวัติธนาคาร\n- Prototype จำลองผลตอบกลับ ยังไม่ได้เชื่อมธนาคารจริง\n\nผลสำเร็จนำรายการออกจากคิว; ไม่สำเร็จยังอยู่ให้ติดตามต่อ\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "TransferSettings", "title": "ตั้งค่าการโอนเงิน", "content": "# Handoff — ตั้งค่าการโอนเงิน\n\n## ตั้งค่าการโอนเงิน\n\n### เปิด / ปิดการโอนอัตโนมัติ\n\nเปลี่ยนสถานะ Auto Transfer Payment\n\n- เปลี่ยนสวิตช์แล้วต้องยืนยัน; กดยกเลิกจะคงค่าเดิม\n- ประวัติแสดงข้อมูลล่าสุดของการเปิดและปิด รวม 2 แถว\n- ข้อความ Sleep ใน Prototype เป็นการแสดงผล ยังไม่รับรองว่าหยุดคำสั่งโอนที่รออยู่\n\nอัปเดตสถานะบนหน้าจอ พร้อมชื่อผู้เปลี่ยนและวันเวลา\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}, {"key": "Limit", "title": "ขยายวงเงิน", "content": "# Handoff — ขยายวงเงิน\n\n## ขยายวงเงิน\n\n### รายการขอขยายวงเงิน\n\nตรวจคำขอโอนเพิ่มที่วงเงินรายวันไม่พอ\n\n- แยกยอดที่จะโอนออกจากยอดวงเงินที่ต้องขอเพิ่ม\n- ยอดขอเพิ่ม = ยอดที่จะโอน − วงเงินคงเหลือ เฉพาะส่วนที่ขาด\n- ตัวอย่าง: จะโอน 7,000 บาท เหลือ 1,000 บาท → ขอเพิ่ม 6,000 บาท\n\nเปิดคำขอเพื่อตรวจยอด แล้วเลือกอนุมัติหรือรอตรวจสอบ\n\n### อนุมัติหรือรอตรวจสอบ\n\nตัดสินคำขอขยายวงเงิน\n\n- เลือกรอตรวจสอบ ต้องกรอกหมายเหตุไม่เกิน 500 ตัวอักษร\n- รอตรวจสอบยังไม่โอนเงิน และกลับมาอนุมัติภายหลังได้\n- ขั้นตอนนี้ใช้อนุมัติ / รอตรวจสอบ\n\nสำเร็จ → เพิ่มวงเงินและบันทึกผลโอน; ระบบขัดข้อง → รอตรวจสอบ; บัญชีมีปัญหา → กลับรายการโอนเพิ่มเพื่อแก้บัญชี\n\n## เงื่อนไขร่วม\n\n### สิทธิ์และการเลือกเคลม\n\nตรวจให้ถูกคน ถูกเคลม ก่อนทำรายการเงิน\n\n- User ทำรายการของตน; MO / Branch ทำของสาขาตน; Motor ทำเคลม Motor\n- Deadclaim / Developer ทำได้ทุกเคลมที่ผ่านเงื่อนไข; Admin โอนเพิ่มได้ แต่ไม่ได้ให้สิทธิ์คืนเงิน\n- ค้นเลขใหม่ต้องใช้ข้อมูลใหม่ และเลือก CC เมื่อ CL มีหลายรายการ\n\nระบบแสดงรายการและเปิดให้ทำงานตามสิทธิ์ของผู้ใช้ ส่วนสิทธิ์อนุมัติพิจารณาแยกต่างหาก\n\n### เมื่อใดจำนวนเงินจึงเปลี่ยน\n\nเข้าใจผลของสถานะต่อจำนวนเงิน\n\n- รอดำเนินการหรือรออนุมัติ ยังไม่ถือว่าโอนสำเร็จ\n- โอนเพิ่มสำเร็จจึงเพิ่มยอดโอนและยอดใช้วงเงิน\n- คืนเงินสำเร็จจึงลดยอดสุทธิ; ปฏิเสธคำขอของโรงพยาบาลจะคลายยอดที่กันไว้\n\nตรวจยอดร่วมกับสถานะและประวัติของรายการเดียวกัน\n\n### มาตรฐานข้อมูลและการแสดงผล\n\nแสดงข้อมูลสอดคล้องกันทั้งโอนเพิ่มและคืนเงิน\n\n- PH คงช่องชื่อสถานศึกษาและแสดง “-”; PA แสดงชื่อสถานศึกษาจากข้อมูลเคลม/ผู้เอาประกัน\n- ประเภทความคุ้มครองแสดงเส้นทางประเภท ไม่แทนด้วยชื่อผลประโยชน์หรือวงเงิน\n- จำนวนเงินที่โอนแล้วอิงผลรวมข้อมูลรายความคุ้มครองและธุรกรรมสำเร็จ\n- สรุปยอดอยู่ท้ายตาราง ปุ่มท้ายฟอร์มใช้ “กลับ” เพื่อกลับหน้ารายการ\n- Validate ใต้ช่องยอดไม่ทำให้แถวตารางยืดหรือขยาย\n\nคงมาตรฐานหน้าจอโดยไม่เปลี่ยนสถานะหรือจำนวนเงินจากการแสดงผล\n\n### รายละเอียดสำหรับพัฒนา\n\nอ่านภาพรวมที่หน้านี้ และดูข้อกำหนดฉบับเต็มใน Handoff\n\n- หน้านี้สรุปเฉพาะ 7 เมนูในจัดการเงินเคลม รวมหน้ารายละเอียดและหน้าต่างยืนยัน\n- ผลโอนและผลธนาคารเป็นการจำลองใน Prototype\n- รายละเอียดฟิลด์ ปุ่ม สิทธิ์ สูตรเงิน ข้อจำกัด และกรณีทดสอบ อยู่ใน Handoff\n\nกด “Handoff ฉบับละเอียด” ด้านบนเพื่อดาวน์โหลดเอกสารของเวอร์ชันนี้\n"}];
 window.openFinancialHandoff=function(key){if(!window.ClaimAgentPageHandoffs.some(function(d){return d.key===key;}))return;downloadFinancialHandoff(key);};
 window.downloadFinancialHandoff=function(key){var doc=window.ClaimAgentPageHandoffs.find(function(d){return d.key===key;});if(!doc)return;var url=URL.createObjectURL(new Blob(['\ufeff',window.ClaimAgentDeveloperDocs.handoff(doc.content, false)],{type:'text/markdown;charset=utf-8'}));var a=document.createElement('a');a.href=url;a.download=window.ClaimAgentDeveloperDocs.filename(key);document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);};</script>
 <style id="handoff-download-only">
@@ -31657,25 +31822,118 @@ window.ClaimAgentSchoolVisibility={refresh:refresh};refresh('transfer');refresh(
 @media(max-width:900px){#financialConditionsPage .fc688-shell{padding:16px;}#financialConditionsPage .fc688-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:12px;}#financialConditionsPage .fc688-nav{display:flex;gap:6px;overflow-x:auto;padding:8px;}#financialConditionsPage .fc688-nav-label{display:none;}#financialConditionsPage .fc688-nav-btn{width:auto;flex:0 0 auto;margin:0;white-space:nowrap;}#financialConditionsPage .fc688-shared-btn{border:0;margin:0;}#financialConditionsPage .fc688-reader{padding:12px;}}
 @media(max-width:520px){#financialConditionsPage .fc688-head{flex-wrap:wrap;gap:12px;}#financialConditionsPage .fc688-head-actions{margin-left:auto;}#financialConditionsPage .fc688-topic-heading{padding:14px;}#financialConditionsPage .fc688-topic-body{padding:16px;}#financialConditionsPage .fc688-topic-copy>strong{font-size:15px;}#financialConditionsPage .fc688-toolbar{padding:12px;}#financialConditionsPage .fc688-panel-head{padding:12px;}}
 </style>
-<style id="financial-conditions-continuous">
-/* Continuous document: no accordion controls, no separate topic cards. */
-#financialConditionsPage .fc688-reader{background:#fff;padding:24px 28px;}
-#financialConditionsPage .fc688-topic{margin:0;padding:0 0 24px;border:0;border-radius:0;background:transparent;overflow:visible;}
-#financialConditionsPage .fc688-topic+.fc688-topic{padding-top:24px;border-top:1px solid #e8edf3;}
-#financialConditionsPage .fc688-topic-heading{display:block;padding:0;margin:0 0 10px;background:transparent;cursor:default;}
-#financialConditionsPage .fc688-topic-heading:hover{background:transparent;}
-#financialConditionsPage .fc688-topic-copy>strong{font-size:15px;line-height:24px;font-weight:600;}
-#financialConditionsPage .fc688-topic-body{padding:0;font-size:13px;line-height:25px;max-width:100ch;}
-#financialConditionsPage .fc-current-purpose{display:block;margin:0 0 12px;}
-#financialConditionsPage .fc688-rule-section h4{display:none;}
-#financialConditionsPage .fc688-rule-section+section{margin-top:12px;}
-#financialConditionsPage .fc-rules-list li{border:0;padding-top:6px;padding-bottom:6px;}
-#financialConditionsPage .fc-rules-list li::before{top:7px;}
-#financialConditionsPage .fc-rules-list li:first-child::before{top:1px;}
-#financialConditionsPage .fc-current-result{border:0;border-radius:0;background:transparent;margin-top:12px!important;padding:0;}
-#financialConditionsPage .fc-current-result p{color:#34465b;font-size:13px;line-height:25px;}
-#financialConditionsPage .fc-current-result p::before{content:'ผลลัพธ์: ';font-weight:600;color:#245d43;}
-@media(max-width:760px){#financialConditionsPage .fc688-reader{padding:16px;}#financialConditionsPage .fc688-topic{padding-bottom:20px;}}
+<style id="financial-conditions-reading-layout">
+#financialConditionsPage.active{overflow:auto}
+#financialConditionsPage .fc688-shell{flex:none;width:100%}
+#financialConditionsPage .fc688-release-summary{
+  padding:12px 16px;border:1px solid #dce7f2;border-radius:10px;background:#fff;
+  font-size:14px;line-height:1.65
+}
+#financialConditionsPage .fc688-release-summary summary{cursor:pointer;color:#075b9f;font-weight:600}
+#financialConditionsPage .fc688-release-summary ul{margin:8px 0 0;padding-inline-start:20px}
+#financialConditionsPage .fc688-toolbar{display:block;padding:12px 16px}
+#financialConditionsPage .fc688-search{max-width:540px}
+#financialConditionsPage .fc688-workspace{flex:none;align-items:start;grid-template-rows:auto}
+#financialConditionsPage .fc688-nav{overflow:visible}
+#financialConditionsPage .fc688-reader{overflow:visible;flex:none;padding:16px}
+#financialConditionsPage .fc688-head{align-items:center}
+#financialConditionsPage .fc688-release-summary{
+  padding:0;border:0;background:transparent
+}
+#financialConditionsPage .fc688-toolbar{
+  padding:0;background:transparent;box-shadow:none
+}
+#financialConditionsPage .fc688-search input{background:#fff}
+#financialConditionsPage .fc688-nav{background:transparent;box-shadow:none;padding:0}
+#financialConditionsPage .fc688-nav-btn{padding:8px 12px}
+#financialConditionsPage .fc688-nav-btn > .material-icons,
+#financialConditionsPage .fc688-nav-btn::after{display:none}
+#financialConditionsPage .fc688-panel{border:1px solid #e1e8f0;border-radius:12px}
+#financialConditionsPage .fc688-reader{padding:0 20px 8px}
+#financialConditionsPage .fc688-topic{
+  margin:0;border:0;border-bottom:1px solid #e5ebf2;border-radius:0
+}
+#financialConditionsPage .fc688-topic:last-child{border-bottom:0}
+#financialConditionsPage .fc688-topic-heading,
+#financialConditionsPage .fc688-topic[open]>.fc688-topic-heading{
+  padding:14px 2px;background:transparent;border:0
+}
+#financialConditionsPage .fc688-topic-chevron{background:transparent}
+#financialConditionsPage .fc688-topic-body{padding:0 2px 16px}
+#financialConditionsPage .fc-rules-list li::before{background:transparent}
+#financialConditionsPage .fc-current-result{background:#f5f8fb;border:0}
+
+#financialConditionsPage .fc688-topic-body{font-size:14px;line-height:1.7}
+#financialConditionsPage .fc-rules-list li{font-size:14px;line-height:1.7}
+#financialConditionsPage .fc-current-result p{font-size:14px;line-height:1.7}
+#financialConditionsPage .fc688-shell{max-width:1320px;margin-inline:auto;gap:14px}
+#financialConditionsPage .fc688-workspace{grid-template-columns:180px minmax(0,1fr);gap:20px}
+#financialConditionsPage .fc688-panel-head{gap:12px;flex-wrap:wrap;padding:14px 20px}
+#financialConditionsPage .fc688-panel-head .fc688-search{flex:0 1 300px}
+#financialConditionsPage .fc688-panel-head .fc688-search input{width:100%}
+#financialConditionsPage .fc688-topic[open] .fc688-topic-copy strong{color:#075b9f}
+#financialConditionsPage .fc688-topic-body{max-width:85ch}
+#financialConditionsPage .fc-condition-preview{color:#526579;line-height:1.5}
+#financialConditionsPage .fc688-rule-section:not(.fc-current-result) h4{margin-bottom:6px;color:#34465b}
+#financialConditionsPage .fc688-rule-section.fc-current-result{padding:10px 12px;margin-top:10px}
+#financialConditionsPage .fc688-rule-section.fc-current-result h4{margin:0 0 3px;color:#245d43}
+@media(max-width:900px){
+  #financialConditionsPage .fc688-workspace{grid-template-columns:minmax(0,1fr)}
+}
+#financialConditionsPage :is(summary,input,button):focus-visible{outline:2px solid #00569d;outline-offset:2px}
+@media(max-width:900px){
+  #financialConditionsPage .fc688-workspace{grid-template-rows:auto auto}
+  #financialConditionsPage .fc688-nav{overflow-x:auto}
+}
+#financialConditionsPage .fc688-shell{background:#f4f7fb;gap:16px}
+#financialConditionsPage .fc688-head{
+  padding:16px 20px;border:1px solid #dbe7f3;border-radius:12px;
+  background:linear-gradient(110deg,#edf5fe,#fff 78%);
+}
+#financialConditionsPage .fc688-head h2{color:#153c62}
+#financialConditionsPage .fc688-head-actions button{background:#fff}
+#financialConditionsPage .fc688-release-summary{padding-inline:2px}
+#financialConditionsPage .fc688-nav{
+  position:sticky;top:16px;padding:8px;background:#fff;
+  border:1px solid #dfe8f2;border-radius:12px
+}
+#financialConditionsPage .fc688-nav-label{padding:6px 10px 4px;color:#526579}
+#financialConditionsPage .fc688-nav-btn{line-height:1.4;min-height:38px}
+#financialConditionsPage .fc688-nav-btn.is-active{
+  box-shadow:inset 3px 0 #0867ae;background:#eaf3fd;font-weight:700
+}
+#financialConditionsPage .fc688-panel-head{
+  background:#f9fbfd;border-bottom:1px solid #e1e8f0
+}
+#financialConditionsPage .fc688-panel-head .fc688-search{
+  position:relative;display:block;min-width:0
+}
+#financialConditionsPage .fc688-search .material-icons{
+  position:absolute;top:50%;left:12px;transform:translateY(-50%);
+  color:#526579;font-size:19px;pointer-events:none
+}
+#financialConditionsPage .fc688-panel-head .fc688-search input{
+  padding-inline-start:38px!important
+}
+#financialConditionsPage .fc688-topic[open]>.fc688-topic-heading,
+#financialConditionsPage .fc688-topic-heading:hover{
+  background:#f4f8fd;border-radius:8px
+}
+#financialConditionsPage .fc688-topic-heading,
+#financialConditionsPage .fc688-topic[open]>.fc688-topic-heading{padding-inline:12px}
+#financialConditionsPage .fc688-topic-body{padding:12px 12px 16px}
+#financialConditionsPage .fc688-reader{padding-top:8px}
+#financialConditionsPage .fc-rules-list li{min-height:0;padding-block:5px}
+#financialConditionsPage .fc-rules-list li::before{top:3px}
+@media(max-width:900px){
+  #financialConditionsPage .fc688-nav{position:static;overflow-x:auto}
+}
+@media(max-width:600px){
+  #financialConditionsPage .fc688-head{padding:12px 14px}
+  #financialConditionsPage .fc688-head-actions{margin-inline-start:0}
+  #financialConditionsPage .fc688-panel-head .fc688-search{flex-basis:100%}
+  #financialConditionsPage .fc688-reader{padding-inline:10px}
+}
 </style>
 <script id="modal-backdrop-no-dismiss">(function(){
 'use strict';
@@ -31795,7 +32053,7 @@ window.setInterval(refresh,1000);
 @media(max-width:600px){#homePage .home-weekly-day{grid-template-columns:minmax(0,1fr);gap:6px;}}
 </style><script id="home-weekly-updates-script">(function(){
 'use strict';
-var updates=[{date:'2026-11-26',version:window.ClaimAgentReleaseVersion,items:['ใช้เมนู Dropdown พื้นขาวและไฮไลต์ฟ้าอ่อนแบบเดียวกับช่องสาขา','ใช้ลูกศร Chevron แบบเดียวกันกับ Dropdown ทั่วระบบ','จัดแนวช่องและไอคอนปฏิทินในหน้าโอนเพิ่ม คืนเงิน และอนุมัติคืนเงิน','ใช้สไตล์เดียวกันในช่องกรอก Dropdown และปฏิทินทั่วระบบ','ใช้กรอบและป้ายลอย Dropdown รูปแบบเดียวกันในฟอร์มทั่วระบบ','เพิ่ม Dropdown สาขาแบบพิมพ์ค้นหาและป้ายลอยค้นหาจาก','เพิ่มป้ายลอย ปุ่มล้างสาขา และการตรวจคำค้นตามประเภท','จัดตัวกรองโอนเพิ่มและคืนเงินใหม่ และนำตัวกรองผลิตภัณฑ์ออก','ยกเลิกข้อจำกัด 7 วันสำหรับโอนเพิ่มและคืนเงิน']},{date:'2026-11-24',version:'v839',items:[
+var updates=[{date:'2026-12-03',version:window.ClaimAgentReleaseVersion,items:['อัปเดตเงื่อนไขการทำงาน เงื่อนไขสถานะ Specifications Flow และ Handoff ให้ตรงกับต้นแบบ','จัดปุ่มดูรายละเอียดก่อนปุ่ม QR ในหน้า Monitor คืนเงิน','แสดง QR บนฟอร์มหลังยืนยันและกลับ Monitor เมื่อปิด','ล้างการเลือกเคลมก่อนเริ่มโอนเพิ่มหรือคืนเงินใหม่']},{date:'2026-11-26',version:'v866',items:['ใช้เมนู Dropdown พื้นขาวและไฮไลต์ฟ้าอ่อนแบบเดียวกับช่องสาขา','ใช้ลูกศร Chevron แบบเดียวกันกับ Dropdown ทั่วระบบ','จัดแนวช่องและไอคอนปฏิทินในหน้าโอนเพิ่ม คืนเงิน และอนุมัติคืนเงิน','ใช้สไตล์เดียวกันในช่องกรอก Dropdown และปฏิทินทั่วระบบ','ใช้กรอบและป้ายลอย Dropdown รูปแบบเดียวกันในฟอร์มทั่วระบบ','เพิ่ม Dropdown สาขาแบบพิมพ์ค้นหาและป้ายลอยค้นหาจาก','เพิ่มป้ายลอย ปุ่มล้างสาขา และการตรวจคำค้นตามประเภท','จัดตัวกรองโอนเพิ่มและคืนเงินใหม่ และนำตัวกรองผลิตภัณฑ์ออก','ยกเลิกข้อจำกัด 7 วันสำหรับโอนเพิ่มและคืนเงิน']},{date:'2026-11-24',version:'v839',items:[
  'ย้ายปุ่มหลักโอนเพิ่มและโอนคืนไว้เหนือการ์ดค้นหาด้านขวา',
  'เพิ่มค้นหาตามฟิลด์และปุ่มกรองสถานะทั้งหมดในหน้าโอนเพิ่มและคืนเงิน',
  'เพิ่มสถานะกำลังสร้าง QR ใหม่และป้องกันการกดซ้ำ',
@@ -31807,7 +32065,7 @@ var updates=[{date:'2026-11-26',version:window.ClaimAgentReleaseVersion,items:['
  'เพิ่มตัวกรองวันที่สร้างรายการ ผลิตภัณฑ์ และคำค้นในหน้าโอนเพิ่มและคืนเงิน',
  'ปรับข้อความหมดอายุใต้ไอคอน QR ให้อ่านชัดโดยคงความกว้างคอลัมน์',
  'ปุ่ม Mock ในหน้าค้นหาใช้เส้นทางค้นด้วย CC และแสดงตารางเลือกเฉพาะการค้นด้วย CL',
- 'ผลค้นหาโอนเพิ่มและคืนเงินใช้สีหลักของระบบ ค้นด้วย CC เข้าแบบฟอร์มได้เลย ค้นด้วย CL เลือกหรือยกเลิก CC ได้ก่อนกดปุ่มดำเนินการ และแก้ยอดเงินทับวันที่',
+ 'ผลค้นหาโอนเพิ่มและคืนเงินใช้สีหลักของระบบ ค้นด้วย CC เข้าแบบฟอร์มได้เลย ค้นด้วย CL เลือกหรือยกเลิก CC ได้ก่อนกดปุ่มดำเนินการ และแก้จำนวนเงินทับวันที่',
  'ตรวจสิทธิ์เคลมและบันทึกสำเร็จก่อนแสดง QR คืนเงิน',
  'เปิดหน้าอนุมัติคืนเงินเฉพาะคำขอโรงพยาบาล',
  'แสดงเหตุผลข้างปุ่ม Generate QR Code เมื่อข้อมูลคืนเงินไม่ครบหรือยอดไม่ถูกต้อง',
@@ -31824,7 +32082,7 @@ var updates=[{date:'2026-11-26',version:window.ClaimAgentReleaseVersion,items:['
  'อัปเดต Mock คืนเงิน PH และ PA ให้เปิด QR และทดสอบสร้างรหัสใหม่ได้',
  'Monitor แสดงรอดำเนินการเมื่อ QR หมดอายุ และเปิดสร้างรหัสใหม่ได้จากรายการเดิม',
  'ปรับหน้าต่าง QR และปุ่มทดสอบให้กะทัดรัดขึ้น'
-]},{"date": "2026-11-20", "version": "v792", "items": ["ปรับ Popup ยืนยันให้เน้นรายการและยอดคืนเงิน", "แก้ Popup ยืนยันสร้าง QR แสดงหน้าว่าง", "ใช้รูปแบบยืนยันโอนเพิ่มกับ Popup ยืนยัน QR", "ปรับ Layout Popup ยืนยัน QR ตามมาตรฐานระบบ", "เพิ่มการยืนยันก่อนสร้าง QR และข้อมูลคืนเงินในประวัติ", "เพิ่มปุ่มทดสอบผลชำระในหน้าคืนเงิน", "ปรับปุ่มปิด QR และสถานะรอดำเนินการ", "เพิ่มเวลานับถอยหลังใน Popup QR คืนเงิน", "ลดระยะระหว่างไอคอนในตารางคืนเงินเหลือ 4px", "แยกไอคอนดู QR และดูรายละเอียดคืนเงิน", "แก้ปุ่มปิดและปรับปุ่มใน Popup QR คืนเงิน", "จัด Popup QR คืนเงินให้อยู่กึ่งกลางหน้าจอ", "ปรับการตรวจฟอร์มและ Popup QR คืนเงิน", "คืนเงินผ่าน QR Code และติดตามผลชำระใน Monitor"]}, {"date": "2026-11-17", "version": "v792", "items": ["แสดงประวัติสร้างรายการเคลมและสร้างรายการเคสแยกครบ พร้อมวันเวลาและผู้ทำรายการ", "ปรับประวัติให้อิงหน้าจอระบบจริง: รายละเอียดสั้น ป้ายสถานะ และวันเวลาครบวินาที", "เพิ่มรายละเอียดประวัติ: สถานะในแต่ละขั้น สาเหตุ หมายเหตุ และเลขอ้างอิงตามรายการจริง"]}, {"date": "2026-11-14", "version": "v792", "items": ["จัดแถววันเวลาและผู้ทำรายการให้อยู่กึ่งกลางแนวตั้งทุกการ์ดประวัติ", "ใช้รูปแบบประวัติเดียวกันทุกเหตุการณ์ เอาปุ่มดูรายละเอียดออกและจัดแนววันเวลาให้ตรงกัน", "ปรับระยะ Timeline และซ่อนปุ่มรายละเอียดในรายการสร้างเคลม", "แก้ประวัติการทำรายการถูกบีบ ให้การ์ดและไอคอนแสดงเต็มพื้นที่", "ปรับประวัติการทำรายการเป็น Timeline พร้อมไอคอน สถานะ และรายละเอียดที่อ่านง่าย", "ปรับประวัติรายการให้แยกตามเลขอ้างอิง เก็บขั้นตอนอนุมัติ/รอตรวจสอบ และรีเฟรชตามเคลมที่เปิด", "Handoff เพิ่มแนวทางนำไปพัฒนาด้วย React ครบ 7 เมนู พร้อม component, state, API และเกณฑ์ตรวจรับ"]}, {"date": "2026-11-11", "version": "v768", "items": ["ปรับช่องหมายเหตุรอตรวจสอบให้สูงเท่าช่องวงเงินที่ขอเพิ่ม", "ขยายวงเงินจัดข้อมูลแถวแรก Case/CL และแถวถัดไปชื่อผู้เอาประกัน/ผลิตภัณฑ์", "เปลี่ยนชื่อฟิลด์เป็น “เลขที่ CL” และ “เลขที่ Case”", "ปรับหัวการ์ดข้อมูลเคลม บันทึกโอนเพิ่ม และคืนเงินเป็นสีน้ำเงิน ตัวอักษรและไอคอนสีขาว"]}, {"date": "2026-11-10", "version": "v762", "items": ["จัดลำดับเมนูเอกสารสำหรับพัฒนาใหม่: เงื่อนไขการทำงาน, เงื่อนไขสถานะ, Specifications, Flow, Handof", "หน้า Flow เปิดแผนผังใน FigJam ได้ครบทั้ง 7 เมนูจัดการเงินเคลม"]}, {"date": "2026-11-09", "version": "v754", "items": ["ปรับ Handoff ให้เน้นเงื่อนไขและการทำงานจริง ตัดรายละเอียดข้อมูลทดสอบออก", "เลือก Mock ผ่านปุ่มไอคอน รายการลอยเหนือหน้าต่าง ไม่ถูกตัดใน Modal", "แก้ยอดในตารางค้นหาโอนเพิ่มและคืนเงินให้แสดงยอดสุทธิล่าสุด", "อนุมัติคืนเงินแสดงรายการ สาเหตุ และหมายเหตุผู้แจ้ง ก่อนกล่องยอดเงิน", "เพิ่มชื่อผู้เอาประกันในผลค้นหา และเปลี่ยนปุ่มเป็น “ค้นหา”", "หน้าแรกสรุปอัปเดตย้อนหลัง 7 วัน"]}, {"date": "2026-11-07", "version": "v738", "items": ["หน้าเงื่อนไขอ่านต่อเนื่อง ไม่ต้องเปิด–ปิดหัวข้อ", "คลิกพื้นที่ว่างนอก Modal/Popup แล้วไม่ปิดหน้าต่าง"]}, {"date": "2026-11-06", "version": "v736", "items": ["ปรับหน้าเงื่อนไขให้อ่านง่าย พร้อมจำนวนหัวข้อในแต่ละหมวด"]}, {"date": "2026-11-05", "version": "v734", "items": ["คืนเงินแยกยอดตามความคุ้มครอง รองรับเคลมทั่วไปและ DeathClaim", "ปรับข้อความแจ้งเตือนและป้องกันแถวตารางยืดเมื่อ Validate", "Handoff แยกดาวน์โหลดตามหน้า และอัปเดตเงื่อนไขการทำงาน"]}, {"date": "2026-11-04", "version": "v709", "items": ["ปรับมาตรฐาน Popup โอนเพิ่มและคืนเงิน พร้อมการ์ดไฟล์แนบ", "เพิ่ม Specification จัดการเงินเคลม แยกหัวข้อพร้อมลิงก์อ้างอิง"]}];
+]},{"date": "2026-11-20", "version": "v792", "items": ["ปรับ Popup ยืนยันให้เน้นรายการและยอดคืนเงิน", "แก้ Popup ยืนยันสร้าง QR แสดงหน้าว่าง", "ใช้รูปแบบยืนยันโอนเพิ่มกับ Popup ยืนยัน QR", "ปรับ Layout Popup ยืนยัน QR ตามมาตรฐานระบบ", "เพิ่มการยืนยันก่อนสร้าง QR และข้อมูลคืนเงินในประวัติ", "เพิ่มปุ่มทดสอบผลชำระในหน้าคืนเงิน", "ปรับปุ่มปิด QR และสถานะรอดำเนินการ", "เพิ่มเวลานับถอยหลังใน Popup QR คืนเงิน", "ลดระยะระหว่างไอคอนในตารางคืนเงินเหลือ 4px", "แยกไอคอนดู QR และดูรายละเอียดคืนเงิน", "แก้ปุ่มปิดและปรับปุ่มใน Popup QR คืนเงิน", "จัด Popup QR คืนเงินให้อยู่กึ่งกลางหน้าจอ", "ปรับการตรวจฟอร์มและ Popup QR คืนเงิน", "คืนเงินผ่าน QR Code และติดตามผลชำระใน Monitor"]}, {"date": "2026-11-17", "version": "v792", "items": ["แสดงประวัติสร้างรายการเคลมและสร้างรายการเคสแยกครบ พร้อมวันเวลาและผู้ทำรายการ", "ปรับประวัติให้อิงหน้าจอระบบจริง: รายละเอียดสั้น ป้ายสถานะ และวันเวลาครบวินาที", "เพิ่มรายละเอียดประวัติ: สถานะในแต่ละขั้น สาเหตุ หมายเหตุ และเลขอ้างอิงตามรายการจริง"]}, {"date": "2026-11-14", "version": "v792", "items": ["จัดแถววันเวลาและผู้ทำรายการให้อยู่กึ่งกลางแนวตั้งทุกการ์ดประวัติ", "ใช้รูปแบบประวัติเดียวกันทุกเหตุการณ์ เอาปุ่มดูรายละเอียดออกและจัดแนววันเวลาให้ตรงกัน", "ปรับระยะ Timeline และซ่อนปุ่มรายละเอียดในรายการสร้างเคลม", "แก้ประวัติการทำรายการถูกบีบ ให้การ์ดและไอคอนแสดงเต็มพื้นที่", "ปรับประวัติการทำรายการเป็น Timeline พร้อมไอคอน สถานะ และรายละเอียดที่อ่านง่าย", "ปรับประวัติรายการให้แยกตามเลขอ้างอิง เก็บขั้นตอนอนุมัติ/รอตรวจสอบ และรีเฟรชตามเคลมที่เปิด", "Handoff เพิ่มแนวทางนำไปพัฒนาด้วย React ครบ 7 เมนู พร้อม component, state, API และเกณฑ์ตรวจรับ"]}, {"date": "2026-11-11", "version": "v768", "items": ["ปรับช่องหมายเหตุรอตรวจสอบให้สูงเท่าช่องวงเงินที่ขอเพิ่ม", "ขยายวงเงินจัดข้อมูลแถวแรก Case/CL และแถวถัดไปชื่อผู้เอาประกัน/ผลิตภัณฑ์", "เปลี่ยนชื่อฟิลด์เป็น “เลขที่ CL” และ “เลขที่ Case”", "ปรับหัวการ์ดข้อมูลเคลม บันทึกโอนเพิ่ม และคืนเงินเป็นสีน้ำเงิน ตัวอักษรและไอคอนสีขาว"]}, {"date": "2026-11-10", "version": "v762", "items": ["จัดลำดับเมนูเอกสารสำหรับพัฒนาใหม่: เงื่อนไขการทำงาน, เงื่อนไขสถานะ, Specifications, Flow, Handof", "หน้า Flow เปิดแผนผังใน FigJam ได้ครบทั้ง 7 เมนูจัดการเงินเคลม"]}, {"date": "2026-11-09", "version": "v754", "items": ["ปรับ Handoff ให้เน้นเงื่อนไขและการทำงานจริง ตัดรายละเอียดข้อมูลทดสอบออก", "เลือก Mock ผ่านปุ่มไอคอน รายการลอยเหนือหน้าต่าง ไม่ถูกตัดใน Modal", "แก้ยอดในตารางค้นหาโอนเพิ่มและคืนเงินให้แสดงยอดสุทธิล่าสุด", "อนุมัติคืนเงินแสดงรายการ สาเหตุ และหมายเหตุผู้แจ้ง ก่อนกล่องจำนวนเงิน", "เพิ่มชื่อผู้เอาประกันในผลค้นหา และเปลี่ยนปุ่มเป็น “ค้นหา”", "หน้าแรกสรุปอัปเดตย้อนหลัง 7 วัน"]}, {"date": "2026-11-07", "version": "v738", "items": ["หน้าเงื่อนไขอ่านต่อเนื่อง ไม่ต้องเปิด–ปิดหัวข้อ", "คลิกพื้นที่ว่างนอก Modal/Popup แล้วไม่ปิดหน้าต่าง"]}, {"date": "2026-11-06", "version": "v736", "items": ["ปรับหน้าเงื่อนไขให้อ่านง่าย พร้อมจำนวนหัวข้อในแต่ละหมวด"]}, {"date": "2026-11-05", "version": "v734", "items": ["คืนเงินแยกยอดตามความคุ้มครอง รองรับเคลมทั่วไปและ DeathClaim", "ปรับข้อความแจ้งเตือนและป้องกันแถวตารางยืดเมื่อ Validate", "Handoff แยกดาวน์โหลดตามหน้า และอัปเดตเงื่อนไขการทำงาน"]}, {"date": "2026-11-04", "version": "v709", "items": ["ปรับมาตรฐาน Popup โอนเพิ่มและคืนเงิน พร้อมการ์ดไฟล์แนบ", "เพิ่ม Specification จัดการเงินเคลม แยกหัวข้อพร้อมลิงก์อ้างอิง"]}];
 function dayKey(date){var p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date).forEach(function(x){p[x.type]=x.value;});return p.year+'-'+p.month+'-'+p.day;}
 function dayNumber(key){return Date.parse(key+'T00:00:00Z')/86400000;}
 function recent(now){var today=dayNumber(dayKey(now||new Date()));return updates.filter(function(item){var delta=today-dayNumber(item.date);return delta>=0&&delta<7;}).sort(function(a,b){return b.date.localeCompare(a.date);});}
@@ -32067,13 +32325,13 @@ html body #refundQrConfirm[open]{position:fixed;inset:0;margin:auto;padding:0;wi
 </dialog>
 <dialog id="refundQrDialog" aria-labelledby="refundQrTitle">
 <header class="qr-heading"><button type="button" id="refundQrClose" class="modal-close-btn" aria-label="ปิด" title="ปิด"><span class="material-icons" aria-hidden="true">close</span></button><span class="material-icons" aria-hidden="true">qr_code_2</span><h2 id="refundQrTitle">QR Code คืนเงิน</h2></header>
-<dl id="refundQrDetails" hidden></dl><p id="refundQrCase"></p>
+<p id="refundQrCase"></p>
 <p id="refundQrState" role="status"></p><canvas id="refundQrCanvas" aria-label="QR Code คืนเงินตัวอย่าง"></canvas>
 <p id="refundQrMeta"></p><div id="refundQrCountdown" hidden><span id="refundQrRemaining"></span><progress id="refundQrProgress" max="86400" aria-label="เวลาที่ QR ยังใช้งานได้"></progress></div>
 <div class="qr-amount"><span>ยอดที่ต้องโอนคืน</span><strong id="refundQrAmount"></strong></div>
-<button type="button" class="btn btn-primary" id="refundQrDownload">ดาวน์โหลด QR Code</button>
-<button type="button" class="btn btn-primary" id="refundQrRenew" hidden>สร้าง QR Code ใหม่</button>
+<p id="refundQrExpiredHelp" hidden>QR นี้หมดอายุแล้ว กรุณาตรวจสอบยอดและบันทึกรายการคืนเงินใหม่เพื่อรับ QR ใหม่</p>
 <p id="refundQrDialogError" role="alert" class="qr-demo-label"></p>
+<button type="button" class="btn btn-primary" id="refundQrDownload">ดาวน์โหลด QR Code</button>
 
 
 </dialog><script>(function(){const modules={},cache={};
@@ -33361,6 +33619,7 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
   });
   const originalLoad=window.applyRefundDetailData;
   window.applyRefundDetailData=function(){
+    refreshRefundQrStatuses();
     const result=originalLoad.apply(this,arguments);
     validationFields.forEach(({mark})=>mark(false));
     get('refundQrError').textContent='';
@@ -33368,29 +33627,38 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
   };
   const day = 86400000;
   const records = () => claimSearchData;
+  function isExpiredQr(op,now=Date.now()){
+    return op.source==='refund-qr'&&(op.status==='qr_expired'||(op.status==='pending'&&now>=Date.parse(op.qrExpiresAt)));
+  }
+  // Mock finalization window for this local prototype. Production must use the provider's final result.
+  const mockQrReconciliationMs=60000;
+  function expireQr(record,op,now=Date.now()){
+    if(op.status!=='pending'||!isExpiredQr(op,now))return true;
+    if(now<Date.parse(op.qrExpiresAt)+mockQrReconciliationMs)return false;
+    const previous={refundPendingTotal:record.refundPendingTotal,refundPending:record.refundPending};
+    op.status='qr_expired';
+    record.refundPendingTotal=Math.max(0,Math.round(Number(previous.refundPendingTotal||0)*100)-Math.round(Number(op.amount)*100))/100;
+    record.refundPending=record.refundPendingTotal>0;
+    if(!core.persist()){
+      op.status='pending';
+      Object.assign(record,previous);
+      return false;
+    }
+    window.ClaimAgentIntegrationV252.renderRefund(record,op);
+    return true;
+  }
   function refreshRefundQrStatuses(){
-    const rows=document.querySelectorAll('#refundTableBody tr[data-qr-expired][data-status="pending"]');
-    if(!rows.length)return;
-    const operations=new Map();
+    const now=Date.now();
     for(const record of records()){
       for(const op of record.transactionOperations||[]){
-        if(op.source==='refund-qr'&&op.status==='pending')operations.set(op.operationId,op);
+        if(op.status==='pending'&&isExpiredQr(op,now)){
+          if(!expireQr(record,op,now)){
+            const row=document.querySelector('#refundTableBody tr[data-operation-id="'+CSS.escape(op.operationId)+'"]');
+            if(row&&row.dataset.qrExpired!=='true')window.ClaimAgentIntegrationV252.renderRefund(record,op);
+          }
+        }
       }
     }
-    const now=Date.now();
-    let changed=false;
-    for(const row of rows){
-      const op=operations.get(row.dataset.operationId);
-      const expired=!!op&&now>=Date.parse(op.qrExpiresAt);
-      if(row.dataset.qrExpired===String(expired))continue;
-      const badge=row.querySelector('.refund-status-cell .badge-status');
-      if(!badge)continue;
-      row.dataset.qrExpired=String(expired);
-      badge.classList.toggle('refund-qr-expired-status',expired);
-      badge.lastChild.textContent=expired?' QR หมดอายุ':' รอดำเนินการ';
-      changed=true;
-    }
-    if(changed)window.filterRefundTable();
   }
   setInterval(refreshRefundQrStatuses,1000);
   const money = n => Number(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -33415,64 +33683,36 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
     Object.assign(record,previous);
     return null;
   }
-  const details=get('refundQrDetails');
-  function detailMode(enabled){
-    details.hidden=!enabled;
-    dialog.classList.toggle('is-detail',enabled);
-    get('refundQrTitle').textContent=enabled?'รายละเอียดการคืนเงิน':'QR Code คืนเงิน';
-  }
-  window.openRefundQrDetails=function(record,op){
-    clearInterval(qrTimer);
-    resetQrRenewal();
-    detailMode(true);
-    details.replaceChildren();
-    for(const [label,value] of [
-      ['เลขที่ CL',record.cl],['เลขที่ Case',record.cc],
-      ['ยอดคืนเงิน',money(op.amount)+' บาท'],
-      ['สถานะ',op.status==='success'?'โอนสำเร็จ':'รอดำเนินการ'],['เลขอ้างอิง QR',op.qrReference]
-    ]){
-      const key=document.createElement('dt'),description=document.createElement('dd');
-      key.textContent=label;description.textContent=value||'-';details.append(key,description);
-    }
-    if(!dialog.open)dialog.showModal();
-  };
-  let qrTimer,renewTimer;
-  function resetQrRenewal(){
-    clearTimeout(renewTimer);
-    const button=get('refundQrRenew');
-    button.disabled=false;
-    button.removeAttribute('aria-busy');
-    button.textContent='สร้าง QR Code ใหม่';
-  }
+  let qrTimer;
+  let showMonitorOnQrClose=false;
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
     clearInterval(qrTimer);
-    resetQrRenewal();
+    if(showMonitorOnQrClose){
+      showMonitorOnQrClose=false;
+      switchPage('refundListPage');
+    }
   });
   function show(op, record){
-    resetQrRenewal();
     refreshRefundQrStatuses();
     clearInterval(qrTimer);
-    detailMode(false);
     get('refundQrDialogError').textContent='';
-    const expired = Date.now() >= Date.parse(op.qrExpiresAt);
+    const expired = isExpiredQr(op);
     const pending = op.status === 'pending';
-    get('refundQrCase').textContent='เลขที่ CL '+record.cl+' · เลขที่ CC '+record.cc;
-    get('refundQrAmount').textContent = money(op.amount)+' บาท';
-    get('refundQrMeta').textContent = (pending?'หมดอายุ '+new Date(op.qrExpiresAt).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'ชำระเมื่อ '+new Date(op.paytransferPaidAt).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}))+'\nเลขอ้างอิง '+op.qrReference;
-    get('refundQrState').dataset.tone=pending?(expired?'expired':'pending'):'success';
-    get('refundQrState').hidden=pending;
-    get('refundQrState').textContent = pending ? 'QR Code หมดอายุ' : 'โอนสำเร็จ';
+    get('refundQrCase').textContent='เลขที่ CL '+(record.cl||'–')+' · เลขที่ CC '+(record.cc||'–');
+    const qrDate=new Date((pending||expired)?op.qrExpiresAt:op.paytransferPaidAt);
+    const timestamp=Number.isFinite(qrDate.getTime())?qrDate.toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'–';
+    get('refundQrMeta').textContent=((pending||expired)?'หมดอายุ ':'ชำระเมื่อ ')+timestamp+'\nเลขอ้างอิง '+(op.qrReference||'–');
+    get('refundQrAmount').textContent=money(op.amount)+' บาท';
+    get('refundQrState').dataset.tone=expired?'expired':pending?'pending':'success';
+    get('refundQrState').hidden=pending&&!expired;
+    get('refundQrState').textContent = expired ? 'QR Code หมดอายุ' : 'โอนสำเร็จ';
     const canvas = get('refundQrCanvas');
-    const renewButton=get('refundQrRenew');
     const downloadButton=get('refundQrDownload');
-    const canRenew=pending && expired;
-    const moveFocus=canRenew && downloadButton===document.activeElement;
-    canvas.hidden = !pending;
-    canvas.classList.toggle('is-expired', canRenew);
-    renewButton.hidden = !canRenew;
+    canvas.hidden = !pending||expired;
+    get('refundQrExpiredHelp').hidden=!expired;
+    get('refundQrExpiredHelp').textContent=op.status==='qr_expired'?'กรุณาทำรายการใหม่ผ่านเมนูคืนเงิน':'รอตรวจสอบผลชำระ กรุณารอก่อนทำรายการคืนเงินใหม่';
     downloadButton.hidden = !pending || expired;
-    if(moveFocus)renewButton.focus();
     if(!canvas.hidden){
       const qr = new window.RefundQREncoder(-1,1);
       qr.addData('CLAIMAGENT-DEMO:'+op.qrReference+':'+Math.round(op.amount*100));
@@ -33487,26 +33727,6 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
     downloadButton.onclick=()=>{
       if(op.status!=='pending'||Date.now()>=Date.parse(op.qrExpiresAt))return show(op,record);
       const link=document.createElement('a');link.href=canvas.toDataURL('image/png');link.download=op.qrReference+'.png';link.click();
-    };
-    renewButton.onclick=()=>{
-      if(renewButton.disabled||op.status!=='pending'||Date.now()<Date.parse(op.qrExpiresAt))return;
-      const restoreFocus=document.activeElement===renewButton;
-      get('refundQrDialogError').textContent='';
-      renewButton.disabled=true;
-      renewButton.setAttribute('aria-busy','true');
-      renewButton.textContent='กำลังสร้าง QR Code…';
-      renewTimer=setTimeout(()=>{
-        if(!dialog.open){resetQrRenewal();return;}
-        if(op.status!=='pending'||Date.now()<Date.parse(op.qrExpiresAt)){show(op,record);return;}
-        if(!issue(op)){
-          resetQrRenewal();
-          get('refundQrDialogError').textContent='บันทึก QR Code ใหม่ไม่สำเร็จ กรุณาลองอีกครั้ง';
-          if(restoreFocus)renewButton.focus();
-          return;
-        }
-        show(op,record);
-        if(restoreFocus)downloadButton.focus();
-      },450);
     };
     const countdown=get('refundQrCountdown');
     countdown.hidden=!pending||expired;
@@ -33547,6 +33767,34 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
     if(!document.getElementById('refundTableBody').querySelector('tr[data-operation-id="'+id+'"]'))
       window.ClaimAgentIntegrationV252.renderRefund(record,op);
   };
+  let completedRefundMockInitialized=false;
+  window.seedCompletedRefundMonitorMock=(sample,claimDate)=>{
+    const cc='CC6909285993';
+    const operationId='MOCK-QR-PAID-'+cc;
+    let record=records().find(item=>item.cc===cc);
+    let op=record?.transactionOperations?.find(item=>item.operationId===operationId);
+    const paidAt=new Date(Date.now()-3*day).toISOString();
+    if(!record){
+      const amount=250, gross=2500;
+      op={operationId,kind:'refund',source:'refund-qr',ownerType:'branch',status:'success',
+        amount,moneyMoved:true,reasonText:'จ่ายเงินเกินสิทธิ',qrReference:'CA-MOCK-REFUND-5993',
+        createdAt:paidAt,completedAt:paidAt,paytransferPaidAt:paidAt,queueState:'success'};
+      record={cl:'CL6909285993',cc,product:'PH',name:'สมชาย ตัวอย่าง',branch:sample.branch,
+        createdAt:claimDate,isMockExample:true,createdByUserId:'MOCK',claimStatus:'normal',
+        firstTransferSuccess:true,amount:gross,transferred:gross-amount,totalTransferredGross:gross,
+        refundCompletedTotal:amount,refundPendingTotal:0,refundPending:false,transactionOperations:[op]};
+      records().push(record);
+    }
+    if(!record.isMockExample||!op)return;
+    const row=document.getElementById('refundTableBody').querySelector('tr[data-operation-id="'+operationId+'"]');
+    if(!completedRefundMockInitialized){
+      Object.assign(op,{createdAt:paidAt,completedAt:paidAt,paytransferPaidAt:paidAt});
+      completedRefundMockInitialized=true;
+      window.ClaimAgentIntegrationV252.renderRefund(record,op);
+    }else if(!row){
+      window.ClaimAgentIntegrationV252.renderRefund(record,op);
+    }
+  };
   window.openRefundQrByOperation = function(id){
     for(const record of records()){
       const op=(record.transactionOperations||[]).find(o=>o.operationId===id&&o.source==='refund-qr');
@@ -33574,10 +33822,14 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
       error.textContent='กรุณากลับไปเลือกรายการเคลมก่อนสร้าง QR Code';
       return;
     }
+    refreshRefundQrStatuses();
     const latest=core.getRecord(record.cc);
     const eligibility=getClaimFunctionEligibility(latest);
     if(!eligibility.ok){error.textContent=eligibility.message;return;}
     if(latest!==record){error.textContent='ข้อมูลเคลมมีการเปลี่ยนแปลง กรุณาเลือกเคลมอีกครั้ง';return;}
+    if((record.transactionOperations||[]).some(op=>op.status==='pending'&&isExpiredQr(op))){
+      error.textContent='รอตรวจสอบผลชำระของ QR เดิม กรุณาลองอีกครั้งภายหลัง';return;
+    }
     if(!coverage.validate()){
       const invalid=document.querySelector('#refundCoverageEditor input[aria-invalid="true"]');
       const message=invalid&&get(invalid.getAttribute('aria-describedby'));
@@ -33621,7 +33873,7 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
       transferType:fields[0].value,reasonText:fields[1].value,noteText:fields[2].value.trim(),refundBenefitBreakdown:data.items,refundBenefitBreakdownVersion:1});
     if(!op){error.textContent='บันทึกรายการคืนเงินไม่สำเร็จ กรุณาลองอีกครั้ง';return;}
     window.ClaimAgentIntegrationV252.renderRefund(record,op);
-    switchPage('refundListPage');
+    showMonitorOnQrClose=true;
     show(op,record);
   };
   // Prototype adapter. In production this check and settlement belong to the authenticated server webhook.
@@ -33658,11 +33910,12 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
 </script><style>
 #refundAddPage .refund-add-two-column{gap:14px 16px;align-items:start}
 #refundQrError{color:var(--ca-danger,#ad3030);font-size:13px;grid-column:1 / -1}
+#refundQrExpiredHelp{padding:9px 10px;margin:8px 0;background:#fff6e7;color:#754810;border-radius:8px;font-size:13px}
 #refundQrError:empty,#refundQrDialogError:empty,#monitorApprovePage .refund-owner-type-bar[hidden]{display:none!important}
 #refundAddPage .qr-invalid{border-color:var(--ca-danger,#c54141)!important;box-shadow:0 0 0 2px #c541411a}
 #refundAddPage .qr-feedback{display:block!important;color:var(--ca-danger,#c54141);font-size:12px;margin-top:4px}
-#refundQrDialog{width:min(420px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 36px);padding:24px;border-radius:18px;box-shadow:0 24px 72px #10273b38;background:#fff}
-#refundQrDialog .qr-heading{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+#refundQrDialog{width:min(420px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 36px);padding:16px 18px 18px;border-radius:20px;box-shadow:0 24px 72px #10273b38;background:#fff}
+#refundQrDialog .qr-heading{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-bottom:12px}
 #refundQrDialog .qr-heading > .material-icons{background:#eaf4fc;color:#00569d;border-radius:12px;padding:9px}
 #refundQrDialog h2{margin:0;font-size:19px}
 #refundQrDialog .qr-amount{
@@ -33678,42 +33931,36 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
 #refundQrState{display:inline-block;background:#eaf4fc;border-radius:999px;padding:4px 12px;font-size:12px;margin:12px auto 4px}
 #refundQrState[data-tone=success]{background:#e1f3e8;color:#177548}
 #refundQrState[data-tone=expired]{background:#fff0da;color:#8a5400}
-#refundQrCanvas.is-expired{opacity:.38}
 #refundQrCanvas{display:block;width:min(200px,100%);border:1px solid #e3edf5;border-radius:12px}
 #refundQrMeta{white-space:pre-line;overflow-wrap:anywhere;font-size:12px;line-height:1.6;margin:8px 0;color:#48667f}
-#refundQrDialog .qr-demo-label{font-size:12px;color:#687988;margin:10px 0}
-#refundQrDialog .btn{min-height:36px;font-size:12px}
-#refundQrDownload,#refundQrRenew{width:100%;margin-bottom:8px}
+#refundQrDialog .qr-demo-label{font-size:12px;color:#b42318;background:#fff1f0;border-radius:8px;padding:8px 10px;margin:8px 0 0;text-align:start}
+#refundQrDialog .btn{min-height:44px;font-size:13px;border-radius:10px}
+#refundQrDownload{width:100%;margin-top:8px;margin-bottom:0}
 @media(max-width:600px){#refundAddPage .refund-add-two-column{grid-template-columns:1fr}}
 </style><style id="refund-qr-center">
 html body #refundQrDialog[open]{position:fixed;inset:0;margin:auto;box-sizing:border-box;height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
 html body #refundQrDownload{background:#00569d;color:white;border-color:#00569d}
 html body #refundQrDownload:hover{background:#064b83}
-html body #refundQrRenew{background:#00569d;color:white;border-color:#00569d}
-html body #refundQrRenew:hover{background:#064b83;border-color:#064b83}
-html body #refundQrRenew[aria-busy="true"]{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:wait;opacity:1}
-#refundQrRenew[aria-busy="true"]::before{content:"";width:15px;height:15px;border:2px solid #aeb8c4;border-top-color:#fff;border-radius:50%;animation:refund-qr-spin .7s linear infinite}
-@keyframes refund-qr-spin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#refundQrRenew[aria-busy="true"]::before{animation:none}}
 
 </style><style>
 #refundQrDialog #refundQrClose{position:absolute;right:16px;top:16px;margin:0!important}
 #refundQrDialog #refundQrClose:hover{background:#feeceb!important;color:#b42318!important;border-color:#ffc5c1!important}
 #refundQrDialog #refundQrClose:hover .material-icons{color:inherit!important}
-#refundQrDialog .qr-heading{padding:0 28px}
-#refundQrDialog.is-detail > :not(.qr-heading):not(#refundQrDetails){display:none!important}
-#refundQrDetails{display:grid;grid-template-columns:max-content minmax(0,1fr);text-align:left;gap:10px 14px;font-size:13px}
-#refundQrDetails dd{margin:0;overflow-wrap:anywhere}
+#refundQrDialog .qr-heading{padding:0 28px;justify-content:center}
+#refundQrDialog #refundQrCase{margin:0 0 12px;font-size:13px;color:#526579;overflow-wrap:anywhere}
 #refundTableBody .badge-status.refund-qr-expired-status{background:#feeceb!important;color:#b42318!important;border-color:#ffc5c1!important}
 #refundTableBody .refund-qr-expired-status .badge-dot{background:#b42318!important}
 
-.refund-qr-actions{display:flex;justify-content:center;align-items:center;gap:4px}.refund-qr-actions .icon-action-btn{margin:0}
+.refund-qr-actions{display:grid;grid-template-columns:repeat(2,40px);justify-content:center;place-items:center;gap:4px}
+.refund-qr-actions .icon-action-btn{margin:0}
 </style><style>
-#refundQrCountdown{display:grid;gap:5px;margin:10px 0 14px;color:#48667f;font-size:12px;font-variant-numeric:tabular-nums}
-#refundQrProgress{width:100%;height:5px;accent-color:#00569d}
+#refundQrCountdown{display:grid;gap:4px;margin:8px 0 4px;color:#48667f;font-size:12px;font-variant-numeric:tabular-nums}
+#refundQrProgress{width:100%;height:4px;accent-color:#00569d}
+@media(max-height:650px){
+  #refundQrCanvas{width:min(176px,100%)}
+}
 @media(prefers-reduced-motion:no-preference){#refundQrDialog[open]{animation:qr-enter 160ms ease-out}@keyframes qr-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style><style>
-#refundQrCase{margin:0 0 12px;font-size:13px;color:var(--ca-text-secondary);overflow-wrap:anywhere}
 </style>
 <style>
 .dev-release-note{margin:0 0 16px;padding:14px 16px;background:var(--ca-surface);border:1px solid var(--ca-border);border-radius:var(--ca-radius-card,10px);color:var(--ca-text)}
@@ -33983,21 +34230,24 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
   };
   const refund=[
     'ป๊อปอัปยืนยันสร้าง QR ใช้รูปแบบมาตรฐานของหน้าคืนเงิน แสดงจำนวนรายการ รายละเอียดความคุ้มครอง และยอดคืนเงินรวม',
-    'QR คืนเงินในต้นแบบมีอายุ 24 ชั่วโมง เมื่อหมดอายุจะแสดงภาพ QR เดิมแบบจาง ซ่อนปุ่มดาวน์โหลด และให้ผู้ใช้สร้างรหัสใหม่จากรายการเดิม',
-    'รายการคืนเงินแสดง QR หมดอายุ ในคอลัมน์สถานะและกรองได้ ผู้ใช้เปิด QR ของรายการเดิมเพื่อสร้างใหม่ได้ ส่วนสถานะธุรกรรมยังรอชำระ',
-    'QR หมดอายุอัตโนมัติเมื่อถึงเวลาที่ระบุ การสร้าง QR ใหม่จะเริ่มอายุ 24 ชั่วโมงในรายการเดิม',
-    'ตัวรับผลชำระจำลองปฏิเสธ QR ที่หมดอายุและเลขอ้างอิงเดิมหลังออก QR ใหม่',
-    'Mock ในรายการคืนเงิน: CC6909285901 เปิด QR ได้ และ CC6909285902 เริ่มจาก QR หมดอายุเพื่อทดสอบสร้างใหม่'
+    'QR คืนเงินในต้นแบบมีอายุ 24 ชั่วโมง เมื่อหมดอายุ ระบบซ่อนปุ่ม QR และเก็บประวัติ ปลดเงินที่กันไว้เมื่อยืนยันว่าไม่มีการชำระ (ต้นแบบจำลองการตรวจผล 60 วินาที)',
+    'รายการคืนเงินแสดง QR หมดอายุ ในคอลัมน์สถานะและกรองได้ รายการหมดอายุเปิดดูรายละเอียดได้และคงอยู่ในประวัติของเคลม',
+    'QR หมดอายุอัตโนมัติเมื่อถึงเวลาที่ระบุ เมื่อบันทึกรายการใหม่สำเร็จ ระบบออกเลขอ้างอิงใหม่และเริ่มอายุ 24 ชั่วโมง',
+    'ตัวรับผลชำระจำลองรับรายการที่ชำระก่อน QR หมดอายุในช่วงรอตรวจผล ตรวจเลขอ้างอิง ยอด และเลขธุรกรรมซ้ำ',
+    'Mock ในรายการคืนเงิน: CC6909285901 เปิด QR ได้ และ CC6909285902 เริ่มจาก QR หมดอายุเพื่อทดสอบดูรายละเอียดและเริ่มรายการคืนเงินใหม่'
   ];
   refund.push('ระบบตรวจสิทธิ์เคลมซ้ำตอนยืนยันและแสดง QR เมื่อบันทึกสำเร็จ');
   refund.push('อนุมัติคืนเงินเฉพาะคำขอโรงพยาบาล โดยใช้สิทธิ์กองทุนหรือผู้พัฒนาในต้นแบบ');
+  const transferDate='รายการโอนเพิ่มแสดงและกรองวันที่สร้างรายการโอนเพิ่ม ส่วนรายการคืนเงินใช้วันที่บันทึกคืนเงินภายใต้หัวข้อวันที่โอนคืน';
+  const searchReset='เริ่มโอนเพิ่มหรือคืนเงินใหม่ต้องค้นหาและเลือกเคลมใหม่ ระบบล้างการเลือกจากรอบก่อน';
+  const ipd='IPD นับครบ 24 ชั่วโมงเป็น 1 วัน เศษครบ 6 ชั่วโมงนับเพิ่ม 1 วัน จำนวนคืนใช้ผลต่างวันที่เข้าและออก';
   const notes={
-    financialConditionsPage:[refund[0],refund[1],refund[3],refund[5]],
+    financialConditionsPage:[ipd,transferDate,searchReset,refund[0],refund[1],refund[3],refund[5]],
     statusConditionPage:[refund[2],refund[4],refund[7]],
-    financialSpecificationPage:[refund[0],refund[1],refund[2],refund[4],refund[6],refund[7]],
+    financialSpecificationPage:[transferDate,searchReset,ipd,refund[0],refund[1],refund[2],refund[4],refund[6],refund[7]],
     financialFlowPage:[
-      'คืนเงิน → กรอกข้อมูล → ตรวจยอดในป๊อปอัป → ยืนยันสร้าง QR → Monitor แสดงรอดำเนินการ',
-      'QR หมดเวลา → เปิดไอคอน QR ที่แถวรอดำเนินการ → สร้าง QR ใหม่ในรายการเดิม',
+      'คืนเงิน → กรอกข้อมูล → ตรวจยอดในป๊อปอัป → ยืนยัน → แสดง QR บนฟอร์มคืนเงิน → ปิด QR → Monitor แสดงรอดำเนินการ',
+      'QR หมดอายุ → ตรวจผลชำระ → ทำรายการคืนเงินผ่านขั้นตอนปัจจุบัน → ได้รายการและ QR ใหม่',
       refund[3]
     ],
     financialHandoffPage:[refund[2],refund[3],'ดาวน์โหลด Handoff ฉบับรวมหรือแยกเมนูได้ โดยชื่อไฟล์ใช้เวอร์ชันเดียวกับต้นแบบ']
@@ -34008,7 +34258,8 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
       const metadata='เวอร์ชัน Prototype: '+version+'\n\n';
       const body=content.replace(/^เวอร์ชัน Prototype:[^\r\n]*\r?\n(?:\r?\n)?/m,'');
       const current=includeRefund?'## พฤติกรรมคืนเงินผ่าน QR ในรุ่นปัจจุบัน\n\n'+refund.map(line=>'- '+line).join('\n')+'\n\n':'';
-      return metadata+current+body;
+      const common='## ข้อมูลตรงกับต้นแบบรุ่นปัจจุบัน\n\n'+[transferDate,searchReset,ipd].map(line=>'- '+line).join('\n')+'\n\n';
+      return metadata+common+current+body;
     }
   };
   function render(){
@@ -34027,7 +34278,14 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
         list.appendChild(item);
       }
       section.append(heading,list);
-      parent.prepend(section);
+      if(id==='financialConditionsPage'){
+        const summary=document.createElement('summary');
+        summary.textContent='สรุปการเปลี่ยนแปลงใน '+version;
+        const disclosure=document.createElement('details');
+        disclosure.className='fc688-release-summary';
+        disclosure.append(summary,list);
+        parent.querySelector('.fc688-head').after(disclosure);
+      }else parent.prepend(section);
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});
