@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v905</title>
+<title>ClaimAgent v907</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -30560,25 +30560,26 @@ layout();
 'use strict';
 var cases=[
  {key:'illness-opd',label:'เจ็บป่วย · ค่ารักษา · OPD',coverage:'เจ็บป่วย/ค่ารักษา/OPD'},
- {key:'illness-ipd',label:'เจ็บป่วย · ค่ารักษา · IPD',coverage:'เจ็บป่วย/ค่ารักษา/IPD'},
+ {key:'illness-ipd',label:'เจ็บป่วย | ค่ารักษา | IPD · ไม่ติดขยายวงเงิน',coverage:'เจ็บป่วย/ค่ารักษา/IPD'},
  {key:'illness-daycase',label:'เจ็บป่วย · ค่ารักษา · Day Case Surgery',coverage:'เจ็บป่วย/ค่ารักษา/Day Case Surgery'},
  {key:'illness-compensation',label:'เจ็บป่วย · ค่าชดเชย (ใหญ่) · IPD',coverage:'เจ็บป่วย/ค่าชดเชย(ใหญ่)/IPD'},
  {key:'accident-opd',label:'อุบัติเหตุ · ค่ารักษา · OPD',coverage:'อุบัติเหตุ/ค่ารักษา/OPD'},
  {key:'accident-ipd',label:'อุบัติเหตุ · ค่ารักษา · IPD',coverage:'อุบัติเหตุ/ค่ารักษา/IPD'},
- {key:'accident-compensation',label:'อุบัติเหตุ · ค่าชดเชย (ใหญ่) · IPD',coverage:'อุบัติเหตุ/ค่าชดเชย(ใหญ่)/IPD'}
+ {key:'accident-compensation',label:'อุบัติเหตุ · ค่าชดเชย (ใหญ่) · IPD',coverage:'อุบัติเหตุ/ค่าชดเชย(ใหญ่)/IPD'},
+ {key:'illness-ipd-limit',label:'เจ็บป่วย | ค่ารักษา | IPD · ติดขยายวงเงิน',coverage:'เจ็บป่วย/ค่ารักษา/IPD',dailyUsed:30000}
 ];
 function build(index){
  var def=cases[index];if(!def)throw new Error('Unknown coverage fixture');
  var api=window.ClaimAgentOrdinaryBenefits,r=api.demoRecord(),suffix=String(711+index).padStart(4,'0');
  r.cc='CC691100'+suffix;r.cl='CL691100'+suffix;r.cpg='CPG691100'+suffix;
- r.coverage=def.coverage;r.mockCoverageKey=def.key;r.mockFixtureVersion=1;r.name=['นายกิตติพงศ์ วัฒนกุล', 'นางสาวณัฐธิดา ศรีวัฒน์', 'นายธนกร พิพัฒน์ชัย', 'นางพิมพ์ชนก รัตนกุล', 'นายศุภชัย อินทรรักษ์', 'นางสาวชลธิชา ธนากร', 'นายภาคิน สุวรรณภักดี'][index];r.firstClaimAccount.accountName=r.name;
+ r.coverage=def.coverage;r.mockCoverageKey=def.key;r.mockFixtureVersion=1;r.name=['นายกิตติพงศ์ วัฒนกุล', 'นางสาวณัฐธิดา ศรีวัฒน์', 'นายธนกร พิพัฒน์ชัย', 'นางพิมพ์ชนก รัตนกุล', 'นายศุภชัย อินทรรักษ์', 'นางสาวชลธิชา ธนากร', 'นายภาคิน สุวรรณภักดี','นางสาวณิชา ตัวอย่าง'][index];r.firstClaimAccount.accountName=r.name;
  var parts=def.coverage.split('/');r.claimSnapshot={selections:{incidentCause:parts[0],coverageType:parts[1],coverageSubType:parts[2]}};
  var rules=api.getCoverageRules(r);
  r.additionalTransferBenefits=rules.map(function(b,i){return Object.assign({},b,{paidAmount:i===0?100:0});});
  r.coverageLimit=rules.reduce(function(sum,b){return sum+b.limitAmount;},0);
  r.benefitClaimDays={room:3,icu:3,doctor:3};r.admitDate='2026-11-01';r.dischargeDate='2026-11-04';
  r.admitDateTime=r.admitDate+'T13:00:00';r.dischargeDateTime=r.dischargeDate+'T11:00:00';
- r.initialTransfer=100;r.transferred=100;r.totalTransferredGross=100;r.dailyUsed=100;r.amount='100.00';r.plan='662';
+ r.initialTransfer=100;r.transferred=100;r.totalTransferredGross=100;r.dailyUsed=def.dailyUsed??100;r.amount='100.00';r.plan='662';
  var now=new Date(),stamp=now.toISOString(),date=now.toLocaleDateString('th-TH');
  r.createdAt=date;r.firstTransferSuccessAt=stamp;
  r.transactionOperations=[{operationId:'MOCK-COVERAGE-FIRST-'+def.key,kind:'first_transfer',status:'success',moneyMoved:true,amount:100,createdAt:stamp,completedAt:stamp,accountSnapshot:Object.assign({},r.firstClaimAccount)}];
@@ -30589,15 +30590,20 @@ function build(index){
 function persist(){if(window.ClaimTransactionCore&&window.ClaimTransactionCore.persist)window.ClaimTransactionCore.persist();if(typeof renderMockData==='function')renderMockData();}
 function ensure(index){var template=build(index),r=claimSearchData.find(function(row){return row.cc===template.cc;});if(r){if(r.isMockExample!==true||r.mockCoverageKey!==template.mockCoverageKey)throw new Error('เลขเคสตัวอย่างซ้ำกับข้อมูลเดิม กรุณาตรวจสอบ');return r;}claimSearchData.push(template);return template;}
 function open(index){try{var r=ensure(index);persist();window.applyTransferDetailData(r.cc,r);window.switchPage('transferAddPage');}catch(e){if(typeof showToast==='function')showToast(e.message,'error');}}
-function addAll(){try{cases.forEach(function(def,i){ensure(i);});persist();if(typeof showToast==='function')showToast('เพิ่ม Mock ความคุ้มครองครบ 7 กรณีแล้ว','success');}catch(e){persist();if(typeof showToast==='function')showToast(e.message,'error');}}
+function addAll(){try{cases.forEach(function(def,i){ensure(i);});persist();if(typeof showToast==='function')showToast('เพิ่ม Mock ความคุ้มครองครบ 8 กรณีแล้ว','success');}catch(e){persist();if(typeof showToast==='function')showToast(e.message,'error');}}
 function node(tag,cls,text){var e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e;}
 function boot(){
  var host=document.querySelector('#mockDataPage .container');if(!host||document.getElementById('allCoverageMockPanel'))return;
  var panel=node('section','card all-coverage-mocks');panel.id='allCoverageMockPanel';
- var head=node('div','card-header');head.appendChild(node('strong','','Mock โอนเพิ่ม Claim ทั่วไป · ครบ 7 กรณี'));
- var all=node('button','btn btn-primary-blue','เพิ่ม Mock ทั้ง 7 กรณี');all.type='button';all.addEventListener('click',addAll);head.appendChild(all);panel.appendChild(head);
+ var head=node('div','card-header');head.appendChild(node('strong','','Mock โอนเพิ่ม Claim ทั่วไป · ครบ 8 กรณี'));
+ var all=node('button','btn btn-primary-blue','เพิ่ม Mock ทั้ง 8 กรณี');all.type='button';all.addEventListener('click',addAll);head.appendChild(all);panel.appendChild(head);
  var body=node('div','card-body');body.appendChild(node('p','coverage-mock-note','แต่ละกรณีโอนครั้งแรกแล้ว 100 บาทในความคุ้มครองแรก สามารถทดสอบโอนเพิ่มเฉพาะรายการที่ต้องการได้'));
- var list=node('div','coverage-mock-grid');cases.forEach(function(def,i){var card=node('article','coverage-mock-item');card.appendChild(node('strong','',def.label));var sample=build(i);card.appendChild(node('small','',sample.cc+' · '+sample.additionalTransferBenefits.length+' ความคุ้มครอง'));var button=node('button','btn btn-default','เปิดทดสอบโอนเพิ่ม');button.type='button';button.addEventListener('click',function(){open(i);});card.appendChild(button);list.appendChild(card);});body.appendChild(list);panel.appendChild(body);host.insertBefore(panel,host.firstChild);
+ var list=node('div','coverage-mock-grid');cases.forEach(function(def,i){var card=node('article','coverage-mock-item');card.appendChild(node('strong','',def.label));var sample=build(i);card.appendChild(node('small','',sample.cc+' · '+sample.additionalTransferBenefits.length+' ความคุ้มครอง'));
+  if(def.key==='illness-ipd'||def.key==='illness-ipd-limit'){
+   var fmt=n=>n.toLocaleString('th-TH',{minimumFractionDigits:2});
+   card.appendChild(node('small','','ค่าเริ่มต้น: ใช้วันนี้ '+fmt(sample.dailyUsed)+' บาท · เหลือ '+fmt(sample.CreditLimit-sample.dailyUsed)+' บาท'));
+   card.appendChild(node('small','','ทดสอบกรอกค่ารักษาพยาบาล 100.00 บาท'));
+  }var button=node('button','btn btn-default','เปิดทดสอบโอนเพิ่ม');button.type='button';button.addEventListener('click',function(){open(i);});card.appendChild(button);list.appendChild(card);});body.appendChild(list);panel.appendChild(body);host.insertBefore(panel,host.firstChild);
 }
 window.ClaimAgentCoverageMocks={cases:cases,build:build,addAll:addAll,open:open};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
@@ -30796,7 +30802,7 @@ function fixtures(){
  existing.forEach(function(r){used.add(r.cc);used.add(r.cl);});
  var serial=1;
  ['PH','PA'].forEach(function(product){
-  var samples=window.ClaimAgentCoverageMocks.cases.map(function(c,i){return randomize(window.ClaimAgentCoverageMocks.build(i),i);});
+  var samples=window.ClaimAgentCoverageMocks.cases.map(function(c,i){return i;}).filter(function(i){return window.ClaimAgentCoverageMocks.cases[i].key!=='illness-ipd-limit';}).map(function(i){return randomize(window.ClaimAgentCoverageMocks.build(i),i);});
   window.ClaimAgentDeathCoverage.definitions.filter(function(d){return d.product===product;}).forEach(function(def){
    function sample(extras){var r=death();r.product=product;if(product==='PA')r.plan='ชดเชย';r.coverage=def.coverage;r.claimSnapshot={selections:{incidentCause:def.coverage.split('/')[0],coverageType:'เสียชีวิต',coverageSubType:def.coverage.split('/').slice(2).join('/')}};r.publicDisaster=extras;r.schoolLiability=extras;window.ClaimAgentDeathCoverage.apply(r);return randomize(r,7);}
    samples.push(sample(false));if(product==='PA'&&def.key!=='pa-illness')samples.push(sample(true));
@@ -32126,7 +32132,7 @@ function populate(kind){
  var close=modal.querySelector('.modal-close-btn');if(!close)return;
  var select=document.getElementById(kind+'MockPicker');if(!select){select=document.createElement('select');select.id=kind+'MockPicker';select.className='search-mock-picker';select.setAttribute('aria-label','เลือก Mock ตามประเภทความคุ้มครอง');select.addEventListener('change',function(){choose(kind,this.value);});close.parentNode.insertBefore(select,close);}
  select.replaceChildren();var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='เลือก Mock ตามความคุ้มครอง';select.appendChild(placeholder);
- ['PH','PA'].forEach(function(product){var list=rows().filter(function(r){return r.product===product;});if(!list.length)return;var group=document.createElement('optgroup');group.label=product;list.forEach(function(r){var option=document.createElement('option');option.value=r.cc;option.textContent=(r.coverage||'ไม่ระบุความคุ้มครอง').split('/').map(function(part){return part.trim();}).join(' | ')+(r.publicDisaster&&r.schoolLiability?' | ภัยสาธารณะ + ความรับผิดสถานศึกษา':'');group.appendChild(option);});select.appendChild(group);});
+ ['PH','PA'].forEach(function(product){var list=rows().filter(function(r){return r.product===product;});if(!list.length)return;var group=document.createElement('optgroup');group.label=product;list.forEach(function(r){var option=document.createElement('option');option.value=r.cc;option.textContent=(r.coverage||'ไม่ระบุความคุ้มครอง').split('/').map(function(part){return part.trim();}).join(' | ')+(r.publicDisaster&&r.schoolLiability?' | ภัยสาธารณะ + ความรับผิดสถานศึกษา':'');if(transfer&&r.cc==='CC6911000712')option.textContent+=' · ไม่ติดขยายวงเงิน (ยอดทดสอบ 100 บาท)';if(transfer&&r.cc==='CC6911000718')option.textContent+=' · ติดขยายวงเงิน';group.appendChild(option);});select.appendChild(group);});
  select.disabled=!rows().length;
 }
 ['openSearchTransferModal','openSearchRefundModal'].forEach(function(name){var original=window[name];window[name]=function(){var result=original.apply(this,arguments);populate(name==='openSearchTransferModal'?'transfer':'refund');return result;};});
@@ -33852,16 +33858,21 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
     }
     const data=coverage.getData();
     const inputs=document.querySelectorAll('#refundCoverageEditor input');
+    if(!(data.total>0)){
+      if(inputs.length){
+        get('failTransferModalTitle').textContent='ไม่สามารถทำรายการได้!';
+        get('failTransferModalSubtitle').textContent=inputs.length===1?'โปรดระบุยอดโอนคืน':'โปรดระบุยอดโอนคืน อย่างน้อย 1 รายการ';
+        get('failTransferModal').classList.add('active');
+      }else{
+        error.textContent='เคลมนี้ไม่มีข้อมูลความคุ้มครองสำหรับคืนเงิน กรุณาเลือกเคลมอีกครั้ง';
+      }
+      return;
+    }
     const missing=validationFields.filter(({field,mark})=>{
       const invalid=!field.value.trim();
       mark(invalid);
       return invalid;
     });
-    if(!(data.total>0)){
-      error.textContent=inputs.length?'กรุณาระบุยอดโอนคืนอย่างน้อย 1 รายการ':'เคลมนี้ไม่มีข้อมูลความคุ้มครองสำหรับคืนเงิน กรุณาเลือกเคลมอีกครั้ง';
-      inputs[0]?.focus();
-      return;
-    }
     if(missing.length){
       error.textContent=missing.map(({message})=>message).join(' · ');
       missing[0].field.focus();
