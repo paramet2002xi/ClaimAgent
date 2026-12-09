@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v907</title>
+<title>ClaimAgent v914</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -32345,10 +32345,16 @@ html body #refundQrConfirm[open]{position:fixed;inset:0;margin:auto;padding:0;wi
 </dialog>
 <dialog id="refundQrDialog" aria-labelledby="refundQrTitle">
 <header class="qr-heading"><button type="button" id="refundQrClose" class="modal-close-btn" aria-label="ปิด" title="ปิด"><span class="material-icons" aria-hidden="true">close</span></button><span class="material-icons" aria-hidden="true">qr_code_2</span><h2 id="refundQrTitle">QR Code คืนเงิน</h2></header>
-<p id="refundQrCase"></p>
-<p id="refundQrState" role="status"></p><canvas id="refundQrCanvas" aria-label="QR Code คืนเงินตัวอย่าง"></canvas>
-<p id="refundQrMeta"></p><div id="refundQrCountdown" hidden><span id="refundQrRemaining"></span><progress id="refundQrProgress" max="86400" aria-label="เวลาที่ QR ยังใช้งานได้"></progress></div>
-<div class="qr-amount"><span>ยอดที่ต้องโอนคืน</span><strong id="refundQrAmount"></strong></div>
+<p id="refundQrState" role="status"></p>
+<canvas id="refundQrCanvas" aria-label="QR Code คืนเงินตัวอย่าง"></canvas>
+<dl class="qr-payment-summary">
+<dt>เลขที่บิล</dt><dd id="refundQrBill"></dd>
+<dt>เลขที่ CL</dt><dd id="refundQrCl"></dd>
+<dt>เลขที่ Case</dt><dd id="refundQrCc"></dd>
+<dt>ชื่อผู้เอาประกัน</dt><dd id="refundQrInsured"></dd>
+<dt id="refundQrDateLabel">QR Code หมดอายุใน</dt><dd id="refundQrRemaining"></dd>
+</dl>
+<div class="qr-refund-total"><span>ยอดที่ต้องโอนคืน</span><strong id="refundQrAmount"></strong></div>
 <p id="refundQrExpiredHelp" hidden>QR นี้หมดอายุแล้ว กรุณาตรวจสอบยอดและบันทึกรายการคืนเงินใหม่เพื่อรับ QR ใหม่</p>
 <p id="refundQrDialogError" role="alert" class="qr-demo-label"></p>
 <button type="button" class="btn btn-primary" id="refundQrDownload">ดาวน์โหลด QR Code</button>
@@ -33682,6 +33688,37 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
   }
   setInterval(refreshRefundQrStatuses,1000);
   const money = n => Number(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const refundBillMonth=new Intl.DateTimeFormat('en-GB',{
+    timeZone:'Asia/Bangkok',calendar:'buddhist',numberingSystem:'latn',year:'numeric',month:'2-digit'
+  });
+  function assignRefundBill(op,operations){
+    if(op.billNo||op.billNumber)return true;
+    const savedAt=Date.parse(op.createdAt||op.qrIssuedAt||op.completedAt);
+    if(!Number.isFinite(savedAt))return false;
+    const parts=Object.fromEntries(refundBillMonth.formatToParts(savedAt).map(({type,value})=>[type,value]));
+    const prefix='BLRF'+parts.year.slice(-2)+parts.month;
+    let highest=0;
+    for(const item of operations){
+      const number=String(item.billNo||item.billNumber||'');
+      if(number.startsWith(prefix)&&/^\d{6}$/.test(number.slice(prefix.length)))
+        highest=Math.max(highest,Number(number.slice(prefix.length)));
+    }
+    if(highest>=999999)return false;
+    op.billNo=prefix+String(highest+1).padStart(6,'0');
+    return true;
+  }
+  function refundOperations(){
+    return records().flatMap(record=>record.transactionOperations||[]).filter(op=>op.source==='refund-qr');
+  }
+  function backfillRefundBills(){
+    const operations=refundOperations();
+    const missing=operations.filter(op=>!op.billNo&&!op.billNumber)
+      .sort((a,b)=>Date.parse(a.createdAt||a.qrIssuedAt)-Date.parse(b.createdAt||b.qrIssuedAt));
+    const assigned=missing.filter(op=>assignRefundBill(op,operations));
+    if(!assigned.length||core.persist())return true;
+    for(const op of assigned)delete op.billNo;
+    return false;
+  }
   function issue(op, issuedAt=Date.now()){
     const previous={qrReference:op.qrReference,qrIssuedAt:op.qrIssuedAt,qrExpiresAt:op.qrExpiresAt};
     op.qrReference='CA-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -33692,12 +33729,13 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
     return false;
   }
   function createQr(record,data,issuedAt){
+    if(!backfillRefundBills())return null;
     const previous={refundPendingTotal:record.refundPendingTotal,refundPending:record.refundPending};
     const op=core.addOperation(record,data);
     if(!op)return null;
     record.refundPendingTotal=Number(previous.refundPendingTotal||0)+op.amount;
     record.refundPending=true;
-    if(issue(op,issuedAt))return op;
+    if(assignRefundBill(op,refundOperations())&&issue(op,issuedAt))return op;
     const index=record.transactionOperations.indexOf(op);
     if(index!==-1)record.transactionOperations.splice(index,1);
     Object.assign(record,previous);
@@ -33715,14 +33753,19 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
   });
   function show(op, record){
     refreshRefundQrStatuses();
+    backfillRefundBills();
     clearInterval(qrTimer);
     get('refundQrDialogError').textContent='';
     const expired = isExpiredQr(op);
     const pending = op.status === 'pending';
-    get('refundQrCase').textContent='เลขที่ CL '+(record.cl||'–')+' · เลขที่ CC '+(record.cc||'–');
+    get('refundQrBill').textContent=op.billNo||op.billNumber||'–';
+    get('refundQrCl').textContent=record.cl||'–';
+    get('refundQrCc').textContent=record.cc||'–';
+    get('refundQrInsured').textContent=record.name||'–';
+    const active=pending&&!expired;
     const qrDate=new Date((pending||expired)?op.qrExpiresAt:op.paytransferPaidAt);
-    const timestamp=Number.isFinite(qrDate.getTime())?qrDate.toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'–';
-    get('refundQrMeta').textContent=((pending||expired)?'หมดอายุ ':'ชำระเมื่อ ')+timestamp+'\nเลขอ้างอิง '+(op.qrReference||'–');
+    get('refundQrDateLabel').textContent=active?'QR Code หมดอายุใน':expired?'หมดอายุเมื่อ':'ชำระเมื่อ';
+    get('refundQrRemaining').textContent=!active&&Number.isFinite(qrDate.getTime())?qrDate.toLocaleString('th-TH',{timeZone:'Asia/Bangkok'}):'–';
     get('refundQrAmount').textContent=money(op.amount)+' บาท';
     get('refundQrState').dataset.tone=expired?'expired':pending?'pending':'success';
     get('refundQrState').hidden=pending&&!expired;
@@ -33748,16 +33791,12 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
       if(op.status!=='pending'||Date.now()>=Date.parse(op.qrExpiresAt))return show(op,record);
       const link=document.createElement('a');link.href=canvas.toDataURL('image/png');link.download=op.qrReference+'.png';link.click();
     };
-    const countdown=get('refundQrCountdown');
-    countdown.hidden=!pending||expired;
-    if(!countdown.hidden){
-      get('refundQrProgress').max=day/1000;
+    if(active){
       const tick=()=>{
         const remaining=Math.max(0,Math.ceil((Date.parse(op.qrExpiresAt)-Date.now())/1000));
         if(remaining===0||op.status!=='pending'){show(op,record);return;}
         const pad=n=>String(n).padStart(2,'0');
-        get('refundQrRemaining').textContent='ใช้ได้อีก '+pad(Math.floor(remaining/3600))+':'+pad(Math.floor(remaining/60)%60)+':'+pad(remaining%60);
-        get('refundQrProgress').value=remaining;
+        get('refundQrRemaining').textContent=pad(Math.floor(remaining/3600))+':'+pad(Math.floor(remaining/60)%60)+':'+pad(remaining%60);
       };
       qrTimer=setInterval(tick,1000);
       tick();
@@ -33939,28 +33978,29 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
 #refundQrError:empty,#refundQrDialogError:empty,#monitorApprovePage .refund-owner-type-bar[hidden]{display:none!important}
 #refundAddPage .qr-invalid{border-color:var(--ca-danger,#c54141)!important;box-shadow:0 0 0 2px #c541411a}
 #refundAddPage .qr-feedback{display:block!important;color:var(--ca-danger,#c54141);font-size:12px;margin-top:4px}
-#refundQrDialog{width:min(420px,calc(100vw - 32px));box-sizing:border-box;max-height:calc(100dvh - 36px);padding:16px 18px 18px;border-radius:20px;box-shadow:0 24px 72px #10273b38;background:#fff}
-#refundQrDialog .qr-heading{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-bottom:12px}
+#refundQrDialog{width:min(440px,calc(100vw - 24px));box-sizing:border-box;max-height:calc(100dvh - 24px);padding:16px;border-radius:22px;box-shadow:0 24px 72px #10273b38;background:#fff}
+#refundQrDialog .qr-heading{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 16px}
 #refundQrDialog .qr-heading > .material-icons{background:#eaf4fc;color:#00569d;border-radius:12px;padding:9px}
 #refundQrDialog h2{margin:0;font-size:19px}
-#refundQrDialog .qr-amount{
-  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px;
-  margin:0 0 12px;padding:10px 12px;background:var(--ca-surface-2,#f7fafc);
-  border-radius:8px;color:var(--ca-text-secondary,#48667f);
-  font-size:13px;font-weight:500;text-align:start
+#refundQrDialog .qr-payment-summary{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);
+  align-items:baseline;gap:6px 12px;text-align:start;
+  margin:16px 0 8px;padding:0 12px;
+  color:#526579;font-size:13px
 }
-#refundQrAmount{
-  min-width:0;margin-inline-start:auto;text-align:end;color:#064b83;font-size:20px;font-weight:700;line-height:1.4;
-  font-variant-numeric:tabular-nums;overflow-wrap:anywhere
+#refundQrDialog .qr-payment-summary dd{
+  margin:0;text-align:end;color:#17354d;overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums
 }
+#refundQrDialog .qr-refund-total{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:#eaf4fc;border-radius:8px;text-align:start}
+#refundQrDialog #refundQrAmount{text-align:end;color:#064b83;font-size:21px;font-weight:700}
 #refundQrState{display:inline-block;background:#eaf4fc;border-radius:999px;padding:4px 12px;font-size:12px;margin:12px auto 4px}
 #refundQrState[data-tone=success]{background:#e1f3e8;color:#177548}
 #refundQrState[data-tone=expired]{background:#fff0da;color:#8a5400}
-#refundQrCanvas{display:block;width:min(200px,100%);border:1px solid #e3edf5;border-radius:12px}
-#refundQrMeta{white-space:pre-line;overflow-wrap:anywhere;font-size:12px;line-height:1.6;margin:8px 0;color:#48667f}
+#refundQrCanvas{display:block;margin:0 auto;box-sizing:border-box;width:min(300px,100%);border:1px solid #dce8f4;border-radius:10px;padding:8px;background:#f6f9fc}
 #refundQrDialog .qr-demo-label{font-size:12px;color:#b42318;background:#fff1f0;border-radius:8px;padding:8px 10px;margin:8px 0 0;text-align:start}
 #refundQrDialog .btn{min-height:44px;font-size:13px;border-radius:10px}
-#refundQrDownload{width:100%;margin-top:8px;margin-bottom:0}
+#refundQrDownload{width:100%;margin:16px 0 0}
 @media(max-width:600px){#refundAddPage .refund-add-two-column{grid-template-columns:1fr}}
 </style><style id="refund-qr-center">
 html body #refundQrDialog[open]{position:fixed;inset:0;margin:auto;box-sizing:border-box;height:fit-content;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}
@@ -33972,17 +34012,14 @@ html body #refundQrDownload:hover{background:#064b83}
 #refundQrDialog #refundQrClose:hover{background:#feeceb!important;color:#b42318!important;border-color:#ffc5c1!important}
 #refundQrDialog #refundQrClose:hover .material-icons{color:inherit!important}
 #refundQrDialog .qr-heading{padding:0 28px;justify-content:center}
-#refundQrDialog #refundQrCase{margin:0 0 12px;font-size:13px;color:#526579;overflow-wrap:anywhere}
 #refundTableBody .badge-status.refund-qr-expired-status{background:#feeceb!important;color:#b42318!important;border-color:#ffc5c1!important}
 #refundTableBody .refund-qr-expired-status .badge-dot{background:#b42318!important}
 
 .refund-qr-actions{display:grid;grid-template-columns:repeat(2,40px);justify-content:center;place-items:center;gap:4px}
 .refund-qr-actions .icon-action-btn{margin:0}
 </style><style>
-#refundQrCountdown{display:grid;gap:4px;margin:8px 0 4px;color:#48667f;font-size:12px;font-variant-numeric:tabular-nums}
-#refundQrProgress{width:100%;height:4px;accent-color:#00569d}
 @media(max-height:650px){
-  #refundQrCanvas{width:min(176px,100%)}
+  #refundQrCanvas{width:min(220px,100%)}
 }
 @media(prefers-reduced-motion:no-preference){#refundQrDialog[open]{animation:qr-enter 160ms ease-out}@keyframes qr-enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
 </style><style>
@@ -34261,7 +34298,7 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
     'ตัวรับผลชำระจำลองรับรายการที่ชำระก่อน QR หมดอายุในช่วงรอตรวจผล ตรวจเลขอ้างอิง ยอด และเลขธุรกรรมซ้ำ',
     'Mock ในรายการคืนเงิน: CC6909285901 เปิด QR ได้ และ CC6909285902 เริ่มจาก QR หมดอายุเพื่อทดสอบดูรายละเอียดและเริ่มรายการคืนเงินใหม่'
   ];
-  refund.push('ระบบตรวจสิทธิ์เคลมซ้ำตอนยืนยันและแสดง QR เมื่อบันทึกสำเร็จ');
+  refund.push('ระบบตรวจสิทธิ์เคลมซ้ำตอนยืนยันและแสดง QR เมื่อบันทึกสำเร็จ เลขที่บิลใช้ BLRF ตามด้วยปี พ.ศ. 2 หลัก เดือน 2 หลัก และเลขลำดับรายเดือน 6 หลัก');
   refund.push('อนุมัติคืนเงินเฉพาะคำขอโรงพยาบาล โดยใช้สิทธิ์กองทุนหรือผู้พัฒนาในต้นแบบ');
   const transferDate='รายการโอนเพิ่มแสดงและกรองวันที่สร้างรายการโอนเพิ่ม ส่วนรายการคืนเงินใช้วันที่บันทึกคืนเงินภายใต้หัวข้อวันที่โอนคืน';
   const searchReset='เริ่มโอนเพิ่มหรือคืนเงินใหม่ต้องค้นหาและเลือกเคลมใหม่ ระบบล้างการเลือกจากรอบก่อน';
