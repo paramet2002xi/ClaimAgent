@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v914</title>
+<title>ClaimAgent v915</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -32073,7 +32073,7 @@ window.setInterval(refresh,1000);
 @media(max-width:600px){#homePage .home-weekly-day{grid-template-columns:minmax(0,1fr);gap:6px;}}
 </style><script id="home-weekly-updates-script">(function(){
 'use strict';
-var updates=[{date:'2026-12-03',version:window.ClaimAgentReleaseVersion,items:['อัปเดตเงื่อนไขการทำงาน เงื่อนไขสถานะ Specifications Flow และ Handoff ให้ตรงกับต้นแบบ','จัดปุ่มดูรายละเอียดก่อนปุ่ม QR ในหน้า Monitor คืนเงิน','แสดง QR บนฟอร์มหลังยืนยันและกลับ Monitor เมื่อปิด','ล้างการเลือกเคลมก่อนเริ่มโอนเพิ่มหรือคืนเงินใหม่']},{date:'2026-11-26',version:'v866',items:['ใช้เมนู Dropdown พื้นขาวและไฮไลต์ฟ้าอ่อนแบบเดียวกับช่องสาขา','ใช้ลูกศร Chevron แบบเดียวกันกับ Dropdown ทั่วระบบ','จัดแนวช่องและไอคอนปฏิทินในหน้าโอนเพิ่ม คืนเงิน และอนุมัติคืนเงิน','ใช้สไตล์เดียวกันในช่องกรอก Dropdown และปฏิทินทั่วระบบ','ใช้กรอบและป้ายลอย Dropdown รูปแบบเดียวกันในฟอร์มทั่วระบบ','เพิ่ม Dropdown สาขาแบบพิมพ์ค้นหาและป้ายลอยค้นหาจาก','เพิ่มป้ายลอย ปุ่มล้างสาขา และการตรวจคำค้นตามประเภท','จัดตัวกรองโอนเพิ่มและคืนเงินใหม่ และนำตัวกรองผลิตภัณฑ์ออก','ยกเลิกข้อจำกัด 7 วันสำหรับโอนเพิ่มและคืนเงิน']},{date:'2026-11-24',version:'v839',items:[
+var updates=[{date:'2026-12-09',version:window.ClaimAgentReleaseVersion,items:['ตั้งตัวกรองโอนเพิ่มและคืนเงินเริ่มต้น 7 วันรวมวันนี้','เพิ่ม Mock IPD แบบติดและไม่ติดขยายวงเงิน','แสดงป๊อปอัปเมื่อบันทึกคืนเงินโดยยังไม่กรอกยอด','อัปเดตป๊อปอัป QR คืนเงินและแสดงเลขที่บิล BLRF']},{date:'2026-12-03',version:'v898',items:['อัปเดตเงื่อนไขการทำงาน เงื่อนไขสถานะ Specifications Flow และ Handoff ให้ตรงกับต้นแบบ','จัดปุ่มดูรายละเอียดก่อนปุ่ม QR ในหน้า Monitor คืนเงิน','แสดง QR บนฟอร์มหลังยืนยันและกลับ Monitor เมื่อปิด','ล้างการเลือกเคลมก่อนเริ่มโอนเพิ่มหรือคืนเงินใหม่']},{date:'2026-11-26',version:'v866',items:['ใช้เมนู Dropdown พื้นขาวและไฮไลต์ฟ้าอ่อนแบบเดียวกับช่องสาขา','ใช้ลูกศร Chevron แบบเดียวกันกับ Dropdown ทั่วระบบ','จัดแนวช่องและไอคอนปฏิทินในหน้าโอนเพิ่ม คืนเงิน และอนุมัติคืนเงิน','ใช้สไตล์เดียวกันในช่องกรอก Dropdown และปฏิทินทั่วระบบ','ใช้กรอบและป้ายลอย Dropdown รูปแบบเดียวกันในฟอร์มทั่วระบบ','เพิ่ม Dropdown สาขาแบบพิมพ์ค้นหาและป้ายลอยค้นหาจาก','เพิ่มป้ายลอย ปุ่มล้างสาขา และการตรวจคำค้นตามประเภท','จัดตัวกรองโอนเพิ่มและคืนเงินใหม่ และนำตัวกรองผลิตภัณฑ์ออก','ยกเลิกข้อจำกัด 7 วันสำหรับโอนเพิ่มและคืนเงิน']},{date:'2026-11-24',version:'v839',items:[
  'ย้ายปุ่มหลักโอนเพิ่มและโอนคืนไว้เหนือการ์ดค้นหาด้านขวา',
  'เพิ่มค้นหาตามฟิลด์และปุ่มกรองสถานะทั้งหมดในหน้าโอนเพิ่มและคืนเงิน',
  'เพิ่มสถานะกำลังสร้าง QR ใหม่และป้องกันการกดซ้ำ',
@@ -34303,16 +34303,21 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
   const transferDate='รายการโอนเพิ่มแสดงและกรองวันที่สร้างรายการโอนเพิ่ม ส่วนรายการคืนเงินใช้วันที่บันทึกคืนเงินภายใต้หัวข้อวันที่โอนคืน';
   const searchReset='เริ่มโอนเพิ่มหรือคืนเงินใหม่ต้องค้นหาและเลือกเคลมใหม่ ระบบล้างการเลือกจากรอบก่อน';
   const ipd='IPD นับครบ 24 ชั่วโมงเป็น 1 วัน เศษครบ 6 ชั่วโมงนับเพิ่ม 1 วัน จำนวนคืนใช้ผลต่างวันที่เข้าและออก';
+  refund.push('ถ้ายังไม่กรอกยอดโอนคืนหรือกรอก 0 ทุกช่อง ระบบแสดงป๊อปอัป ไม่สามารถทำรายการได้! หากมีหลายรายการให้กรอกอย่างน้อย 1 รายการ');
+  refund.push('ป๊อปอัป QR แสดงเลขที่บิล เลขที่ CL เลขที่ Case ชื่อผู้เอาประกัน เวลาคงเหลือ และยอดที่ต้องโอนคืน เลข CA ใช้จับคู่ผลชำระภายในต้นแบบ');
+  const defaults='ตัวกรองโอนเพิ่มและคืนเงินใช้ 7 วันรวมวันนี้ตามเวลาไทย';
+  const coverageFormat='ประเภทความคุ้มครองแสดงคั่นด้วย | เช่น เจ็บป่วย | ค่ารักษา | IPD อัตรารายวันหรือรายคืนแสดงโดยไม่ใส่จำนวนวันหรือคืนต่อท้าย';
+  const mocks='Mock เจ็บป่วย | ค่ารักษา | IPD เมื่อทดสอบค่ารักษาพยาบาล 100 บาท CC6911000712 ไม่ติดขยายวงเงิน และ CC6911000718 ติดขยายวงเงิน ตามค่าตั้งต้น';
   const notes={
-    financialConditionsPage:[ipd,transferDate,searchReset,refund[0],refund[1],refund[3],refund[5]],
+    financialConditionsPage:[defaults,ipd,refund[6],refund[8],mocks],
     statusConditionPage:[refund[2],refund[4],refund[7]],
-    financialSpecificationPage:[transferDate,searchReset,ipd,refund[0],refund[1],refund[2],refund[4],refund[6],refund[7]],
+    financialSpecificationPage:[defaults,transferDate,searchReset,coverageFormat,ipd,mocks,refund[0],refund[1],refund[2],refund[4],refund[6],refund[7],refund[8],refund[9]],
     financialFlowPage:[
       'คืนเงิน → กรอกข้อมูล → ตรวจยอดในป๊อปอัป → ยืนยัน → แสดง QR บนฟอร์มคืนเงิน → ปิด QR → Monitor แสดงรอดำเนินการ',
       'QR หมดอายุ → ตรวจผลชำระ → ทำรายการคืนเงินผ่านขั้นตอนปัจจุบัน → ได้รายการและ QR ใหม่',
       refund[3]
     ],
-    financialHandoffPage:[refund[2],refund[3],'ดาวน์โหลด Handoff ฉบับรวมหรือแยกเมนูได้ โดยชื่อไฟล์ใช้เวอร์ชันเดียวกับต้นแบบ']
+    financialHandoffPage:[defaults,refund[6],mocks,'ดาวน์โหลด Handoff ฉบับรวมหรือแยกเมนูได้ โดยชื่อไฟล์ใช้เวอร์ชันเดียวกับต้นแบบ']
   };
   window.ClaimAgentDeveloperDocs={
     filename(key){return 'ClaimAgent'+(version?'_'+version:'')+'_Handoff'+(key?'_'+key:'')+'.md';},
@@ -34320,7 +34325,7 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
       const metadata='เวอร์ชัน Prototype: '+version+'\n\n';
       const body=content.replace(/^เวอร์ชัน Prototype:[^\r\n]*\r?\n(?:\r?\n)?/m,'');
       const current=includeRefund?'## พฤติกรรมคืนเงินผ่าน QR ในรุ่นปัจจุบัน\n\n'+refund.map(line=>'- '+line).join('\n')+'\n\n':'';
-      const common='## ข้อมูลตรงกับต้นแบบรุ่นปัจจุบัน\n\n'+[transferDate,searchReset,ipd].map(line=>'- '+line).join('\n')+'\n\n';
+      const common='## ข้อมูลตรงกับต้นแบบรุ่นปัจจุบัน\n\n'+[defaults,transferDate,searchReset,coverageFormat,ipd,mocks].map(line=>'- '+line).join('\n')+'\n\n';
       return metadata+common+current+body;
     }
   };
