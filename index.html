@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v915</title>
+<title>ClaimAgent v917</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -12542,9 +12542,10 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 </section>
 </aside>
 </div>
+<p id="refundQrError" role="alert"></p>
 <div class="action-footer refund-add-actions">
 <button class="btn btn-default" onclick="switchPage('refundListPage')">กลับ</button>
-<span id="refundQrError" role="alert"></span><button type="button" class="btn btn-success" onclick="handleSubmitRefund()"><span class="material-icons" style="font-size:18px;">qr_code</span> Generate QR Code</button>
+<button type="button" class="btn btn-success" onclick="handleSubmitRefund()"><span class="material-icons" style="font-size:18px;">qr_code</span> Generate QR Code</button>
 </div>
 </div>
 <!-- /แท็บ: ข้อมูลรายละเอียด -->
@@ -32088,7 +32089,7 @@ var updates=[{date:'2026-12-09',version:window.ClaimAgentReleaseVersion,items:['
  'ผลค้นหาโอนเพิ่มและคืนเงินใช้สีหลักของระบบ ค้นด้วย CC เข้าแบบฟอร์มได้เลย ค้นด้วย CL เลือกหรือยกเลิก CC ได้ก่อนกดปุ่มดำเนินการ และแก้จำนวนเงินทับวันที่',
  'ตรวจสิทธิ์เคลมและบันทึกสำเร็จก่อนแสดง QR คืนเงิน',
  'เปิดหน้าอนุมัติคืนเงินเฉพาะคำขอโรงพยาบาล',
- 'แสดงเหตุผลข้างปุ่ม Generate QR Code เมื่อข้อมูลคืนเงินไม่ครบหรือยอดไม่ถูกต้อง',
+ 'แสดงคำเตือนใต้ช่องที่ต้องแก้ และแสดงข้อผิดพลาดของรายการเหนือแถวปุ่ม',
  'ย้ายคอลัมน์เลือกของผลค้นหาคืนเงินไปหน้าสุดและปรับขอบจำนวนเงินเป็นข้างละ 16 px',
  'ปรับระยะขอบคอลัมน์จำนวนเงินในผลค้นหาโอนเพิ่มเป็นข้างละ 16 px',
  'แยกสาเหตุและหมายเหตุเป็นบล็อกรายละเอียดโอนเพิ่มสำหรับ DeathClaim',
@@ -33890,9 +33891,8 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
       error.textContent='รอตรวจสอบผลชำระของ QR เดิม กรุณาลองอีกครั้งภายหลัง';return;
     }
     if(!coverage.validate()){
-      const invalid=document.querySelector('#refundCoverageEditor input[aria-invalid="true"]');
-      const message=invalid&&get(invalid.getAttribute('aria-describedby'));
-      error.textContent=message?.textContent||'กรุณาตรวจสอบยอดโอนคืน';
+      if(!document.querySelector('#refundCoverageEditor input[aria-invalid="true"]'))
+        error.textContent='กรุณาตรวจสอบยอดโอนคืน';
       return;
     }
     const data=coverage.getData();
@@ -33913,7 +33913,6 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
       return invalid;
     });
     if(missing.length){
-      error.textContent=missing.map(({message})=>message).join(' · ');
       missing[0].field.focus();
       return;
     }
@@ -33973,7 +33972,7 @@ function require(name){if(!cache[name]){const module={exports:{}};cache[name]=mo
 })();
 </script><style>
 #refundAddPage .refund-add-two-column{gap:14px 16px;align-items:start}
-#refundQrError{color:var(--ca-danger,#ad3030);font-size:13px;grid-column:1 / -1}
+#refundQrError{color:var(--ca-danger,#ad3030);font-size:13px;grid-column:1 / -1;margin:0 0 8px}
 #refundQrExpiredHelp{padding:9px 10px;margin:8px 0;background:#fff6e7;color:#754810;border-radius:8px;font-size:13px}
 #refundQrError:empty,#refundQrDialogError:empty,#monitorApprovePage .refund-owner-type-bar[hidden]{display:none!important}
 #refundAddPage .qr-invalid{border-color:var(--ca-danger,#c54141)!important;box-shadow:0 0 0 2px #c541411a}
