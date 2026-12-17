@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v917</title>
+<title>ClaimAgent v926</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -11291,7 +11291,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <a class="menu-item sub-item" href="#" id="menuClaimTransferTracking" onclick="selectMenu(this); openClaimFeature('transfer'); return false;">
 <span class="material-icons mi" style="font-size:16px;">account_balance_wallet</span> ติดตามการโอนเงิน
                     </a>
-<a class="menu-item sub-item" href="#" id="menuClaimSearch" onclick="selectMenu(this); openClaimFeature('search'); return false;">
+<a class="menu-item sub-item" href="#" id="menuClaimSearch" onclick="claimJobSearchActive=false; selectMenu(this); openClaimFeature('search'); return false;">
 <span class="material-icons mi" style="font-size:16px;">person_search</span> ค้นหาการแจ้งเคลม
                     </a>
 </div>
@@ -11342,7 +11342,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
                     <span class="material-icons arrow-icon">expand_more</span>
 </a>
 <div class="submenu-container" id="claimJobSubmenu">
-<a class="menu-item sub-item" href="#" onclick="showComingSoon(event)"><span class="material-icons mi" style="font-size:16px;">search</span> ค้นหาเคลม</a>
+<a class="menu-item sub-item" href="#" id="menuClaimJobSearch" onclick="claimJobSearchActive=true; switchPage('claimSearchNativePage'); return false;"><span class="material-icons mi" style="font-size:16px;">search</span> ค้นหาเคลม</a>
 </div>
 </div>
 <!-- พิจารณาเคลม -->
@@ -12116,7 +12116,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="card-body">
 <div class="transfer-add-case-grid">
 <div class="transfer-add-fact"><span class="info-label">เลขที่ CL</span><span class="info-value link-style" id="transferDetailCPG">-</span></div>
-<div class="transfer-add-fact"><span class="info-label">เลขที่ Case</span><span class="info-value" id="selectedClaimCC">CC6904000048</span></div>
+<div class="transfer-add-fact"><span class="info-label">เลขที่ Case</span><a class="info-value case-detail-link" id="selectedClaimCC" target="_blank" rel="noopener">–</a></div>
 <div class="transfer-add-fact" id="selectedClaimRow"><span class="info-label">ชื่อผู้เอาประกัน</span><span class="info-value" id="selectedClaimName">นายกรภัทร วรวงศ์ศุภากร</span></div>
 <div class="transfer-add-fact"><span class="info-label" id="transferDetailPartyLabel">ชื่อสถานศึกษา</span><span class="info-value" id="transferDetailName">โรงเรียนบ้านท่ามะกา</span></div>
 <div class="transfer-add-fact"><span class="info-label">ประเภทความคุ้มครอง</span><span class="info-value" id="selectedClaimCoverage">อุบัติเหตุ | ค่ารักษา | OPD</span></div>
@@ -12422,7 +12422,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 </div>
 <div class="refund-add-fact">
 <span class="info-label">เลขที่ Case</span>
-<span class="info-value" id="selectedRefundClaimCC">CC6904000048</span>
+<a class="info-value case-detail-link" id="selectedRefundClaimCC" target="_blank" rel="noopener">–</a>
 </div>
 <div class="refund-add-fact">
 <span class="info-label">ชื่อผู้เอาประกัน</span>
@@ -14057,16 +14057,18 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <span class="material-icons" style="font-size:16px;">close</span>
 </button>
 </div>
-<div class="old-account-card">
-<div class="old-account-logo" id="oldAccountLogo" style="background-color:#EC068D;">GSB</div>
-<div class="old-account-details">
-<div style="margin-bottom:4px;"><strong>บัญชีรับสินไหมเดิม</strong></div>
-<div><span class="label">ความสัมพันธ์ :</span> <span class="value" id="oldAccountRelation">ผู้ชำระเบี้ย</span></div>
-<div><span class="label">ธนาคาร :</span> <span class="value" id="oldAccountBank">ออมสิน</span></div>
-<div><span class="label">เลขที่บัญชี :</span> <span class="value" id="oldAccountNo">7864380112</span></div>
-<div><span class="label">ชื่อบัญชี :</span> <span class="value" id="oldAccountName">-</span></div>
+<section class="old-account-card" aria-labelledby="oldAccountHeading">
+<div class="old-account-heading">
+<div class="old-account-logo" id="oldAccountLogo" style="background-color:#EC068D;" aria-hidden="true">GSB</div>
+<strong id="oldAccountHeading">บัญชีรับสินไหมเดิม</strong>
 </div>
-</div>
+<dl class="old-account-details">
+<dt class="label">ความสัมพันธ์</dt><dd class="value" id="oldAccountRelation">ผู้ชำระเบี้ย</dd>
+<dt class="label">ธนาคาร</dt><dd class="value" id="oldAccountBank">ออมสิน</dd>
+<dt class="label">เลขที่บัญชี</dt><dd class="value" id="oldAccountNo">7864380112</dd>
+<dt class="label">ชื่อบัญชี</dt><dd class="value" id="oldAccountName">-</dd>
+</dl>
+</section>
 <div class="new-account-section">
 <div class="new-account-label">บัญชีรับสินไหมใหม่ :</div>
 <div class="modal-form-group-v2">
@@ -14090,9 +14092,9 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="field-error-text" id="newAccountBankErrorText">กรุณาเลือกธนาคาร</div>
 <div class="modal-form-group-v2">
 <label>เลขที่บัญชี<span>*</span></label>
-<input class="form-control" id="newAccountNo" maxlength="15" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="เลขที่บัญชี" type="text"/>
+<input class="form-control" id="newAccountNo" inputmode="numeric" pattern="[0-9]{10,15}" aria-describedby="newAccountNoErrorText" placeholder="เลขที่บัญชี" type="text"/>
 </div>
-<div class="field-error-text" id="newAccountNoErrorText">กรุณากรอกเลขที่บัญชี</div>
+<div class="field-error-text" id="newAccountNoErrorText">กรุณากรอกข้อมูลบัญชีรับสินไหมใหม่ให้ครบถ้วน</div>
 <div class="modal-form-group-v2">
 <label>ชื่อบัญชี<span>*</span></label>
 <input class="form-control" id="newAccountName" placeholder="ชื่อบัญชี" type="text"/>
@@ -14174,7 +14176,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <thead>
 <tr>
 <th style="width:100px; text-align:center;">เลือก</th>
-<th>เลขที่ CC</th>
+<th>เลขที่ Case</th>
 <th>ชื่อผู้เอาประกัน</th>
 <th>ประเภทความคุ้มครอง</th>
 <th>วันที่สร้างเคลม</th>
@@ -16190,7 +16192,22 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             if(typeof window.ca523Reset==='function') window.ca523Reset();
         }
 
+        var claimJobSearchActive = false;
+        function updateClaimJobNavigation(title, breadcrumb) {
+            document.getElementById('menuClaimJobSearch').classList.add('active');
+            document.getElementById('claimJobSubmenu').previousElementSibling.classList.add('section-active');
+            var submenu = document.getElementById('claimJobSubmenu');
+            if (!submenu.classList.contains('active') && !document.getElementById('appSidebar').classList.contains('collapsed')) {
+                toggleDropdown(submenu.previousElementSibling, submenu.id);
+            }
+            document.getElementById('pageHeaderTitle').innerText = title;
+            document.getElementById('breadcrumbArea').innerText = breadcrumb;
+        }
         function switchPage(pageId) {
+            if (pageId !== 'claimSearchNativePage' && pageId !== 'claimUnifiedDetailPage') claimJobSearchActive = false;
+            var jobSearchMenu = document.getElementById('menuClaimJobSearch');
+            jobSearchMenu.classList.remove('active');
+            jobSearchMenu.parentElement.previousElementSibling.classList.remove('section-active');
             // ปิด Calendar ทุกครั้งที่เปลี่ยนหน้าโดยยังไม่ได้ยืนยัน
             var activeDatePicker = document.getElementById('dtPickerModal');
             if (activeDatePicker && activeDatePicker.classList.contains('active')) dtClosePicker();
@@ -16261,6 +16278,11 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
                 document.getElementById('menuClaimSearch').classList.add('active');
                 document.getElementById('pageHeaderTitle').innerText = 'ค้นหาการแจ้งเคลม';
                 document.getElementById('breadcrumbArea').innerHTML = 'แจ้งเคลม &gt; ค้นหาการแจ้งเคลม';
+                if (claimJobSearchActive) {
+                    document.getElementById('menuClaimNoticeSection').classList.remove('section-active');
+                    document.getElementById('menuClaimSearch').classList.remove('active');
+                    updateClaimJobNavigation('ค้นหาเคลม', 'งานเคลม > ค้นหาเคลม');
+                }
                 if(typeof window.ca523Render==='function') window.ca523Render();
             } else if (pageId === 'claimAddPage') {
                 document.getElementById('claimAddPage').classList.add('active');
@@ -16281,6 +16303,11 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
                 document.getElementById('menuClaimSearch').classList.add('active');
                 document.getElementById('pageHeaderTitle').innerText = 'รายละเอียดการแจ้งเคลม';
                 document.getElementById('breadcrumbArea').innerHTML = 'แจ้งเคลม &gt; ค้นหาการแจ้งเคลม &gt; รายละเอียดการแจ้งเคลม';
+                if (claimJobSearchActive) {
+                    document.getElementById('menuClaimNoticeSection').classList.remove('section-active');
+                    document.getElementById('menuClaimSearch').classList.remove('active');
+                    updateClaimJobNavigation('รายละเอียดเคลม', 'งานเคลม > ค้นหาเคลม > รายละเอียดเคลม');
+                }
             } else if (pageId === 'mockDataPage') {
                 document.getElementById('mockDataPage').classList.add('active');
                 if (mockMenu) mockMenu.classList.add('section-active');
@@ -16591,6 +16618,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
             var value=(searchValue||'').trim().toUpperCase();
             var displayId=record ? record.cl : value;
             currentTransferRecord = record || null;
+            setClaimDetailLink('selectedClaimCC',record&&record.cc);
             if(record) renderClaimTransactionHistories(record);
             document.getElementById('breadcrumbArea').innerHTML='จัดการเงินเคลม &gt; <a href="#" onclick="switchPage(\'transferListPage\'); return false;">เมนูโอนเพิ่ม</a> &gt; '+displayId;
             document.getElementById('transferDetailCPG').innerText=displayId;
@@ -16612,7 +16640,7 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
                 syncClaimAmount(record);
                 document.getElementById('selectedClaimName').innerText=record.name||'-';
                 document.getElementById('selectedClaimCoverage').innerText=formatClaimCoverage(record.coverage);
-                document.getElementById('selectedClaimCC').innerText=record.cc||'-';
+                
                 document.getElementById('selectedClaimTransferred').innerText=formatMoney(transferred);
                 var amountInput=document.getElementById('amount1');
                 if(amountInput){
@@ -17117,6 +17145,10 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             document.getElementById('editAccountModal').classList.add('active');
         }
 
+        function isValidNewClaimAccountNo(value) {
+            return /^[0-9]{10,15}$/.test(value);
+        }
+
         function triggerReTransfer() {
             var relationEl = document.getElementById('newAccountRelation');
             var bankEl = document.getElementById('newAccountBank');
@@ -17131,10 +17163,10 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             // Validate ทุก Field พร้อมกันทีเดียว แสดงกรอบ/ข้อความแดงใต้ Field เหมือน Validate อื่นๆ ในระบบ
             setFieldError(relationEl, document.getElementById('newAccountRelationErrorText'), !relation);
             setFieldError(bankEl, document.getElementById('newAccountBankErrorText'), !bank);
-            setFieldError(accountNoEl, document.getElementById('newAccountNoErrorText'), !accountNo);
+            setFieldError(accountNoEl, document.getElementById('newAccountNoErrorText'), !isValidNewClaimAccountNo(accountNo));
             setFieldError(accountNameEl, document.getElementById('newAccountNameErrorText'), !accountName);
 
-            if (!relation || !bank || !accountNo || !accountName) {
+            if (!relation || !bank || !isValidNewClaimAccountNo(accountNo) || !accountName) {
                 return;
             }
 
@@ -17340,7 +17372,7 @@ var refundPartyLabel=document.getElementById('refundDetailPartyLabel');
             if(record){
                 document.getElementById('selectedRefundClaimName').innerText=record.name||'-';
                 document.getElementById('selectedRefundClaimCoverage').innerText=formatClaimCoverage(record.coverage);
-                document.getElementById('selectedRefundClaimCC').innerText=record.cc||'-';
+                setClaimDetailLink('selectedRefundClaimCC',record.cc);
                 document.getElementById('selectedRefundClaimTransferred').innerText=formatMoney(transferred);
                 var refundInput=document.getElementById('refundAmount1');
                 if(refundInput){
@@ -19526,13 +19558,10 @@ var refundPartyLabel=document.getElementById('refundDetailPartyLabel');
     var retrySourceRowId=null;
 
     function getMockRetryAccountResult(accountNo){
-        // Mock เลขบัญชีใหม่ (รวม 10 หลัก)
-        // 1821 + ตัวเลข 6 หลัก = บัญชีถูกต้อง / โอนสำเร็จ
-        // 1421 + ตัวเลข 6 หลัก = บัญชีไม่ถูกต้อง / โอนไม่สำเร็จ
         var value=String(accountNo||'').trim();
-        if(/^1821\d{6}$/.test(value)) return 'success';
-        if(/^1421\d{6}$/.test(value)) return 'fail';
-        return 'invalid';
+        if(!isValidNewClaimAccountNo(value)) return 'invalid';
+        // Retain the existing mock bank failure response.
+        return /^1421\d{6}$/.test(value) ? 'fail' : 'success';
     }
 
     function markRetrySuccess(row){
@@ -19599,12 +19628,11 @@ var refundPartyLabel=document.getElementById('refundDetailPartyLabel');
 
             var mockResult=getMockRetryAccountResult(retryAccountSnapshot.accountNo);
 
-            // รูปแบบเลขบัญชีที่ใช้ Mock ต้องเป็น 1821xxxxxx หรือ 1421xxxxxx เท่านั้น
             if(mockResult==='invalid'){
                 closeModal('reTransferConfirmModal');
                 var accountEl=document.getElementById('newAccountNo');
                 var accountErr=document.getElementById('newAccountNoErrorText');
-                if(accountErr) accountErr.textContent='กรุณากรอกเลขบัญชี 10 หลัก โดยขึ้นต้นด้วย 1821 หรือ 1421';
+                if(accountErr) accountErr.textContent='กรุณากรอกข้อมูลบัญชีรับสินไหมใหม่ให้ครบถ้วน';
                 if(typeof setFieldError==='function' && accountEl && accountErr) setFieldError(accountEl,accountErr,true);
                 document.getElementById('editAccountModal').classList.add('active');
                 return;
@@ -19819,7 +19847,7 @@ var refundPartyLabel=document.getElementById('refundDetailPartyLabel');
                 var accountNo=((document.getElementById('newAccountNo')||{}).value||'').trim();
                 var accountName=((document.getElementById('newAccountName')||{}).value||'').trim();
                 var relation=(document.getElementById('newAccountRelation')||{}).value||'';
-                if(record && /^1821\d{6}$/.test(accountNo)){
+                if(record && isValidNewClaimAccountNo(accountNo) && !/^1421\d{6}$/.test(accountNo)){
                     var bankName=typeof getBankFullName==='function'?getBankFullName(bankCode):bankCode;
                     var amount=parseFloat(row.dataset.retryAmount||record.initialTransfer||0)||0;
                     var dt=typeof getThaiTransactionDateTime==='function'?getThaiTransactionDateTime():record.createdAt;
@@ -19951,12 +19979,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             if(typeof setFieldError==='function'){
                 setFieldError(relationEl,document.getElementById('newAccountRelationErrorText'),!relation);
                 setFieldError(bankEl,document.getElementById('newAccountBankErrorText'),!bank);
-                setFieldError(accountNoEl,document.getElementById('newAccountNoErrorText'),!accountNo || !/^1821\d{6}$/.test(accountNo));
+                setFieldError(accountNoEl,document.getElementById('newAccountNoErrorText'),!isValidNewClaimAccountNo(accountNo));
                 setFieldError(accountNameEl,document.getElementById('newAccountNameErrorText'),!accountName);
             }
             var err=document.getElementById('newAccountNoErrorText');
-            if(err && accountNo && !/^1821\d{6}$/.test(accountNo)) err.textContent='กรณีบัญชีถูกปิด ต้องแก้ไขเป็นเลขบัญชี 1821 ตามด้วยตัวเลข 6 หลัก';
-            if(!relation || !bank || !accountName || !/^1821\d{6}$/.test(accountNo)) return;
+            if(err && accountNo && !isValidNewClaimAccountNo(accountNo)) err.textContent='กรุณากรอกข้อมูลบัญชีรับสินไหมใหม่ให้ครบถ้วน';
+            if(!relation || !bank || !accountName || !isValidNewClaimAccountNo(accountNo)) return;
             if(typeof closeModal==='function') closeModal('editAccountModal');
             setClosedCorrectionModalText(true);
             var modal=document.getElementById('reTransferConfirmModal'); if(modal) modal.classList.add('active');
@@ -19971,7 +19999,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
             var bankCode=(document.getElementById('newAccountBank')||{}).value||'';
             var accountNo=((document.getElementById('newAccountNo')||{}).value||'').trim();
             var accountName=((document.getElementById('newAccountName')||{}).value||'').trim();
-            if(!/^1821\d{6}$/.test(accountNo)) return;
+            if(!isValidNewClaimAccountNo(accountNo)) return;
             if(typeof closeModal==='function') closeModal('reTransferConfirmModal');
             var record=(typeof currentTransferRecord!=='undefined')?currentTransferRecord:null;
             var bankName=typeof getBankFullName==='function'?getBankFullName(bankCode):bankCode;
@@ -20229,11 +20257,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const row=rowId?document.getElementById(rowId):null;
       if(row && row.dataset.addTransfer1321Failure==='true'){
         const accountNo=((document.getElementById('newAccountNo')||{}).value||'').trim();
-        if(!is1821(accountNo)){
+        if(!isValidNewClaimAccountNo(accountNo)){
           try{ closeModal('reTransferConfirmModal'); }catch(e){}
           const field=document.getElementById('newAccountNo');
           const err=document.getElementById('newAccountNoErrorText');
-          if(err) err.textContent='กรุณากรอกเลขบัญชี 10 หลัก โดยขึ้นต้นด้วย 1821 และตามด้วยตัวเลข 6 หลัก';
+          if(err) err.textContent='กรุณากรอกข้อมูลบัญชีรับสินไหมใหม่ให้ครบถ้วน';
           if(typeof setFieldError==='function' && field && err) setFieldError(field,err,true);
           const modal=document.getElementById('editAccountModal'); if(modal) modal.classList.add('active');
           return;
@@ -20263,7 +20291,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
           }
         }catch(e){}
         if(!r) r=getAnyClaimRecord();
-        if(r && is1821(accountNo)){
+        if(r && isValidNewClaimAccountNo(accountNo)){
           const bankName=typeof getBankFullName==='function'?getBankFullName(bankCode):bankCode;
           const dt=typeof getThaiTransactionDateTime==='function'?getThaiTransactionDateTime():new Date().toLocaleString('th-TH');
           r.lastAddTransferStatus='success';
@@ -28196,11 +28224,11 @@ html body table :is(th,td).ca-full-claim-date {
  window.confirmReTransfer=function(){
   var row=sample();if(!row)return originalConfirm.apply(this,arguments);
   var account=document.getElementById('newAccountNo'),no=account.value.trim();
-  if(!/^(1821|1421)\d{6}$/.test(no)){
-   closeModal('reTransferConfirmModal');var err=document.getElementById('newAccountNoErrorText');err.textContent='กรุณากรอกเลขบัญชี 10 หลัก โดยขึ้นต้นด้วย 1821 หรือ 1421';setFieldError(account,err,true);document.getElementById('editAccountModal').classList.add('active');return;
+  if(!isValidNewClaimAccountNo(no)){
+   closeModal('reTransferConfirmModal');var err=document.getElementById('newAccountNoErrorText');err.textContent='กรุณากรอกข้อมูลบัญชีรับสินไหมใหม่ให้ครบถ้วน';setFieldError(account,err,true);document.getElementById('editAccountModal').classList.add('active');return;
   }
   closeModal('reTransferConfirmModal');row.dataset.accountEditUsed='true';
-  if(/^1421/.test(no)){
+  if(/^1421\d{6}$/.test(no)){
    row.cells[8].textContent='แก้ไขบัญชีแล้วโอนยังไม่สำเร็จ - กรุณาแจ้ง Incident';var editButton=row.lastElementChild.querySelector('.orange');if(editButton)editButton.remove();row.lastElementChild.insertAdjacentHTML('beforeend','<span class="material-icons" title="กรุณาแจ้ง Incident" style="color:var(--red-text);vertical-align:middle">report_problem</span>');pendingRetryRowId=null;document.getElementById('retryAccountIncidentModal').classList.add('active');return;
   }
   completedRow=row;var bank=document.getElementById('newAccountBank').value;
@@ -30704,8 +30732,9 @@ function mount(force){
  var pageRoot=document.getElementById('refundAddPage'),existingTotal=pageRoot.querySelector('.refund-add-summary'),proof=pageRoot.querySelector('.refund-add-proof-body');if(existingTotal&&proof)proof.appendChild(existingTotal);
  var panel=document.getElementById('refundCoverageEditor');if(panel)panel.remove();record=typeof currentRefundRecord==='undefined'?null:currentRefundRecord;
  var legacy=document.getElementById('selectedRefundClaimRow'),page=document.getElementById('refundAddPage');
- var fields={refundCpgText:record?(record.cl||'-'):'-',selectedRefundClaimCC:record?(record.cc||'-'):'-',selectedRefundClaimName:record?(record.name||'-'):'-',selectedRefundClaimCoverage:record?(record.coverage||'-'):'-',selectedRefundClaimTransferred:record?money(record.transferred||0):'0.00',refundClaimTotalAmountText:record?money(record.transferred||0):'0.00',refundDetailName:record?(window.ClaimAgentSchoolData?window.ClaimAgentSchoolData.resolve(record):(record.school||'-')):'-'};
+ var fields={refundCpgText:record?(record.cl||'-'):'-',selectedRefundClaimName:record?(record.name||'-'):'-',selectedRefundClaimCoverage:record?(record.coverage||'-'):'-',selectedRefundClaimTransferred:record?money(record.transferred||0):'0.00',refundClaimTotalAmountText:record?money(record.transferred||0):'0.00',refundDetailName:record?(window.ClaimAgentSchoolData?window.ClaimAgentSchoolData.resolve(record):(record.school||'-')):'-'};
  Object.keys(fields).forEach(function(id){var n=document.getElementById(id);if(n)n.textContent=fields[id];});
+ setClaimDetailLink('selectedRefundClaimCC',record&&record.cc);
  if(record){var gross=Number(record.totalTransferredGross==null?record.transferred:record.totalTransferredGross)||0,used=Number(record.refundCompletedTotal||0)+Number(record.refundPendingTotal||0),legacyInput=document.getElementById('refundAmount1');legacyInput.dataset.base=String(gross);legacyInput.dataset.maxRefund=String(Math.max(0,gross-used));legacyInput.max=String(Math.max(0,gross-used));}
 
  benefits=record?window.ClaimAgentOrdinaryBenefits.getBenefits(record):[];
@@ -34279,6 +34308,69 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
  :is(#searchTransferModal,#searchRefundModal) .search-submit-btn{min-width:72px;padding-inline:12px}
 }
 </style>
+<style id="claimagent-aligned-header">
+@media (min-width:721px){
+  :root{--ca-app-header-height:80px}
+  html body #appSidebar > .sidebar-brand,
+  html body .main-content > .header{
+    box-sizing:border-box;
+    height:var(--ca-app-header-height);
+    flex:0 0 var(--ca-app-header-height);
+  }
+  html body #appSidebar > .sidebar-brand{
+    display:grid!important;
+    place-items:center;
+    padding:0;
+    margin-bottom:0;
+  }
+  html body .main-content > .header{padding-block:0}
+  html body .main-content > .header .header-title-box{padding-block:0}
+}
+</style>
+<style id="claimagent-edit-account-spacing">
+#editAccountModal .modal-box-edit-v2{
+  --edit-account-inset:20px;
+  --edit-account-section-gap:16px;
+}
+#editAccountModal .modal-edit-header-v2{padding:14px var(--edit-account-inset)}
+#editAccountModal .old-account-card{
+  display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px 14px;
+  align-items:start;margin:var(--edit-account-section-gap) var(--edit-account-inset);
+  padding:16px;border:1px solid var(--ca-border,#dce6f1);border-radius:10px;
+  background:#fff!important;box-shadow:none;
+}
+#editAccountModal .old-account-heading{display:contents}
+#editAccountModal .old-account-logo{
+  grid-column:1;grid-row:1 / 3;width:46px;height:46px;
+}
+#editAccountModal #oldAccountHeading{
+  grid-column:2;grid-row:1;color:var(--ca-text-strong,#243447);font-size:14px;
+}
+#editAccountModal .old-account-details{
+  grid-column:2;grid-row:2;display:grid;
+  grid-template-columns:minmax(0,auto) minmax(0,1fr);
+  gap:4px 12px;margin:0;padding:0;font-size:13px;line-height:20px;
+}
+#editAccountModal .old-account-details .label{
+  min-width:0;color:var(--ca-text-secondary,#526579);
+}
+#editAccountModal .old-account-details .value{
+  margin:0;text-align:start;color:var(--ca-text-strong,#243447);overflow-wrap:anywhere;
+}
+#editAccountModal #oldAccountNo{font-variant-numeric:tabular-nums}
+#editAccountModal .new-account-section{padding:0 var(--edit-account-inset)}
+#editAccountModal .new-account-label{margin-bottom:12px}
+#editAccountModal .modal-form-group-v2:not(.validation-visible){margin-bottom:16px!important}
+#editAccountModal .modal-form-group-v2:has(+ #newAccountNameErrorText):not(.validation-visible){margin-bottom:0!important}
+#editAccountModal .amount-readonly-box{margin:16px var(--edit-account-inset) 12px}
+#editAccountModal .btn-full-green{
+  width:calc(100% - var(--edit-account-inset) - var(--edit-account-inset));
+  margin:0 var(--edit-account-inset) var(--edit-account-inset)
+}
+@media(max-width:480px){
+  #editAccountModal .modal-box-edit-v2{--edit-account-inset:16px}
+}
+</style>
 <script id="developer-documentation-release">
 (function(){
   const version=window.ClaimAgentReleaseVersion;
@@ -34357,6 +34449,45 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render,{once:true});
   else render();
 })();
+</script>
+<style>
+html body a.case-detail-link[href] {
+    color: var(--ca-primary, #00558f);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+a.case-detail-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+</style>
+<script>
+function setClaimDetailLink(id, caseNumber) {
+    const link = document.getElementById(id);
+    const cc = String(caseNumber || '').trim();
+    link.textContent = cc || '–';
+    if (!cc || cc === '-') {
+        link.removeAttribute('href');
+        link.removeAttribute('aria-label');
+        return;
+    }
+    link.href = '#claim-detail?' + new URLSearchParams({case: cc});
+    link.setAttribute('aria-label', cc + ' เปิดรายละเอียดเคลมในแท็บใหม่');
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    const prefix = '#claim-detail?';
+    if (!location.hash.startsWith(prefix)) return;
+    const cc = new URLSearchParams(location.hash.slice(prefix.length)).get('case');
+    claimJobSearchActive = true;
+    document.getElementById('nativeRecordSearchType').value = 'cc';
+    document.getElementById('nativeRecordKeyword').value = cc || '';
+    document.getElementById('nativeRecordDateFrom').value = '';
+    document.getElementById('nativeRecordDateTo').value = '';
+    if (cc && ClaimTransactionCore.getRecord(cc)) {
+        openUnifiedClaimDetail('', cc);
+        return;
+    }
+    switchPage('claimSearchNativePage');
+    ca523Filter();
+}, {once: true});
 </script></body>
 </html>
 <!-- v249: After closing the final claim success popup, return to the initial Claim Notice insured-search page instead of staying on the claim-entry form. -->
