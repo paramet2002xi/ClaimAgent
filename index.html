@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v926</title>
+<title>ClaimAgent v933</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -12277,7 +12277,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <option value="กาญจนบุรี">กาญจนบุรี</option>
 <option value="สำนักงานใหญ่">สำนักงานใหญ่</option>
 </select><div class="claim-branch-controls"><button type="button" class="claim-clear-branch" aria-label="ล้างค่าสาขา" hidden><span class="material-icons" aria-hidden="true">close</span></button><button type="button" class="claim-branch-toggle" aria-label="เปิดรายการสาขา"><span class="material-icons" aria-hidden="true">expand_more</span></button></div></div>
-<div class="form-group"><label for="refundStatusFilterSelect">สถานะ</label><select class="form-control" id="refundStatusFilterSelect" onchange="filterRefundTable(true)"><option value="">ทั้งหมด</option><option value="pending">รอดำเนินการ</option><option value="qr-expired">QR หมดอายุ</option><option value="success">คืนเงินสำเร็จ</option></select></div>
+<div class="form-group"><label for="refundStatusFilterSelect">สถานะ</label><select class="form-control" id="refundStatusFilterSelect" onchange="filterRefundTable(true)"><option value="">ทั้งหมด</option><option value="pending" selected>รอดำเนินการ</option><option value="qr-expired">QR หมดอายุ</option><option value="success">คืนเงินสำเร็จ</option></select></div>
 <div class="form-group claim-list-date"><label for="refundListDateFrom">ช่วงวันที่โอนคืน</label><input type="text" id="refundListDateFrom" class="form-control ca-date-field" name="from" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('refundListDateFrom')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
 <div class="form-group claim-list-date"><label for="refundListDateTo">ถึงวันที่</label><input type="text" id="refundListDateTo" class="form-control ca-date-field" name="to" placeholder="วว/ดด/ปปปป" readonly onclick="dtOpenPicker('refundListDateTo')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();dtOpenPicker(this.id);}"><span class="material-icons" aria-hidden="true">calendar_today</span></div>
 <div class="form-group claim-list-search-by"><label for="refundListSearchBy">ค้นหาจาก</label><select id="refundListSearchBy" class="form-control" name="searchBy"><option value="cl">เลขที่ CL</option><option value="cc">เลขที่ Case</option><option value="insured">ชื่อผู้เอาประกัน</option></select></div>
@@ -14017,6 +14017,10 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="modal-title" style="font-weight: 500;">ยืนยันการทำรายการ</div>
 <div class="modal-subtitle">ต้องการยืนยันการโอนเพิ่มใช่หรือไม่ (ทั้งหมด <span id="confirmCount">2</span>
                 รายการ)</div>
+<div id="transferDailyLimitWarning" role="status" hidden>
+<strong>คุณใช้วงเงินเกินวงเงินต่อวัน</strong>
+<div>เมื่อยืนยัน ระบบจะส่งคำขอขยายวงเงิน และจะโอนได้หลังได้รับอนุมัติ</div>
+</div>
 <div class="modal-buttons">
 <button class="btn-modal-cancel" onclick="closeModal('confirmModal')">ยกเลิก</button>
 <button class="btn-modal-confirm" onclick="proceedToSuccessModal()">ยืนยัน</button>
@@ -14217,7 +14221,7 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <span class="material-icons" style="font-size: 48px; color: var(--warning-color);">info</span>
 </div>
 <div class="modal-title" style="font-weight: 500;">บันทึกสำเร็จ</div>
-<div class="modal-subtitle">รายการเกินวงเงินสูงสุดต่อวัน 30,000 บาท ระบบจะส่งไปสถานะรอตรวจสอบที่หน้าขยายวงเงิน และยังไม่โอนเงินจนกว่าจะอนุมัติ</div>
+<div class="modal-subtitle">ส่งคำขอขยายวงเงินแล้ว ระบบจะโอนได้หลังได้รับอนุมัติ</div>
 <button class="btn-modal-close" onclick="closeModal('warningTransferModal'); switchPage('transferListPage')">ตกลง</button>
 </div>
 </div>
@@ -16903,9 +16907,18 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
             return data;
         }
 
-        function openConfirmModal() {
-            // อัปเดตจำนวนเงิน Recheck ใน Modal ยืนยันการทำรายการ ให้อ้างอิงตามคอลัมน์ "จำนวนเงินโอนเพิ่ม" ล่าสุด
+        function exceedsDailyTransferLimit(record, amount) {
+            return window.ClaimAgentLimitMath({
+                CreditLimit:record.CreditLimit!=null?record.CreditLimit:30000,
+                CreditOver:record.CreditOver!=null?record.CreditOver:0,
+                PayTransaction:record.dailyUsed||0,
+                Amount:amount
+            }).CreditAdd > 0;
+        }
+
+        function openConfirmModal(requiresLimitRequest = false) {
             renderAmountRecheck('confirm');
+            document.getElementById('transferDailyLimitWarning').hidden = !requiresLimitRequest;
             document.getElementById('confirmModal').classList.add('active');
         }
 
@@ -16923,9 +16936,29 @@ var transferPartyLabel=document.getElementById('transferDetailPartyLabel');
         }
 
         function proceedToSuccessModal() {
+            const confirmation = document.getElementById('confirmModal');
+            if (!confirmation.classList.contains('active')) return;
+            const expectedLimitRequest = !document.getElementById('transferDailyLimitWarning').hidden;
+            const record = currentTransferRecord;
+            const eligibility = getClaimFunctionEligibility(record);
             closeModal('confirmModal');
+            if (!eligibility.ok) {
+                showToast(eligibility.message,'error');
+                return;
+            }
 
             var transferData = renderAmountRecheck('modal');
+            if (!(transferData.total > 0)) return;
+            const requiresLimitRequest = exceedsDailyTransferLimit(record,transferData.total);
+            if (requiresLimitRequest !== expectedLimitRequest) {
+                openConfirmModal(requiresLimitRequest);
+                return;
+            }
+            if (requiresLimitRequest) {
+                queueLimitRequest(record,transferData.total);
+                document.getElementById('warningTransferModal').classList.add('active');
+                return;
+            }
             if(currentTransferRecord && transferData.total > 0){
                 var addTransferAccount = {
                     accountNo: document.getElementById('displayAccountNo').innerText,
@@ -21104,19 +21137,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       return;
     }
 
-    // v506: enforce the same CreditLimit + CreditOver rule used by the limit modal.
-    var limitCheck=window.ClaimAgentLimitMath({
-      CreditLimit:currentTransferRecord.CreditLimit!=null?currentTransferRecord.CreditLimit:30000,
-      CreditOver:currentTransferRecord.CreditOver!=null?currentTransferRecord.CreditOver:0,
-      PayTransaction:currentTransferRecord.dailyUsed||0,
-      Amount:total
-    });
-    if(limitCheck.CreditAdd>0){
-      queueLimitRequest(currentTransferRecord,total);
-      document.getElementById('warningTransferModal').classList.add('active');
-      return;
-    }
-    openConfirmModal();
+    openConfirmModal(exceedsDailyTransferLimit(currentTransferRecord,total));
   };
 
   /* 2) CL with many CC: eligibility is checked per selected CC, never block the whole CL because one sibling CC is invalid. */
@@ -27228,7 +27249,7 @@ html body :is(#transferListFilters,#refundListFilters) .claim-list-branch:is(:fo
     form.addEventListener('reset',()=>{
       delete applied[kind];
       error.textContent='';
-      branch.value='';status.value='';keyword.value='';syncBranch();validateKeyword();run();
+      branch.value='';status.value=Array.from(status.options).find(option=>option.defaultSelected)?.value??'';keyword.value='';syncBranch();validateKeyword();run();
     });
   }
 })();
@@ -30212,7 +30233,7 @@ function usage(r,id){
  });return {paid:paid,pending:pending};
 }
 function pendingTotal(r){return (r.transactionOperations||[]).reduce(function(sum,op){return sum+((op.kind==='add_transfer'||op.kind==='limit_transfer')&&pendingStatuses.indexOf(op.status)!==-1?Math.max(0,cents(op.amount)||0):0);},0);}
-var coverageFailure='เกินวงเงินความคุ้มครอง';
+var coverageFailure='ยอดโอนเพิ่มต้องไม่เกินยอดคงเหลือ';
 function ipdStay(r){
  var from=r.admitDateTime||r.admitDate,to=r.dischargeDateTime||r.dischargeDate,day=86400000;
  if(![from,to].some(value=>/\d:\d/.test(value||'')))return null;
@@ -30329,7 +30350,8 @@ function mount(reset){
  var rows=el('div','ob-rows');
  benefits.forEach(function(b,i){
   var row=el('div','ob-row'),identity=el('div','ob-identity'),symbol=el('div','ob-icon');symbol.appendChild(icon(b.icon));identity.appendChild(symbol);
-  var details=el('div','ob-copy'),label=el('label','',b.name);label.htmlFor='ordinaryBenefitAmount'+i;details.appendChild(label);
+  var displayName=b.name.replace(/^IPD[\s_-]+Half[\s_-]*\d+(?:\s*[:–-]\s*|\s+)/i,'').trim()||b.name;
+  var details=el('div','ob-copy'),label=el('label','',displayName);label.htmlFor='ordinaryBenefitAmount'+i;details.appendChild(label);
   var metadata=el('div','ob-benefit-meta');
   var rate=b.description.replace(/\s*[\/·|]\s*สูงสุด.*$/,'').trim();
   var appliedCeiling=benefitCeiling(record,b);
@@ -30342,7 +30364,7 @@ function mount(reset){
   var remainingLabel=el('small','ob-remaining',balanceLabel(benefitBalance(record,b)));remainingLabel.id='ordinaryBenefitRemaining'+i;metadata.appendChild(remainingLabel);
   details.appendChild(metadata);
   identity.appendChild(details);row.appendChild(identity);var paidLabel=el('div','ob-paid',money((b.baselineCents+used.paid)/100));paidLabel.id='ordinaryBenefitPaid'+i;row.appendChild(paidLabel);
-  var field=el('div','ob-field'),control=el('div','ob-money'),input=el('input','form-control');input.id=label.htmlFor;input.type='number';input.min='0';input.step='0.01';input.inputMode='decimal';input.autocomplete='off';input.placeholder='ระบุจำนวนเงิน';input.setAttribute('aria-label','ยอดโอนเพิ่ม '+b.name);input.setAttribute('aria-invalid','false');input.setAttribute('aria-describedby',input.id+'Error');
+  var field=el('div','ob-field'),control=el('div','ob-money'),input=el('input','form-control');input.id=label.htmlFor;input.type='number';input.min='0';input.step='0.01';input.inputMode='decimal';input.autocomplete='off';input.placeholder='ระบุจำนวนเงิน';input.setAttribute('aria-label','ยอดโอนเพิ่ม '+displayName);input.setAttribute('aria-invalid','false');input.setAttribute('aria-describedby',input.id+'Error');
   input.addEventListener('input',function(){this.dataset.touched='true';update(false);});input.addEventListener('blur',function(){this.dataset.touched='true';update(false);});
   control.appendChild(input);control.appendChild(el('span','','บาท'));field.appendChild(control);var error=el('p','ob-error');error.id=input.id+'Error';error.hidden=true;error.setAttribute('aria-live','polite');field.appendChild(error);row.appendChild(field);rows.appendChild(row);
  });panel.appendChild(rows);
@@ -30377,7 +30399,7 @@ function renderSummary(prefix,data){
  var title=el('div','ob-summary-heading');title.appendChild(el('strong','','รายละเอียดโอนเพิ่ม'));title.appendChild(el('span','ob-badge',data.items.length+' รายการ'));section.appendChild(title);
  var list=el('dl','ob-summary-list');data.items.forEach(function(b){list.appendChild(el('dt','',b.name));list.appendChild(el('dd','',money(b.amount)+' บาท'));});section.appendChild(list);
  if(prefix==='confirm'){var footer=el('div','ob-summary-total');footer.appendChild(el('span','','ยอดโอนเพิ่มรวม'));footer.appendChild(el('strong','',money(data.total)+' บาท'));section.appendChild(footer);section.appendChild(el('p','ob-account-note','โอนเข้าบัญชีรับสินไหมเดียวกัน'));
- parent.insertBefore(section,parent.querySelector('.modal-buttons'));}
+ parent.insertBefore(section,parent.querySelector('#transferDailyLimitWarning'));}
  else parent.insertBefore(section,parent.querySelector('.success-amount-title'));
 }
 var recheck=window.renderAmountRecheck;window.renderAmountRecheck=function(prefix){var result=recheck.apply(this,arguments);if(active())renderSummary(prefix,prefix==='modal'&&state.reviewed?state.reviewed:draft());else clearSummaries();return result;};
@@ -30827,6 +30849,18 @@ function randomize(r,index){
  (r.transferHistory||[]).forEach(function(tx){if(tx.moneyMoved===true)tx.amount=total;});
  return r;
 }
+function ipdComparisonMocks(existing){
+ var knownCases=new Set(existing.map(function(record){return record.cc;}));
+ return window.ClaimAgentCoverageMocks.cases.flatMap(function(def,index){
+  if(def.key!=='illness-ipd' && def.key!=='illness-ipd-limit')return [];
+  var record=window.ClaimAgentCoverageMocks.build(index);
+  if(knownCases.has(record.cc))return [];
+  record.freshMockSuite=VERSION;
+  record.mockMenu='money';
+  record.isMockExample=true;
+  return [record];
+ });
+}
 function fixtures(){
  var rows=[],existing=typeof claimSearchData!=='undefined'?claimSearchData:[],used=new Set();
  existing.forEach(function(r){used.add(r.cc);used.add(r.cl);});
@@ -30852,7 +30886,7 @@ function fixtures(){
    rows.push(r);
   });
  });
- return rows;
+ return rows.concat(ipdComparisonMocks(existing.filter(function(record){return !mock(record);}).concat(rows)));
 }
 
 function reset(){
@@ -30876,6 +30910,11 @@ function boot(){
  var current=null;try{current=localStorage.getItem(KEY);}catch(e){}
  if(current!==VERSION){reset();}
  else{var stale=claimSearchData.filter(function(r){return mock(r)&&r.freshMockSuite!==VERSION;});if(stale.length){for(var i=claimSearchData.length-1;i>=0;i--)if(stale.indexOf(claimSearchData[i])!==-1)claimSearchData.splice(i,1);window.ClaimTransactionCore.persist();}}
+ var comparison=ipdComparisonMocks(claimSearchData);
+ if(comparison.length){
+  claimSearchData.push.apply(claimSearchData,comparison);
+  window.ClaimTransactionCore.persist();
+ }
  var old=document.getElementById('ordinaryBenefitDemoBtn');if(old)old.remove();
  var guide=document.getElementById('ca549MockGuide');if(guide)guide.hidden=true;
  var actions=document.querySelector('#allCoverageMockPanel .card-header');
@@ -34488,6 +34527,24 @@ document.addEventListener('DOMContentLoaded', function () {
     switchPage('claimSearchNativePage');
     ca523Filter();
 }, {once: true});
-</script></body>
+</script>
+<style>
+#transferDailyLimitWarning[hidden]{display:none}
+#transferDailyLimitWarning{
+    margin:12px 0 16px;padding:12px 14px;text-align:start;line-height:1.6;
+    border:1px solid #efd28a;border-radius:8px;background:#fff8e7;color:#704600;
+}
+</style><style>
+#transferAddPage #ordinaryBenefitEditor .ob-identity{align-items:flex-start}
+#transferAddPage #ordinaryBenefitEditor .ob-copy{align-content:start;row-gap:3px}
+#transferAddPage #ordinaryBenefitEditor .ob-benefit-meta{display:grid;row-gap:1px}
+#transferAddPage #ordinaryBenefitEditor .ob-description + .ob-remaining{
+    padding-inline-start:0;border-inline-start:0;
+}
+#transferAddPage #ordinaryBenefitEditor .ob-field > .ob-error{
+    position:static;margin-top:4px;overflow-wrap:anywhere;
+}
+</style>
+</body>
 </html>
 <!-- v249: After closing the final claim success popup, return to the initial Claim Notice insured-search page instead of staying on the claim-entry form. -->
