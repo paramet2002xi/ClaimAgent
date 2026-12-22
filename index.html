@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v939</title>
+<title>ClaimAgent v940</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -32310,20 +32310,41 @@ render();
 'use strict';
 function mock(r){return r&&(r.isMockExample===true||r.isMockSeed===true||r.mockSeed===true||r.createdByUserId==='MOCK');}
 function rows(){return (typeof claimSearchData==='undefined'?[]:claimSearchData).filter(mock);}
-function choose(kind,cc){
- var r=rows().find(function(item){return item.cc===cc;});if(!r)return;
+const validationExamples=[
+ ['CCก','กรอกภาษาไทย'],
+ ['CC!','กรอกตัวอักษรพิเศษ'],
+ ['CC0000000000','ไม่พบข้อมูล'],
+ ['CC9900000002','อยู่ระหว่างดำเนินการโอนเงิน'],
+ ['CC9900000003','ถูกยกเลิก'],
+ ['CC9900000004','รอโอนเงิน'],
+ ['CC9900000005','รออนุมัติ'],
+ ['CC9900000001','CC ทำรายการได้'],
+ ['CL9900000001','CL หลาย Case · มีเคสถูกยกเลิก']
+];
+function choose(kind,value){
+ var validation=validationExamples.some(function(example){return example[0]===value;});
+ if(!validation&&!rows().some(function(record){return record.cc===value;}))return;
  var transfer=kind==='transfer',input=document.getElementById(transfer?'searchCpgInput':'searchRefundCpgInput');
- if(input){input.value=r.cc;input.dispatchEvent(new Event('input',{bubbles:true}));}
- if(transfer){resetTransferSearchResult();window.submitSearchTransfer();}
- else{resetRefundSearchResult();window.submitSearchRefund();}
+ if(!input)return;
+ input.value=value;
+ input.dispatchEvent(new Event('input',{bubbles:true}));
+ if(validation){input.focus();return;}
+ if(transfer)window.submitSearchTransfer();
+ else window.submitSearchRefund();
 }
 function populate(kind){
  var transfer=kind==='transfer',modal=document.getElementById(transfer?'searchTransferModal':'searchRefundModal');if(!modal)return;
  var close=modal.querySelector('.modal-close-btn');if(!close)return;
  var select=document.getElementById(kind+'MockPicker');if(!select){select=document.createElement('select');select.id=kind+'MockPicker';select.className='search-mock-picker';select.setAttribute('aria-label','เลือก Mock ตามประเภทความคุ้มครอง');select.addEventListener('change',function(){choose(kind,this.value);});close.parentNode.insertBefore(select,close);}
- select.replaceChildren();var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='เลือก Mock ตามความคุ้มครอง';select.appendChild(placeholder);
- ['PH','PA'].forEach(function(product){var list=rows().filter(function(r){return r.product===product;});if(!list.length)return;var group=document.createElement('optgroup');group.label=product;list.forEach(function(r){var option=document.createElement('option');option.value=r.cc;option.textContent=(r.coverage||'ไม่ระบุความคุ้มครอง').split('/').map(function(part){return part.trim();}).join(' | ')+(r.publicDisaster&&r.schoolLiability?' | ภัยสาธารณะ + ความรับผิดสถานศึกษา':'');if(transfer&&r.cc==='CC6911000712')option.textContent+=' · ไม่ติดขยายวงเงิน (ยอดทดสอบ 100 บาท)';if(transfer&&r.cc==='CC6911000718')option.textContent+=' · ติดขยายวงเงิน';group.appendChild(option);});select.appendChild(group);});
- select.disabled=!rows().length;
+ select.replaceChildren();var placeholder=document.createElement('option');placeholder.value='';placeholder.textContent='เลือก Mock หรือกรณี Validation';select.appendChild(placeholder);
+ var validationGroup=document.createElement('optgroup');validationGroup.label='ลอง Validation';
+ validationExamples.forEach(function([value,label]){
+  var option=document.createElement('option');option.value=value;
+  option.textContent=label+' · '+value;validationGroup.appendChild(option);
+ });
+ select.appendChild(validationGroup);
+ ['PH','PA'].forEach(function(product){var list=rows().filter(function(r){return r.product===product&&!validationExamples.some(function(example){return example[0]===r.cc;});});if(!list.length)return;var group=document.createElement('optgroup');group.label=product;list.forEach(function(r){var option=document.createElement('option');option.value=r.cc;option.textContent=(r.coverage||'ไม่ระบุความคุ้มครอง').split('/').map(function(part){return part.trim();}).join(' | ')+(r.publicDisaster&&r.schoolLiability?' | ภัยสาธารณะ + ความรับผิดสถานศึกษา':'');if(transfer&&r.cc==='CC6911000712')option.textContent+=' · ไม่ติดขยายวงเงิน (ยอดทดสอบ 100 บาท)';if(transfer&&r.cc==='CC6911000718')option.textContent+=' · ติดขยายวงเงิน';group.appendChild(option);});select.appendChild(group);});
+ select.disabled=false;
 }
 ['openSearchTransferModal','openSearchRefundModal'].forEach(function(name){var original=window[name];window[name]=function(){var result=original.apply(this,arguments);populate(name==='openSearchTransferModal'?'transfer':'refund');return result;};});
 document.getElementById('searchCpgInput').addEventListener('input',resetTransferSearchResult);
@@ -32346,9 +32367,9 @@ function closeAll(except){document.querySelectorAll('.mock-dropdown').forEach(fu
 function position(root,menu){var box=root.getBoundingClientRect(),width=Math.min(420,window.innerWidth-24);menu.style.width=width+'px';menu.style.left=Math.max(12,Math.min(box.right-width,window.innerWidth-width-12))+'px';menu.style.top=(box.bottom+6)+'px';menu.style.maxHeight=Math.max(100,Math.min(420,window.innerHeight-box.bottom-20))+'px';}
 window.addEventListener('resize',function(){closeAll();});
 function enhance(kind){var select=document.getElementById(kind+'MockPicker');if(!select)return;var root=select.parentNode.querySelector('.mock-dropdown[data-kind="'+kind+'"]');
- if(!root){root=document.createElement('div');root.className='mock-dropdown';root.dataset.kind=kind;var trigger=document.createElement('button');trigger.type='button';trigger.className='mock-dropdown-trigger';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-haspopup','menu');var label=document.createElement('span');label.className='mock-dropdown-label';trigger.appendChild(label);var icon=document.createElement('span');icon.className='material-icons';icon.textContent='science';icon.setAttribute('aria-hidden','true');trigger.appendChild(icon);trigger.setAttribute('aria-label','เลือก Mock ตามความคุ้มครอง');trigger.title='เลือก Mock ตามความคุ้มครอง';root.appendChild(trigger);var menu=document.createElement('div');menu.className='mock-dropdown-menu';menu.hidden=true;menu.id=kind+'MockDropdownMenu';menu.setAttribute('role','menu');trigger.setAttribute('aria-controls',menu.id);document.body.appendChild(menu);select.parentNode.insertBefore(root,select);trigger.addEventListener('click',function(){var opening=menu.hidden;closeAll(root);menu.hidden=!opening;if(opening)position(root,menu);trigger.setAttribute('aria-expanded',String(opening));if(opening){var first=menu.querySelector('button');if(first)first.focus();}});function keydown(e){var buttons=Array.from(menu.querySelectorAll('button'));var index=buttons.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();e.stopPropagation();menu.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus();}else if(!menu.hidden&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();var next=e.key==='Home'?0:e.key==='End'?buttons.length-1:e.key==='ArrowDown'?(index+1)%buttons.length:(index-1+buttons.length)%buttons.length;if(buttons[next])buttons[next].focus();}};root.addEventListener('keydown',keydown);menu.addEventListener('keydown',keydown);}
- select.hidden=true;select.style.display='none';var label=root.querySelector('.mock-dropdown-label'),trigger=root.querySelector('.mock-dropdown-trigger'),menu=document.getElementById(kind+'MockDropdownMenu');label.textContent=select.value?select.options[select.selectedIndex].textContent:'เลือก Mock ตามความคุ้มครอง';trigger.disabled=select.disabled;menu.replaceChildren();
- Array.from(select.querySelectorAll('optgroup')).forEach(function(group){var title=document.createElement('div');title.className='mock-dropdown-group';title.textContent=group.label;title.setAttribute('role','presentation');menu.appendChild(title);Array.from(group.children).forEach(function(option){var item=document.createElement('button');item.type='button';item.className='mock-dropdown-option';item.setAttribute('role','menuitem');item.textContent=option.textContent;item.addEventListener('click',function(){select.value=option.value;label.textContent=option.textContent;menu.hidden=true;trigger.setAttribute('aria-expanded','false');select.dispatchEvent(new Event('change',{bubbles:true}));trigger.focus();});menu.appendChild(item);});});
+ if(!root){root=document.createElement('div');root.className='mock-dropdown';root.dataset.kind=kind;var trigger=document.createElement('button');trigger.type='button';trigger.className='mock-dropdown-trigger';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-haspopup','menu');var label=document.createElement('span');label.className='mock-dropdown-label';trigger.appendChild(label);var icon=document.createElement('span');icon.className='material-icons';icon.textContent='science';icon.setAttribute('aria-hidden','true');trigger.appendChild(icon);trigger.setAttribute('aria-label','เลือก Mock หรือกรณี Validation');trigger.title='เลือก Mock หรือกรณี Validation';root.appendChild(trigger);var menu=document.createElement('div');menu.className='mock-dropdown-menu';menu.hidden=true;menu.id=kind+'MockDropdownMenu';menu.setAttribute('role','menu');trigger.setAttribute('aria-controls',menu.id);document.body.appendChild(menu);select.parentNode.insertBefore(root,select);trigger.addEventListener('click',function(){var opening=menu.hidden;closeAll(root);menu.hidden=!opening;if(opening)position(root,menu);trigger.setAttribute('aria-expanded',String(opening));if(opening){var first=menu.querySelector('button');if(first)first.focus();}});function keydown(e){var buttons=Array.from(menu.querySelectorAll('button'));var index=buttons.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();e.stopPropagation();menu.hidden=true;trigger.setAttribute('aria-expanded','false');trigger.focus();}else if(!menu.hidden&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();var next=e.key==='Home'?0:e.key==='End'?buttons.length-1:e.key==='ArrowDown'?(index+1)%buttons.length:(index-1+buttons.length)%buttons.length;if(buttons[next])buttons[next].focus();}};root.addEventListener('keydown',keydown);menu.addEventListener('keydown',keydown);}
+ select.hidden=true;select.style.display='none';var label=root.querySelector('.mock-dropdown-label'),trigger=root.querySelector('.mock-dropdown-trigger'),menu=document.getElementById(kind+'MockDropdownMenu');label.textContent=select.value?select.options[select.selectedIndex].textContent:'เลือก Mock หรือกรณี Validation';trigger.disabled=select.disabled;menu.replaceChildren();
+ Array.from(select.querySelectorAll('optgroup')).forEach(function(group){var title=document.createElement('div');title.className='mock-dropdown-group';title.textContent=group.label;title.setAttribute('role','presentation');menu.appendChild(title);Array.from(group.children).forEach(function(option){var item=document.createElement('button');item.type='button';item.className='mock-dropdown-option';item.setAttribute('role','menuitem');item.textContent=option.textContent;item.addEventListener('click',function(){select.value=option.value;label.textContent=option.textContent;menu.hidden=true;trigger.setAttribute('aria-expanded','false');select.dispatchEvent(new Event('change',{bubbles:true}));if(document.activeElement===item||document.activeElement===document.body)trigger.focus();});menu.appendChild(item);});});
 }
 ['openSearchTransferModal','openSearchRefundModal'].forEach(function(name){var original=window[name];window[name]=function(){var result=original.apply(this,arguments);enhance(name==='openSearchTransferModal'?'transfer':'refund');closeAll();return result;};});
 document.addEventListener('click',function(e){if(!e.target.closest('.mock-dropdown,.mock-dropdown-menu'))closeAll();});
