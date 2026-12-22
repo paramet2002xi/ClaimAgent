@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v933</title>
+<title>ClaimAgent v939</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -14165,15 +14165,12 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="search-claim-field">
 <div class="form-group">
 <label for="searchCpgInput">กรุณากรอกเลขที่ CL / CC<span>*</span></label>
-<input class="form-control" id="searchCpgInput" oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); resetTransferSearchResult();" placeholder="กรุณากรอกเลขที่ CL / CC" type="text"/>
+<input class="form-control" id="searchCpgInput" autocomplete="off" spellcheck="false" placeholder="กรุณากรอกเลขที่ CL / CC" type="text"/>
 </div>
-<div class="field-error-text" id="searchErrorText" style="margin-top:4px;">กรุณากรอกเลขที่ CL / CC</div>
 </div>
 <button class="btn-modal-confirm search-submit-btn" onclick="submitSearchTransfer()">ค้นหา</button>
 </div>
-<div style="margin-top:8px; color:var(--text-muted); font-size:12px;">
-                    * โอนครั้งแรกต้องมีสถานะ “ปกติ” หากค้างอยู่ที่ “รอดำเนินการ” จะไม่สามารถโอนเพิ่มได้
-                </div>
+<div class="field-error-text claim-search-inline-error" id="searchErrorText" role="alert" style="display:none"></div>
 <div class="search-result-section" id="transferSearchResult" style="display:none;">
 <div class="search-result-table-wrap">
 <table class="data-table search-result-table">
@@ -14242,12 +14239,12 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <div class="search-claim-field">
 <div class="form-group">
 <label for="searchRefundCpgInput">กรุณากรอกเลขที่ CL / CC<span>*</span></label>
-<input class="form-control" id="searchRefundCpgInput" oninput="this.value = this.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase(); resetRefundSearchResult();" placeholder="กรุณากรอกเลขที่ CL / CC" type="text"/>
+<input class="form-control" id="searchRefundCpgInput" autocomplete="off" spellcheck="false" placeholder="กรุณากรอกเลขที่ CL / CC" type="text"/>
 </div>
-<div class="field-error-text" id="searchRefundErrorText" style="margin-top:4px;">กรุณากรอกเลขที่ CL / CC</div>
 </div>
 <button class="btn-modal-confirm search-submit-btn" onclick="submitSearchRefund()">ค้นหา</button>
 </div>
+<div class="field-error-text claim-search-inline-error" id="searchRefundErrorText" role="alert" style="display:none"></div>
 <div style="margin-top:8px; color:var(--text-muted); font-size:12px;">
                     * โอนครั้งแรกต้องมีสถานะ “ปกติ” หากค้างอยู่ที่ “รอดำเนินการ” จะไม่สามารถคืนเงินได้
                 </div>
@@ -22028,42 +22025,165 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return visible;
   };
 
-  // Search/selection is scoped by role before normal eligibility is evaluated.
-  window.submitSearchTransfer=function(){
-    var input=document.getElementById('searchCpgInput'),val=text(input&&input.value).toUpperCase(),err=document.getElementById('searchErrorText');
-    if(!val){err.innerText='กรุณากรอกเลขที่ CL / CC';setFieldError(input,err,true);return;}
-    if(!/^(CL|CC)[A-Z0-9]+$/.test(val)){err.innerText='กรุณากรอกเลขที่ CL หรือ CC ให้ถูกต้อง';setFieldError(input,err,true);return;}
-    var raw=getClaimSearchResults(val);if(!raw.length){err.innerText='ไม่พบข้อมูลของรายการเคลมนี้';setFieldError(input,err,true);resetTransferSearchResult();return;}
-    var rows=filterAccessible(raw,ACTION_ADD);if(!rows.length){showDenied(ACTION_ADD,input,err);resetTransferSearchResult();return;}
-    setFieldError(input,err,false);
-    if(/^CC/.test(val)){var rec=rows[0],e=getClaimFunctionEligibility(rec);if(!e.ok){err.innerText=e.message;setFieldError(input,err,true);resetTransferSearchResult();return;}resetTransferSearchResult();closeModal('searchTransferModal');resetTransferSearchResult();openTransferDetail(rec.cc);return;}
-    renderTransferSearchResults(rows);
+  const searchNotFound = 'ไม่พบข้อมูลรายการเคลม กรุณาตรวจสอบเลขที่ CL / CC อีกครั้ง';
+  const searchStateMessages = {
+    transferring:'รายการเคลมอยู่ระหว่างดำเนินการโอนเงิน ไม่สามารถทำรายการได้',
+    cancelled:'รายการเคลมถูกยกเลิก ไม่สามารถทำรายการได้',
+    waiting_transfer:'รายการเคลมอยู่ในสถานะรอโอนเงิน ไม่สามารถทำรายการได้',
+    pending_approval:'รายการเคลมอยู่ในสถานะรออนุมัติ ไม่สามารถทำรายการได้'
   };
-  window.submitSearchRefund=function(){
-    var input=document.getElementById('searchRefundCpgInput'),val=text(input&&input.value).toUpperCase(),err=document.getElementById('searchRefundErrorText');
-    if(!val){err.innerText='กรุณากรอกเลขที่ CL / CC';setFieldError(input,err,true);return;}
-    if(!/^(CL|CC)[A-Z0-9]+$/.test(val)){err.innerText='กรุณากรอกเลขที่ CL หรือ CC ให้ถูกต้อง';setFieldError(input,err,true);return;}
-    var raw=getClaimSearchResults(val);if(!raw.length){err.innerText='ไม่พบข้อมูลของรายการเคลมนี้';setFieldError(input,err,true);resetRefundSearchResult();return;}
-    var rows=filterAccessible(raw,ACTION_REFUND);if(!rows.length){showDenied(ACTION_REFUND,input,err);resetRefundSearchResult();return;}
-    setFieldError(input,err,false);
-    if(/^CC/.test(val)){var rec=rows[0],e=getClaimFunctionEligibility(rec);if(!e.ok){err.innerText=e.message;setFieldError(input,err,true);resetRefundSearchResult();return;}resetRefundSearchResult();closeModal('searchRefundModal');resetRefundSearchResult();openRefundDetail(rec.cc);return;}
-    renderRefundSearchResults(rows);
-  };
+  function claimSearchBusinessError(record) {
+    if (!record) return searchNotFound;
+    const status=String(record.claimStatus||'').trim().toLowerCase().replace(/[- ]/g,'_');
+    if (['waiting_transfer','pending_transfer','waiting_for_transfer','รอโอน','รอโอนเงิน'].includes(status)) return searchStateMessages.waiting_transfer;
+    if (['pending_approval','waiting_approval','รออนุมัติ'].includes(status)) return searchStateMessages.pending_approval;
+    if (['transferring','อยู่ระหว่างการโอนเงิน','อยู่ระหว่างดำเนินการโอนเงิน'].includes(status)) return searchStateMessages.transferring;
+    if (['cancelled','canceled','ยกเลิก','ถูกยกเลิก'].includes(status)) return searchStateMessages.cancelled;
+    const eligibility=getClaimFunctionEligibility(record);
+    return eligibility.ok?'':eligibility.message;
+  }
+  function claimSearchInputError(value) {
+    if (/[\u0E00-\u0E7F]/.test(value)) return 'ไม่สามารถกรอกภาษาไทยได้';
+    if (/[^A-Za-z0-9]/.test(value)) return 'ไม่สามารถกรอกตัวอักษรพิเศษได้';
+    return '';
+  }
+  function addValidationExamples() {
+    const identity=session();
+    const samples=[
+      ['01','normal','ทำรายการได้'],['02','transferring','อยู่ระหว่างโอนเงิน'],
+      ['03','cancelled','ถูกยกเลิก'],['04','waiting_transfer','รอโอนเงิน'],
+      ['05','pending_approval','รออนุมัติ'],['06','normal','ทำรายการได้อีกหนึ่ง Case']
+    ];
+    samples.forEach(([suffix,status,label])=>{
+      const cc='CC99000000'+suffix;
+      if (getClaimRecordByCC(cc)) return;
+      const record=window.ClaimAgentCoverageMocks.build(0);
+      Object.assign(record,{
+        cl:(['01','03','06'].includes(suffix))?'CL9900000001':'CL99000000'+suffix,
+        cc,cpg:'CPG99000000'+suffix, name:'ตัวอย่าง '+label,claimStatus:status,
+        firstTransferSuccess:status==='normal',branch:identity.branch||record.branch,
+        createdByUserId:identity.userId,createdBy:identity.displayName,
+        freshMockSuite:'money-suite-20261105-v4',mockCoverageKey:'validation-'+suffix,
+        transactionOperations:[],transactions:[],transferHistory:[]
+      });
+      claimSearchData.push(record);
+    });
+  }
 
-  var previousTransferSelection=window.confirmTransferSearchSelection;
-  window.confirmTransferSearchSelection=function(){
-    if(!selectedTransferSearchCC||!document.getElementById('searchTransferModal').classList.contains('active'))return;var rec=getClaimRecordByCC(selectedTransferSearchCC);
-    if(!canAccessRecord(rec,ACTION_ADD)){showDenied(ACTION_ADD,document.getElementById('searchCpgInput'),document.getElementById('searchErrorText'));return;}
-    var e=getClaimFunctionEligibility(rec);if(!e.ok){var input=document.getElementById('searchCpgInput'),err=document.getElementById('searchErrorText');err.innerText=e.message;setFieldError(input,err,true);return;}
-    closeModal('searchTransferModal');openTransferDetail(rec.cc);
-  };
-  var previousRefundSelection=window.confirmRefundSearchSelection;
-  window.confirmRefundSearchSelection=function(){
-    if(!selectedRefundSearchCC||!document.getElementById('searchRefundModal').classList.contains('active'))return;var rec=getClaimRecordByCC(selectedRefundSearchCC);
-    if(!canAccessRecord(rec,ACTION_REFUND)){showDenied(ACTION_REFUND,document.getElementById('searchRefundCpgInput'),document.getElementById('searchRefundErrorText'));return;}
-    var e=getClaimFunctionEligibility(rec);if(!e.ok){var input=document.getElementById('searchRefundCpgInput'),err=document.getElementById('searchRefundErrorText');err.innerText=e.message;setFieldError(input,err,true);return;}
-    closeModal('searchRefundModal');openRefundDetail(rec.cc);
-  };
+  function bindClaimSearch(config) {
+    const input=document.getElementById(config.input);
+    const error=document.getElementById(config.error);
+    const modal=document.getElementById(config.modal);
+    let rejectedInput='';
+    let resultQuery='';
+    function message(value) {
+      error.textContent=value;
+      setFieldError(input,error,Boolean(value));
+    }
+    function clearResults() {
+      resultQuery='';
+      config.reset();
+    }
+    function fail(value) {
+      clearResults();
+      message(value);
+    }
+    function checkRecord(record) {
+      if (!record) return searchNotFound;
+      if (!canAccessRecord(record,config.action)) return accessMessage(config.action);
+      return claimSearchBusinessError(record);
+    }
+    input.addEventListener('input',()=>{
+      const raw=input.value;
+      rejectedInput=claimSearchInputError(raw);
+      input.value=raw.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+      updateFieldHasValue(input);
+      clearResults();
+      message(rejectedInput);
+    });
+    input.addEventListener('keydown',event=>{
+      if (event.key==='Enter'&&!event.isComposing) {
+        event.preventDefault();
+        submit();
+      }
+    });
+    function submit() {
+      const query=input.value.toUpperCase();
+      clearResults();
+      const invalid=rejectedInput||claimSearchInputError(query);
+      if(invalid) return fail(invalid);
+      if(!query) return fail('กรุณากรอกเลขที่ CL / CC');
+      const all=getClaimSearchResults(query);
+      if(!all.length) return fail(searchNotFound);
+      const rows=filterAccessible(all,config.action);
+      if(!rows.length) return fail(accessMessage(config.action));
+      if(query.startsWith('CC')) {
+        const record=rows[0];
+        const blocked=checkRecord(record);
+        if(blocked) return fail(blocked);
+        message('');
+        closeModal(config.modal);
+        return config.openDetail(record.cc);
+      }
+      if(rows.length===1) {
+        const blocked=checkRecord(rows[0]);
+        if(blocked) return fail(blocked);
+      }
+      message('');
+      resultQuery=query;
+      config.render(rows);
+    }
+    const select=window[config.select];
+    window[config.select]=function(cc,button) {
+      if(resultQuery!==input.value.toUpperCase()||!resultQuery) return;
+      const record=getClaimRecordByCC(cc);
+      if(!getClaimSearchResults(resultQuery).includes(record)) return;
+      select(cc,button);
+      const blocked=config.action===ACTION_REFUND&&config.selected()?checkRecord(record):'';
+      if(blocked) document.getElementById(config.actionButton).disabled=true;
+      message(blocked);
+    };
+    const open=window[config.open];
+    window[config.open]=function() {
+      addValidationExamples();
+      rejectedInput='';
+      clearResults();
+      message('');
+      return open.apply(this,arguments);
+    };
+    window[config.submit]=submit;
+    window[config.confirm]=function(){
+      if(!modal.classList.contains('active')||!resultQuery||input.value.toUpperCase()!==resultQuery) return;
+      const cc=config.selected();
+      if(!cc) return;
+      const record=getClaimRecordByCC(cc);
+      if(!getClaimSearchResults(resultQuery).includes(record)) return fail(searchNotFound);
+      const blocked=checkRecord(record);
+      if(blocked) {
+        document.getElementById(config.actionButton).disabled=true;
+        message(blocked);
+        return;
+      }
+      closeModal(config.modal);
+      clearResults();
+      config.openDetail(cc);
+    };
+  }
+  ['Transfer','Refund'].forEach(kind=>{
+    const transfer=kind==='Transfer';
+    bindClaimSearch({
+      input:transfer?'searchCpgInput':'searchRefundCpgInput',
+      error:transfer?'searchErrorText':'searchRefundErrorText',
+      modal:'search'+kind+'Modal', action:transfer?ACTION_ADD:ACTION_REFUND,
+      actionButton:transfer?'transferSearchActionBtn':'refundSearchActionBtn',
+      open:'openSearch'+kind+'Modal',submit:'submitSearch'+kind,
+      select:'select'+kind+'SearchRow',confirm:'confirm'+kind+'SearchSelection',
+      reset:transfer?resetTransferSearchResult:resetRefundSearchResult,
+      render:transfer?renderTransferSearchResults:renderRefundSearchResults,
+      selected:()=>transfer?selectedTransferSearchCC:selectedRefundSearchCC,
+      openDetail:cc=>transfer?openTransferDetail(cc):openRefundDetail(cc)
+    });
+  });
 
   // Direct-entry guards prevent bypassing the search screen.
   var previousOpenTransfer=window.openTransferDetail;
@@ -29463,7 +29583,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "purpose": "ค้นหาเคลมและเริ่มรายการโอนเพิ่ม",
         "rules": [
           "กรองตามสาขา สถานะ หรือวันที่ทำรายการ ค่าเริ่มต้น 7 วันรวมวันนี้ ค้นได้ด้วยเลขที่ CL, Case หรือชื่อผู้เอาประกัน",
-          "ใช้ CC เพื่อเปิดฟอร์มโดยตรง หรือใช้ CL แล้วเลือก Case จากผลค้นหา",
+          "ค้นหา CC ที่ผ่านเงื่อนไขเพื่อเปิดฟอร์มโดยตรง หรือค้นหา CL เพื่อแสดง Case ที่มีสิทธิ์เข้าถึงและเลือกจากผลค้นหา",
           "เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ",
           "ต้องมีสิทธิ์ทำรายการของเคลมนั้น",
           "กดล้างค่าเพื่อล้างช่วงวันที่และคำค้น พร้อมตั้งสถานะเป็นทั้งหมด",
@@ -29479,6 +29599,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "rules": [
           "กรอกยอดตามความคุ้มครองได้หนึ่งหรือหลายรายการ ช่องว่าง/0 ข้ามไป ยอดบวกต้องตั้งแต่ 1 บาทและทศนิยมไม่เกิน 2 ตำแหน่ง",
           "ยอดแต่ละรายการต้องไม่เกินสิทธิ์คงเหลือหลังหักยอดสำเร็จและยอดกันไว้ รวมจำนวนวันตามสิทธิ์รายวัน",
+          "หากเกินวงเงินต่อวัน ป๊อปอัปแสดงคำเตือนใต้ยอดโอนเพิ่มรวม ระบบส่งคำขอขยายวงเงินเมื่อกดยืนยัน",
           "ไม่กรอกยอด: รายการเดียวแจ้ง “โปรดระบุยอดโอนเพิ่ม”; หลายรายการแจ้ง “โปรดระบุยอดโอนเพิ่ม อย่างน้อย 1 รายการ” หัวข้อ “ไม่สามารถทำรายการได้!”",
           "ต้องเลือกสาเหตุ หมายเหตุไม่บังคับและไม่เกิน 500 ตัวอักษร ตรวจบัญชีรับเงินเดิมก่อนยืนยัน",
           "รวมยอดเป็นคำสั่งเข้าบัญชีเดียวและเก็บรายละเอียดรายความคุ้มครอง",
@@ -29506,7 +29627,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "purpose": "ทบทวนก่อนโอน หรือแก้บัญชีที่โอนไม่สำเร็จ",
         "rules": [
           "DeathClaim ต้องตรวจชื่อ บัญชี ยอดรายคน และยอดรวมให้ตรงกัน",
-          "เมื่อแก้บัญชี ต้องระบุความสัมพันธ์ ธนาคาร เลขบัญชี และชื่อบัญชีให้ครบ",
+          "เมื่อแก้บัญชี ต้องระบุความสัมพันธ์ ธนาคาร เลขบัญชีเป็นตัวเลข 10–15 หลัก และชื่อบัญชีให้ครบ",
           "ธนาคารและเลขบัญชีใหม่ต้องไม่เป็นคู่เดิมที่โอนไม่สำเร็จ"
         ],
         "result": "กดยืนยันจึงดำเนินการ; กดยกเลิกกลับไปตรวจข้อมูลได้ หากแก้บัญชีแล้วยังไม่สำเร็จ บางกรณีต้องแจ้ง Incident"
@@ -29524,9 +29645,9 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "purpose": "ค้นหา ติดตาม และเริ่มคำขอคืนเงิน",
         "rules": [
           "กรองตามสาขา สถานะ หรือวันที่ทำรายการ ค่าเริ่มต้น 7 วันรวมวันนี้ ค้นได้ด้วยเลขที่ CL, Case หรือชื่อผู้เอาประกัน",
-          "ใช้ CC เพื่อเปิดฟอร์มโดยตรง หรือใช้ CL แล้วเลือก Case จากผลค้นหา",
+          "ค้นหา CC ที่ผ่านเงื่อนไขเพื่อเปิดฟอร์มโดยตรง หรือค้นหา CL เพื่อแสดง Case ที่มีสิทธิ์เข้าถึงและเลือกจากผลค้นหา",
           "เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ",
-          "สถานะเรียง ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ",
+          "ค่าเริ่มต้นและการล้างค่าตั้งสถานะเป็นรอดำเนินการ ตัวเลือกคือ ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ",
           "ไอคอนรูปตาอยู่ช่องแรกและเปิดรายละเอียดการแจ้งเคลม ไอคอน QR อยู่ช่องถัดไปและแสดงเมื่อ QR ยังใช้งานได้",
           "รายการคืนเงินผ่าน QR ไม่เข้าคิวอนุมัติ"
         ],
@@ -32142,7 +32263,7 @@ window.setInterval(refresh,1000);
 @media(max-width:600px){#homePage .home-weekly-day{grid-template-columns:minmax(0,1fr);gap:6px;}}
 </style><script id="home-weekly-updates-script">(function(){
 'use strict';
-var updates=[{date:'2026-12-09',version:window.ClaimAgentReleaseVersion,items:['ตั้งตัวกรองโอนเพิ่มและคืนเงินเริ่มต้น 7 วันรวมวันนี้','เพิ่ม Mock IPD แบบติดและไม่ติดขยายวงเงิน','แสดงป๊อปอัปเมื่อบันทึกคืนเงินโดยยังไม่กรอกยอด','อัปเดตป๊อปอัป QR คืนเงินและแสดงเลขที่บิล BLRF']},{date:'2026-12-03',version:'v898',items:['อัปเดตเงื่อนไขการทำงาน เงื่อนไขสถานะ Specifications Flow และ Handoff ให้ตรงกับต้นแบบ','จัดปุ่มดูรายละเอียดก่อนปุ่ม QR ในหน้า Monitor คืนเงิน','แสดง QR บนฟอร์มหลังยืนยันและกลับ Monitor เมื่อปิด','ล้างการเลือกเคลมก่อนเริ่มโอนเพิ่มหรือคืนเงินใหม่']},{date:'2026-11-26',version:'v866',items:['ใช้เมนู Dropdown พื้นขาวและไฮไลต์ฟ้าอ่อนแบบเดียวกับช่องสาขา','ใช้ลูกศร Chevron แบบเดียวกันกับ Dropdown ทั่วระบบ','จัดแนวช่องและไอคอนปฏิทินในหน้าโอนเพิ่ม คืนเงิน และอนุมัติคืนเงิน','ใช้สไตล์เดียวกันในช่องกรอก Dropdown และปฏิทินทั่วระบบ','ใช้กรอบและป้ายลอย Dropdown รูปแบบเดียวกันในฟอร์มทั่วระบบ','เพิ่ม Dropdown สาขาแบบพิมพ์ค้นหาและป้ายลอยค้นหาจาก','เพิ่มป้ายลอย ปุ่มล้างสาขา และการตรวจคำค้นตามประเภท','จัดตัวกรองโอนเพิ่มและคืนเงินใหม่ และนำตัวกรองผลิตภัณฑ์ออก','ยกเลิกข้อจำกัด 7 วันสำหรับโอนเพิ่มและคืนเงิน']},{date:'2026-11-24',version:'v839',items:[
+var updates=[{date:'2026-12-22',version:window.ClaimAgentReleaseVersion,items:['อัปเดต Validation ค้นหา CL / CC ในโอนเพิ่มและคืนเงิน','ค้นหา CC ที่ผ่านเงื่อนไขแล้วเปิดฟอร์มโดยตรง','ปรับการยืนยันขยายวงเงินและค่าเริ่มต้นสถานะคืนเงิน','อัปเดตเอกสารประกอบต้นแบบ']},{date:'2026-12-09',version:'v922',items:['ตั้งตัวกรองโอนเพิ่มและคืนเงินเริ่มต้น 7 วันรวมวันนี้','เพิ่ม Mock IPD แบบติดและไม่ติดขยายวงเงิน','แสดงป๊อปอัปเมื่อบันทึกคืนเงินโดยยังไม่กรอกยอด','อัปเดตป๊อปอัป QR คืนเงินและแสดงเลขที่บิล BLRF']},{date:'2026-12-03',version:'v898',items:['อัปเดตเงื่อนไขการทำงาน เงื่อนไขสถานะ Specifications Flow และ Handoff ให้ตรงกับต้นแบบ','จัดปุ่มดูรายละเอียดก่อนปุ่ม QR ในหน้า Monitor คืนเงิน','แสดง QR บนฟอร์มหลังยืนยันและกลับ Monitor เมื่อปิด','ล้างการเลือกเคลมก่อนเริ่มโอนเพิ่มหรือคืนเงินใหม่']},{date:'2026-11-26',version:'v866',items:['ใช้เมนู Dropdown พื้นขาวและไฮไลต์ฟ้าอ่อนแบบเดียวกับช่องสาขา','ใช้ลูกศร Chevron แบบเดียวกันกับ Dropdown ทั่วระบบ','จัดแนวช่องและไอคอนปฏิทินในหน้าโอนเพิ่ม คืนเงิน และอนุมัติคืนเงิน','ใช้สไตล์เดียวกันในช่องกรอก Dropdown และปฏิทินทั่วระบบ','ใช้กรอบและป้ายลอย Dropdown รูปแบบเดียวกันในฟอร์มทั่วระบบ','เพิ่ม Dropdown สาขาแบบพิมพ์ค้นหาและป้ายลอยค้นหาจาก','เพิ่มป้ายลอย ปุ่มล้างสาขา และการตรวจคำค้นตามประเภท','จัดตัวกรองโอนเพิ่มและคืนเงินใหม่ และนำตัวกรองผลิตภัณฑ์ออก','ยกเลิกข้อจำกัด 7 วันสำหรับโอนเพิ่มและคืนเงิน']},{date:'2026-11-24',version:'v839',items:[
  'ย้ายปุ่มหลักโอนเพิ่มและโอนคืนไว้เหนือการ์ดค้นหาด้านขวา',
  'เพิ่มค้นหาตามฟิลด์และปุ่มกรองสถานะทั้งหมดในหน้าโอนเพิ่มและคืนเงิน',
  'เพิ่มสถานะกำลังสร้าง QR ใหม่และป้องกันการกดซ้ำ',
@@ -32192,7 +32313,7 @@ function rows(){return (typeof claimSearchData==='undefined'?[]:claimSearchData)
 function choose(kind,cc){
  var r=rows().find(function(item){return item.cc===cc;});if(!r)return;
  var transfer=kind==='transfer',input=document.getElementById(transfer?'searchCpgInput':'searchRefundCpgInput');
- if(input)input.value=r.cc;
+ if(input){input.value=r.cc;input.dispatchEvent(new Event('input',{bubbles:true}));}
  if(transfer){resetTransferSearchResult();window.submitSearchTransfer();}
  else{resetRefundSearchResult();window.submitSearchRefund();}
 }
@@ -34438,16 +34559,28 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
   const defaults='ตัวกรองโอนเพิ่มและคืนเงินใช้ 7 วันรวมวันนี้ตามเวลาไทย';
   const coverageFormat='ประเภทความคุ้มครองแสดงคั่นด้วย | เช่น เจ็บป่วย | ค่ารักษา | IPD อัตรารายวันหรือรายคืนแสดงโดยไม่ใส่จำนวนวันหรือคืนต่อท้าย';
   const mocks='Mock เจ็บป่วย | ค่ารักษา | IPD เมื่อทดสอบค่ารักษาพยาบาล 100 บาท CC6911000712 ไม่ติดขยายวงเงิน และ CC6911000718 ติดขยายวงเงิน ตามค่าตั้งต้น';
+  const latest=[
+    'Modal โอนเพิ่มและคืนเงินรองรับ CL / CC โดย CC ที่ผ่านเงื่อนไขเปิดฟอร์มโดยตรง ส่วน CL แสดง Case ที่ผู้ใช้มีสิทธิ์เข้าถึงให้เลือก',
+    'ค้นหาด้วย CC ที่ทำรายการไม่ได้จะแสดงเหตุผลใต้ช่องค้นหา Modal แจ้งภาษาไทย ตัวอักษรพิเศษ และสถานะที่ไม่ผ่านด้วยข้อความในหน้าเดิม',
+    'เมื่อเลือก Case จากผลค้นหา CL หน้าโอนเพิ่มตรวจสถานะตอนกดโอนเพิ่ม ส่วนหน้าคืนเงินตรวจเมื่อเลือก Case หากไม่ผ่าน ตารางและแถวที่เลือกยังแสดงอยู่ ปุ่มดำเนินการถูกปิด',
+    'ตัวกรองสถานะคืนเงินเริ่มที่รอดำเนินการ และกลับมาที่สถานะนี้เมื่อกดล้างค่า',
+    'เลขที่ Case ในฟอร์มโอนเพิ่มและคืนเงินเปิดรายละเอียดเคลมในแท็บใหม่',
+    'โอนเพิ่มที่เกินยอดคงเหลือแสดงข้อความใต้ช่องยอด ส่วนกรณีเกินวงเงินต่อวันแจ้งในป๊อปอัปก่อนยืนยันส่งคำขอขยายวงเงิน',
+    'การแก้ไขบัญชีรับสินไหมใช้เลขบัญชี 10–15 หลัก หากผิดเงื่อนไขจะแจ้ง “กรุณากรอกข้อมูลบัญชีรับสินไหมใหม่ให้ครบถ้วน”',
+    'รายการความคุ้มครองในฟอร์มโอนเพิ่มแสดงชื่อ อัตรา และยอดคงเหลือแยกบรรทัด'
+  ];
   const notes={
-    financialConditionsPage:[defaults,ipd,refund[6],refund[8],mocks],
-    statusConditionPage:[refund[2],refund[4],refund[7]],
-    financialSpecificationPage:[defaults,transferDate,searchReset,coverageFormat,ipd,mocks,refund[0],refund[1],refund[2],refund[4],refund[6],refund[7],refund[8],refund[9]],
+    financialConditionsPage:[...latest,defaults,ipd,refund[6],refund[8],mocks],
+    statusConditionPage:[latest[1],latest[2],latest[3],latest[5],refund[2],refund[4],refund[7]],
+    financialSpecificationPage:[...latest,defaults,transferDate,searchReset,coverageFormat,ipd,mocks,refund[0],refund[1],refund[2],refund[4],refund[6],refund[7],refund[8],refund[9]],
     financialFlowPage:[
+      latest[0],latest[2],
+      'โอนเพิ่มเกินวงเงินต่อวัน → ตรวจรายละเอียดและคำเตือน → ยืนยัน → ส่งคำขอขยายวงเงิน',
       'คืนเงิน → กรอกข้อมูล → ตรวจยอดในป๊อปอัป → ยืนยัน → แสดง QR บนฟอร์มคืนเงิน → ปิด QR → Monitor แสดงรอดำเนินการ',
       'QR หมดอายุ → ตรวจผลชำระ → ทำรายการคืนเงินผ่านขั้นตอนปัจจุบัน → ได้รายการและ QR ใหม่',
       refund[3]
     ],
-    financialHandoffPage:[defaults,refund[6],mocks,'ดาวน์โหลด Handoff ฉบับรวมหรือแยกเมนูได้ โดยชื่อไฟล์ใช้เวอร์ชันเดียวกับต้นแบบ']
+    financialHandoffPage:[...latest,defaults,refund[6],mocks,'ดาวน์โหลด Handoff ฉบับรวมหรือแยกเมนูได้ โดยชื่อไฟล์ใช้เวอร์ชันเดียวกับต้นแบบ']
   };
   window.ClaimAgentDeveloperDocs={
     filename(key){return 'ClaimAgent'+(version?'_'+version:'')+'_Handoff'+(key?'_'+key:'')+'.md';},
@@ -34455,7 +34588,7 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
       const metadata='เวอร์ชัน Prototype: '+version+'\n\n';
       const body=content.replace(/^เวอร์ชัน Prototype:[^\r\n]*\r?\n(?:\r?\n)?/m,'');
       const current=includeRefund?'## พฤติกรรมคืนเงินผ่าน QR ในรุ่นปัจจุบัน\n\n'+refund.map(line=>'- '+line).join('\n')+'\n\n':'';
-      const common='## ข้อมูลตรงกับต้นแบบรุ่นปัจจุบัน\n\n'+[defaults,transferDate,searchReset,coverageFormat,ipd,mocks].map(line=>'- '+line).join('\n')+'\n\n';
+      const common='## ข้อมูลตรงกับต้นแบบรุ่นปัจจุบัน\n\n'+[...latest,defaults,transferDate,searchReset,coverageFormat,ipd,mocks].map(line=>'- '+line).join('\n')+'\n\n';
       return metadata+common+current+body;
     }
   };
@@ -34543,6 +34676,11 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 #transferAddPage #ordinaryBenefitEditor .ob-field > .ob-error{
     position:static;margin-top:4px;overflow-wrap:anywhere;
+}
+</style>
+<style>
+:is(#searchTransferModal,#searchRefundModal) .claim-search-inline-error{
+  margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere;
 }
 </style>
 </body>
