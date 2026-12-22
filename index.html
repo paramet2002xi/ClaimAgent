@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v940</title>
+<title>ClaimAgent v947</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -14993,6 +14993,12 @@ table.ca515-data-table td > .icon-action-btn + .icon-action-btn { margin-left: 5
 <button class="btn-modal-close" onclick="closeModal('editTransferringModal')">ตกลง</button>
 </div>
 </div>
+<dialog id="claimSearchBusinessWarning" aria-labelledby="claimSearchWarningTitle" aria-describedby="claimSearchWarningMessage">
+  <div class="warning-icon-wrapper" aria-hidden="true"><span class="material-icons">warning_amber</span></div>
+  <h2 class="modal-title" id="claimSearchWarningTitle">ไม่สามารถทำรายการได้</h2>
+  <p class="modal-subtitle" id="claimSearchWarningMessage"></p>
+  <button class="btn-modal-confirm" type="button" onclick="this.closest('dialog').close()" autofocus>ตกลง</button>
+</dialog>
 <!-- ================= JAVASCRIPT LOGIC ================= -->
 <script>
         // Helper: toggle red error state (border + label) on the field's wrapper,
@@ -22025,12 +22031,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return visible;
   };
 
-  const searchNotFound = 'ไม่พบข้อมูลรายการเคลม กรุณาตรวจสอบเลขที่ CL / CC อีกครั้ง';
+  const searchNotFound = 'ไม่พบข้อมูลรายการเคส กรุณาตรวจสอบเลขที่ CL / CC อีกครั้ง';
   const searchStateMessages = {
-    transferring:'รายการเคลมอยู่ระหว่างดำเนินการโอนเงิน ไม่สามารถทำรายการได้',
-    cancelled:'รายการเคลมถูกยกเลิก ไม่สามารถทำรายการได้',
-    waiting_transfer:'รายการเคลมอยู่ในสถานะรอโอนเงิน ไม่สามารถทำรายการได้',
-    pending_approval:'รายการเคลมอยู่ในสถานะรออนุมัติ ไม่สามารถทำรายการได้'
+    transferring:'รายการเคสอยู่ระหว่างการโอนเงิน ไม่สามารถทำรายการได้',
+    cancelled:'รายการเคสถูกยกเลิก ไม่สามารถทำรายการได้',
+    waiting_transfer:'รายการเคสอยู่ในสถานะรอโอนเงิน ไม่สามารถทำรายการได้',
+    pending_approval:'รายการเคสอยู่ในสถานะรออนุมัติ ไม่สามารถทำรายการได้'
   };
   function claimSearchBusinessError(record) {
     if (!record) return searchNotFound;
@@ -22088,6 +22094,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       clearResults();
       message(value);
     }
+    const warning=document.getElementById('claimSearchBusinessWarning');
+    warning.addEventListener('close',()=>{
+      if (!modal.classList.contains('active')) return;
+      const action=document.getElementById(config.actionButton);
+      (config.selected()&&!action.disabled?action:input).focus();
+    });
+    function businessFail(value, preserveSelection=false) {
+      if(!preserveSelection) clearResults();
+      message('');
+      document.getElementById('claimSearchWarningMessage').textContent=value;
+      if(!warning.open) warning.showModal();
+    }
     function checkRecord(record) {
       if (!record) return searchNotFound;
       if (!canAccessRecord(record,config.action)) return accessMessage(config.action);
@@ -22114,21 +22132,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       if(invalid) return fail(invalid);
       if(!query) return fail('กรุณากรอกเลขที่ CL / CC');
       const all=getClaimSearchResults(query);
-      if(!all.length) return fail(searchNotFound);
+      if(!all.length) return businessFail(searchNotFound);
       const rows=filterAccessible(all,config.action);
-      if(!rows.length) return fail(accessMessage(config.action));
-      if(query.startsWith('CC')) {
-        const record=rows[0];
-        const blocked=checkRecord(record);
-        if(blocked) return fail(blocked);
-        message('');
-        closeModal(config.modal);
-        return config.openDetail(record.cc);
-      }
-      if(rows.length===1) {
-        const blocked=checkRecord(rows[0]);
-        if(blocked) return fail(blocked);
-      }
+      if(!rows.length) return businessFail(accessMessage(config.action));
+      const reasons=rows.map(checkRecord);
+      if(reasons.every(Boolean)) return businessFail(reasons[0]);
       message('');
       resultQuery=query;
       config.render(rows);
@@ -22139,9 +22147,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const record=getClaimRecordByCC(cc);
       if(!getClaimSearchResults(resultQuery).includes(record)) return;
       select(cc,button);
-      const blocked=config.action===ACTION_REFUND&&config.selected()?checkRecord(record):'';
-      if(blocked) document.getElementById(config.actionButton).disabled=true;
-      message(blocked);
+      message('');
     };
     const open=window[config.open];
     window[config.open]=function() {
@@ -22157,13 +22163,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       const cc=config.selected();
       if(!cc) return;
       const record=getClaimRecordByCC(cc);
-      if(!getClaimSearchResults(resultQuery).includes(record)) return fail(searchNotFound);
+      if(!getClaimSearchResults(resultQuery).includes(record)) return businessFail(searchNotFound);
       const blocked=checkRecord(record);
-      if(blocked) {
-        document.getElementById(config.actionButton).disabled=true;
-        message(blocked);
-        return;
-      }
+      if(blocked) return businessFail(blocked,true);
       closeModal(config.modal);
       clearResults();
       config.openDetail(cc);
@@ -29583,7 +29585,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "purpose": "ค้นหาเคลมและเริ่มรายการโอนเพิ่ม",
         "rules": [
           "กรองตามสาขา สถานะ หรือวันที่ทำรายการ ค่าเริ่มต้น 7 วันรวมวันนี้ ค้นได้ด้วยเลขที่ CL, Case หรือชื่อผู้เอาประกัน",
-          "ค้นหา CC ที่ผ่านเงื่อนไขเพื่อเปิดฟอร์มโดยตรง หรือค้นหา CL เพื่อแสดง Case ที่มีสิทธิ์เข้าถึงและเลือกจากผลค้นหา",
+          "ค้นหา CL หรือ CC เพื่อแสดง Case ที่มีสิทธิ์เข้าถึง และเลือกจากผลค้นหาก่อนดำเนินการ",
           "เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ",
           "ต้องมีสิทธิ์ทำรายการของเคลมนั้น",
           "กดล้างค่าเพื่อล้างช่วงวันที่และคำค้น พร้อมตั้งสถานะเป็นทั้งหมด",
@@ -29645,7 +29647,7 @@ html body #refundAddPage label[for="refundReasonSelect"] > span{
         "purpose": "ค้นหา ติดตาม และเริ่มคำขอคืนเงิน",
         "rules": [
           "กรองตามสาขา สถานะ หรือวันที่ทำรายการ ค่าเริ่มต้น 7 วันรวมวันนี้ ค้นได้ด้วยเลขที่ CL, Case หรือชื่อผู้เอาประกัน",
-          "ค้นหา CC ที่ผ่านเงื่อนไขเพื่อเปิดฟอร์มโดยตรง หรือค้นหา CL เพื่อแสดง Case ที่มีสิทธิ์เข้าถึงและเลือกจากผลค้นหา",
+          "ค้นหา CL หรือ CC เพื่อแสดง Case ที่มีสิทธิ์เข้าถึง และเลือกจากผลค้นหาก่อนดำเนินการ",
           "เคลมต้องมีสถานะปกติ เป็นการแจ้งครั้งแรก โอนครั้งแรกสำเร็จ",
           "ค่าเริ่มต้นและการล้างค่าตั้งสถานะเป็นรอดำเนินการ ตัวเลือกคือ ทั้งหมด รอดำเนินการ QR หมดอายุ และคืนเงินสำเร็จ",
           "ไอคอนรูปตาอยู่ช่องแรกและเปิดรายละเอียดการแจ้งเคลม ไอคอน QR อยู่ช่องถัดไปและแสดงเมื่อ QR ยังใช้งานได้",
@@ -34581,9 +34583,9 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
   const coverageFormat='ประเภทความคุ้มครองแสดงคั่นด้วย | เช่น เจ็บป่วย | ค่ารักษา | IPD อัตรารายวันหรือรายคืนแสดงโดยไม่ใส่จำนวนวันหรือคืนต่อท้าย';
   const mocks='Mock เจ็บป่วย | ค่ารักษา | IPD เมื่อทดสอบค่ารักษาพยาบาล 100 บาท CC6911000712 ไม่ติดขยายวงเงิน และ CC6911000718 ติดขยายวงเงิน ตามค่าตั้งต้น';
   const latest=[
-    'Modal โอนเพิ่มและคืนเงินรองรับ CL / CC โดย CC ที่ผ่านเงื่อนไขเปิดฟอร์มโดยตรง ส่วน CL แสดง Case ที่ผู้ใช้มีสิทธิ์เข้าถึงให้เลือก',
-    'ค้นหาด้วย CC ที่ทำรายการไม่ได้จะแสดงเหตุผลใต้ช่องค้นหา Modal แจ้งภาษาไทย ตัวอักษรพิเศษ และสถานะที่ไม่ผ่านด้วยข้อความในหน้าเดิม',
-    'เมื่อเลือก Case จากผลค้นหา CL หน้าโอนเพิ่มตรวจสถานะตอนกดโอนเพิ่ม ส่วนหน้าคืนเงินตรวจเมื่อเลือก Case หากไม่ผ่าน ตารางและแถวที่เลือกยังแสดงอยู่ ปุ่มดำเนินการถูกปิด',
+    'Modal โอนเพิ่มและคืนเงินแสดงตารางผลค้นหา CL / CC เมื่อมี Case ที่ทำรายการได้',
+    'Modal แจ้งการกรอกภาษาไทยหรือตัวอักษรพิเศษใต้ช่องกรอกทันที ส่วนข้อผิดพลาดทางธุรกิจแสดงใน Popup Warning และคงเลข CL / CC เมื่อปิด',
+    'ถ้า CL มีหลาย CC และมีเคสที่ทำรายการได้ ระบบแสดงทุก CC ที่เข้าถึงได้และตรวจสถานะอีกครั้งเมื่อกดโอนเพิ่มหรือคืนเงิน หาก Case ที่เลือกทำรายการไม่ได้ จะแสดง Popup Warning โดยคงตารางและแถวที่เลือกไว้',
     'ตัวกรองสถานะคืนเงินเริ่มที่รอดำเนินการ และกลับมาที่สถานะนี้เมื่อกดล้างค่า',
     'เลขที่ Case ในฟอร์มโอนเพิ่มและคืนเงินเปิดรายละเอียดเคลมในแท็บใหม่',
     'โอนเพิ่มที่เกินยอดคงเหลือแสดงข้อความใต้ช่องยอด ส่วนกรณีเกินวงเงินต่อวันแจ้งในป๊อปอัปก่อนยืนยันส่งคำขอขยายวงเงิน',
@@ -34703,6 +34705,24 @@ document.addEventListener('DOMContentLoaded', function () {
 :is(#searchTransferModal,#searchRefundModal) .claim-search-inline-error{
   margin:6px 0 0;line-height:1.5;overflow-wrap:anywhere;
 }
+</style>
+<style>
+#claimSearchBusinessWarning{
+  position:fixed;inset:0;margin:auto;
+  width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);
+  box-sizing:border-box;padding:24px;text-align:center;
+  border:1px solid var(--ca-border);border-radius:12px;
+  background:var(--ca-surface,#fff);color:var(--ca-text-strong);
+  font:inherit;overflow:auto;box-shadow:var(--ca-shadow-sm);
+}
+#claimSearchBusinessWarning::backdrop{background:rgba(20,37,53,.45)}
+#claimSearchBusinessWarning .warning-icon-wrapper{
+  display:grid;place-items:center;margin:0 auto 12px;
+  color:#a45a00;background:#fff3d5;
+}
+#claimSearchBusinessWarning .warning-icon-wrapper .material-icons{font-size:32px}
+#claimSearchBusinessWarning .modal-title{margin:0 0 8px}
+#claimSearchBusinessWarning .modal-subtitle{margin:0 0 20px;overflow-wrap:anywhere}
 </style>
 </body>
 </html>
