@@ -5,7 +5,7 @@
 <meta name="color-scheme" content="light only">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ClaimAgent v947</title>
+<title>ClaimAgent v957</title>
 <script id="claimagent-release-version">
 window.ClaimAgentReleaseVersion=document.title.match(/\bv\d+(?:[.\-][a-z0-9]+)*\b/i)?.[0]||'';
 </script>
@@ -22031,12 +22031,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return visible;
   };
 
-  const searchNotFound = 'ไม่พบข้อมูลรายการเคส กรุณาตรวจสอบเลขที่ CL / CC อีกครั้ง';
+  const searchNotFound = 'ไม่พบข้อมูลของรายการเคสนี้';
   const searchStateMessages = {
-    transferring:'รายการเคสอยู่ระหว่างการโอนเงิน ไม่สามารถทำรายการได้',
-    cancelled:'รายการเคสถูกยกเลิก ไม่สามารถทำรายการได้',
-    waiting_transfer:'รายการเคสอยู่ในสถานะรอโอนเงิน ไม่สามารถทำรายการได้',
-    pending_approval:'รายการเคสอยู่ในสถานะรออนุมัติ ไม่สามารถทำรายการได้'
+    transferring:'ไม่สามารถทำรายการเคสที่อยู่ระหว่างการโอนเงินได้',
+    cancelled:'ไม่สามารถทำรายการเคสที่ถูกยกเลิกได้',
+    waiting_transfer:'ไม่สามารถทำรายการเคสที่รอโอนได้',
+    pending_approval:'ไม่สามารถทำรายการเคสที่รออนุมัติได้'
   };
   function claimSearchBusinessError(record) {
     if (!record) return searchNotFound;
@@ -22049,9 +22049,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     return eligibility.ok?'':eligibility.message;
   }
   function claimSearchInputError(value) {
-    if (/[\u0E00-\u0E7F]/.test(value)) return 'ไม่สามารถกรอกภาษาไทยได้';
-    if (/[^A-Za-z0-9]/.test(value)) return 'ไม่สามารถกรอกตัวอักษรพิเศษได้';
-    return '';
+    return /[^A-Za-z0-9]/.test(value)?'ไม่สามารถพิมพ์ตัวอักษรพิเศษหรือตัวอักษรไทยได้':'';
   }
   function addValidationExamples() {
     const identity=session();
@@ -22076,6 +22074,37 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     });
   }
 
+  const caseWarningTip=document.createElement('div');
+  caseWarningTip.id='claimSearchCaseWarningTip';
+  caseWarningTip.setAttribute('role','tooltip');
+  caseWarningTip.hidden=true;
+  document.body.appendChild(caseWarningTip);
+  let caseWarningAnchor=null;
+  function hideCaseWarning() {
+    caseWarningTip.hidden=true;
+    if(caseWarningAnchor)caseWarningAnchor.removeAttribute('aria-describedby');
+    caseWarningAnchor=null;
+  }
+  function showCaseWarning(anchor,reason) {
+    hideCaseWarning();
+    caseWarningAnchor=anchor;
+    caseWarningTip.textContent=reason;
+    caseWarningTip.hidden=false;
+    anchor.setAttribute('aria-describedby',caseWarningTip.id);
+    const target=anchor.getBoundingClientRect(),tip=caseWarningTip.getBoundingClientRect();
+    const width=document.documentElement.clientWidth,height=document.documentElement.clientHeight;
+    caseWarningTip.style.left=Math.max(8,Math.min(width-tip.width-8,target.left+(target.width-tip.width)/2))+'px';
+    caseWarningTip.style.top=(target.bottom+8+tip.height<=height-8?target.bottom+8:Math.max(8,target.top-tip.height-8))+'px';
+  }
+  document.addEventListener('pointerdown',event=>{
+    if(caseWarningAnchor&&!caseWarningAnchor.contains(event.target))hideCaseWarning();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&caseWarningAnchor)hideCaseWarning();
+  });
+  window.addEventListener('resize',hideCaseWarning);
+  window.addEventListener('scroll',hideCaseWarning,true);
+
   function bindClaimSearch(config) {
     const input=document.getElementById(config.input);
     const error=document.getElementById(config.error);
@@ -22087,6 +22116,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       setFieldError(input,error,Boolean(value));
     }
     function clearResults() {
+      hideCaseWarning();
       resultQuery='';
       config.reset();
     }
@@ -22103,7 +22133,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     function businessFail(value, preserveSelection=false) {
       if(!preserveSelection) clearResults();
       message('');
-      document.getElementById('claimSearchWarningMessage').textContent=value;
+      const keepMessage=value===searchNotFound||value===accessMessage(config.action);
+      document.getElementById('claimSearchWarningMessage').textContent=
+        keepMessage?value:'ไม่สามารถทำรายการได้ กรุณาตรวจสอบเคสนี้';
       if(!warning.open) warning.showModal();
     }
     function checkRecord(record) {
@@ -22125,6 +22157,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         submit();
       }
     });
+    function markBlockedRows(rows,reasons) {
+      const body=document.getElementById(config.resultsBody);
+      const blockedCases=new Map(rows.map((record,index)=>[record.cc,reasons[index]]));
+      body.querySelectorAll('tr[data-cc]').forEach(row=>{
+        const reason=blockedCases.get(row.dataset.cc);
+        if(!reason)return;
+        const status=reason.match(/^ไม่สามารถทำรายการเคสที่(.+)ได้$/);
+        const label=status?status[1].replace(/^อยู่/,''):'ทำรายการไม่ได้';
+        const control=document.createElement('button');
+        control.type='button';
+        control.className='claim-search-warning-icon';
+        control.textContent='!';
+        control.setAttribute('aria-label','เหตุผลที่เลือกเคส '+row.dataset.cc+' ไม่ได้: '+reason);
+        const show=()=>showCaseWarning(control,reason);
+        const hide=()=>{if(caseWarningAnchor===control)hideCaseWarning();};
+        control.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')show();});
+        control.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')hide();});
+        control.addEventListener('focus',show);
+        control.addEventListener('blur',hide);
+        control.addEventListener('click',show);
+        control.hidden=true;
+        row.cells[1].appendChild(control);
+      });
+    }
     function submit() {
       const query=input.value.toUpperCase();
       clearResults();
@@ -22140,6 +22196,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       message('');
       resultQuery=query;
       config.render(rows);
+      markBlockedRows(rows,reasons);
     }
     const select=window[config.select];
     window[config.select]=function(cc,button) {
@@ -22178,6 +22235,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       error:transfer?'searchErrorText':'searchRefundErrorText',
       modal:'search'+kind+'Modal', action:transfer?ACTION_ADD:ACTION_REFUND,
       actionButton:transfer?'transferSearchActionBtn':'refundSearchActionBtn',
+      resultsBody:transfer?'transferSearchResultBody':'refundSearchResultBody',
       open:'openSearch'+kind+'Modal',submit:'submitSearch'+kind,
       select:'select'+kind+'SearchRow',confirm:'confirm'+kind+'SearchSelection',
       reset:transfer?resetTransferSearchResult:resetRefundSearchResult,
@@ -34585,7 +34643,7 @@ html body :is(.field-select-chevron,.select-chevron,.dropdown-chevron,.claim-bra
   const latest=[
     'Modal โอนเพิ่มและคืนเงินแสดงตารางผลค้นหา CL / CC เมื่อมี Case ที่ทำรายการได้',
     'Modal แจ้งการกรอกภาษาไทยหรือตัวอักษรพิเศษใต้ช่องกรอกทันที ส่วนข้อผิดพลาดทางธุรกิจแสดงใน Popup Warning และคงเลข CL / CC เมื่อปิด',
-    'ถ้า CL มีหลาย CC และมีเคสที่ทำรายการได้ ระบบแสดงทุก CC ที่เข้าถึงได้และตรวจสถานะอีกครั้งเมื่อกดโอนเพิ่มหรือคืนเงิน หาก Case ที่เลือกทำรายการไม่ได้ จะแสดง Popup Warning โดยคงตารางและแถวที่เลือกไว้',
+    'ถ้า CL มีหลาย CC และมีเคสที่ทำรายการได้ ระบบแสดงทุก CC ที่เข้าถึงได้ เลือกแถวได้ตามปกติ ระบบตรวจสถานะเมื่อกดโอนเพิ่มหรือคืนเงิน และแจ้งเตือนหากเคสทำรายการไม่ได้',
     'ตัวกรองสถานะคืนเงินเริ่มที่รอดำเนินการ และกลับมาที่สถานะนี้เมื่อกดล้างค่า',
     'เลขที่ Case ในฟอร์มโอนเพิ่มและคืนเงินเปิดรายละเอียดเคลมในแท็บใหม่',
     'โอนเพิ่มที่เกินยอดคงเหลือแสดงข้อความใต้ช่องยอด ส่วนกรณีเกินวงเงินต่อวันแจ้งในป๊อปอัปก่อนยืนยันส่งคำขอขยายวงเงิน',
@@ -34724,6 +34782,29 @@ document.addEventListener('DOMContentLoaded', function () {
 #claimSearchBusinessWarning .modal-title{margin:0 0 8px}
 #claimSearchBusinessWarning .modal-subtitle{margin:0 0 20px;overflow-wrap:anywhere}
 </style>
+<style>
+:is(#searchTransferModal,#searchRefundModal) .select-result-btn:disabled {
+  opacity:.55;
+  cursor:not-allowed;
+}
+:is(#searchTransferModal,#searchRefundModal) button.claim-search-warning-icon {
+  display:inline-grid;place-items:center;vertical-align:middle;margin-inline-start:6px;
+  box-sizing:border-box;width:18px!important;height:18px!important;
+  min-width:18px!important;min-height:18px!important;
+  max-width:18px!important;max-height:18px!important;
+  padding:0!important;border:0;border-radius:50%!important;
+  background:#b42323;color:#fff;line-height:1;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:700;
+}
+.claim-search-warning-icon:focus-visible { outline:2px solid #b42323;outline-offset:2px; }
+#claimSearchCaseWarningTip:not([hidden]) {
+  position:fixed;z-index:2147483647;pointer-events:none;box-sizing:border-box;
+  width:max-content;max-width:min(320px,calc(100vw - 16px));padding:6px 10px;
+  border-radius:4px;background:#454545;color:#fff;font-size:12px;line-height:1.5;
+  white-space:normal;overflow-wrap:anywhere;
+}
+</style>
+<style>button.claim-search-warning-icon[hidden]{display:none!important}</style>
 </body>
 </html>
 <!-- v249: After closing the final claim success popup, return to the initial Claim Notice insured-search page instead of staying on the claim-entry form. -->
